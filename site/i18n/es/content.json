@@ -1163,6 +1163,60 @@
     }
    ]
   },
+  "bolivia-population-panel": {
+   "title": "Panel de población de Bolivia: 1992–2024",
+   "scope": "Por Favio Leiva",
+   "summary": "Compare cuatro censos de población en un mapa común de 339 municipios, descargue el panel y consulte cómo se armonizaron las cifras.",
+   "description": "Explore las cifras de población municipal de los censos bolivianos de 1992, 2001, 2012 y 2024. El panel armoniza los cuatro censos a la geografía de referencia de 339 municipios de 2015 que utiliza geo4bolivia, para facilitar las comparaciones en el tiempo. La aplicación documenta las fuentes y las decisiones de armonización y ofrece datos descargables. Desarrollada por Favio Leiva.",
+   "tags": [
+    "población",
+    "censo",
+    "municipios",
+    "armonización"
+   ],
+   "imageAlt": "Ilustración de cuatro años censales conectados en una línea de tiempo común",
+   "links": [
+    {
+     "label": "Abrir la aplicación"
+    }
+   ]
+  },
+  "bolivia-agricultural-census-2013": {
+   "title": "Censo Agropecuario de Bolivia: 2013",
+   "scope": "Por Favio Leiva",
+   "summary": "Mapee y compare indicadores municipales de cultivos, ganadería, agua, trabajo y equipamiento del Censo Agropecuario de 2013.",
+   "description": "Explore el Censo Agropecuario de Bolivia de 2013 en 339 municipios. Seleccione indicadores, consulte la tabla municipal y descargue los datos para analizarlos. La aplicación incluye cultivos y superficies, ganadería, agua, trabajo, infraestructura, maquinaria y servicios, con notas sobre las fuentes y su interpretación. Desarrollada por Favio Leiva.",
+   "tags": [
+    "agricultura",
+    "censo 2013",
+    "municipios",
+    "mapa interactivo"
+   ],
+   "imageAlt": "Ilustración de surcos agrícolas y una planta en crecimiento",
+   "links": [
+    {
+     "label": "Abrir la aplicación"
+    }
+   ]
+  },
+  "bolivia-satellite-observatory": {
+   "title": "Observatorio satelital de Bolivia",
+   "scope": "Por Favio Leiva",
+   "summary": "Explore el clima, la vegetación, las luces nocturnas, las áreas quemadas y las partículas finas en 339 municipios.",
+   "description": "Compare mapas y series municipales de temperatura y precipitación, luces nocturnas de HKU y NASA Black Marble, índices de vegetación NDVI y EVI, áreas quemadas y PM2.5. La aplicación combina productos satelitales y climáticos, documenta su cobertura y ofrece descargas. Usa la geografía original de 339 municipios, sin armonizarla al mapa de 343 unidades del atlas. Desarrollada por Favio Leiva.",
+   "tags": [
+    "teledetección",
+    "clima",
+    "luces nocturnas",
+    "PM2.5"
+   ],
+   "imageAlt": "Ilustración de un satélite que observa la Tierra",
+   "links": [
+    {
+     "label": "Abrir la aplicación"
+    }
+   ]
+  },
   "sdg-atlas-bolivia": {
    "title": "El Atlas subnacional de los ODS en Bolivia",
    "summary": "El Atlas de los Objetivos de Desarrollo Sostenible en Bolivia mide cuánto ha avanzado cada municipio y autonomía indígena hacia los objetivos entre los censos de 2012 y 2024, con un índice para cada objetivo, un índice general y los indicadores que los componen.",
