@@ -1635,14 +1635,14 @@ const TeamSection = () => (
         <SectionHeading index={sectionIndex('team')} eyebrow={t("Team")} title={t("The people behind")} emphasis={t("GDO‑Bolivia")} id="team-title" />
       </AnimateIn>
       <AnimateIn>
-        <Eyebrow as="h3" tone="text-salt-300" className="mb-8">{t('Core team')}</Eyebrow>
+        <Eyebrow as="h3" tone="text-salt-300" className="mb-8">{t('Research Directors')}</Eyebrow>
         <div className={`flex flex-wrap gap-x-16 gap-y-10 ${PEOPLE.associates.length ? 'mb-16' : ''}`}>
           {PEOPLE.core.map((p) => <PersonCard key={p.name} person={p} />)}
         </div>
       </AnimateIn>
       {PEOPLE.associates.length > 0 && (
       <AnimateIn>
-        <Eyebrow as="h3" tone="text-salt-300" className="mb-8">{t('Research assistants')}</Eyebrow>
+        <Eyebrow as="h3" tone="text-salt-300" className="mb-8">{t('Research Collaborators')}</Eyebrow>
         <div className="flex flex-wrap gap-x-16 gap-y-10">
           {PEOPLE.associates.map((p) => <PersonCard key={p.name} person={p} small />)}
         </div>
