@@ -2956,6 +2956,7 @@ export const PEOPLE = {
   ],
   associates: [
     { name: 'Laura Prieto', affiliation: 'Nagoya University, Japan', avatar: 'images/people/laura-prieto.webp', website: 'https://lauraprieto.my.canva.site/' },
+    { name: 'Roger Paton Gutiérrez', affiliation: 'Universidad Católica Boliviana, Bolivia', avatar: 'images/people/roger-paton.jpg', website: 'https://roger-paton-ai.github.io/en/' },
   ],
 };
 
