@@ -321,5 +321,6 @@
  "Download the panel (one row per municipality and month)": "Descargar el panel (una fila por municipio y mes)",
  "Both files are compressed: the CSV as .csv.gz, which pandas reads as it is (elsewhere, decompress it with gunzip or 7-Zip), and the Stata file as .dta.zip (in Stata, unzipfile). The Stata file (Stata 14 or later) has the names of the places, a label for every variable and notes on how it was built, and opens declared as a monthly panel (xtset unit_id ym, ym in %tm).": "Ambos archivos están comprimidos: el CSV como .csv.gz, que pandas lee tal cual (en otros programas, descomprímalo con gunzip o 7-Zip), y el archivo de Stata como .dta.zip (en Stata, unzipfile). El archivo de Stata (Stata 14 o posterior) tiene los nombres de los lugares, una etiqueta para cada variable y notas sobre cómo se construyó, y se abre declarado como panel mensual (xtset unit_id ym, ym en %tm).",
  "Month": "Mes",
- ", computed on the logs of the positive values because they are very skewed; zeros are in the lowest class": ", calculados sobre los logaritmos de los valores positivos porque son muy asimétricos; los ceros están en la clase más baja"
+ ", computed on the logs of the positive values because they are very skewed; zeros are in the lowest class": ", calculados sobre los logaritmos de los valores positivos porque son muy asimétricos; los ceros están en la clase más baja",
+ "Learn with geo4bolivia": "Aprenda con geo4bolivia"
 }

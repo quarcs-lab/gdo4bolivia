@@ -34,7 +34,7 @@ Its indicators build on the [Atlas de los ODS en Bolivia 2026](https://atlasods.
 | Website | [quarcs-lab.github.io/gdo4bolivia](https://quarcs-lab.github.io/gdo4bolivia/): indicators, tools, projects and insights | [quarcs-lab.github.io/geo4bolivia](https://quarcs-lab.github.io/geo4bolivia/): [get started](https://quarcs-lab.github.io/geo4bolivia/get-started.html), [articles](https://quarcs-lab.github.io/geo4bolivia/articles/) and the [function reference](https://quarcs-lab.github.io/geo4bolivia/reference/) |
 | Use it | Every file is a plain URL; nothing to install | `pip install geo4bolivia` ([PyPI](https://pypi.org/project/geo4bolivia/)) |
 
-The package reads the files of this repository, so the data can be updated without a new release of the package. Both repositories carry the same version tags: `ref="v0.10.0"` in the package loads the data as they were at that release.
+The package reads the files of this repository, so the data can be updated without a new release of the package. Both repositories carry the same version tags: `ref="v0.11.0"` in the package loads the data as they were at that release.
 
 ## 🚀 Quickstart
 
@@ -116,7 +116,7 @@ geo.combine({"ntl_viirs": "ntl_sum", "sdg": "population"},
             scale="map343")                        # two datasets, one panel
 geo.load("ntl_viirs_m", periods=["2013-12", "2024-12"])  # two months of lights
 geo.breaks("ntl_viirs")                            # where the lights change source
-geo.load("sdg01", ref="v0.10.0")                   # a frozen release of the data
+geo.load("sdg01", ref="v0.11.0")                   # a frozen release of the data
 geo.map(mpi, "sdg1_2_mpi", year=2024)              # interactive map (Plotly)
 ```
 

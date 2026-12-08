@@ -11,6 +11,16 @@ const NTL4BOLIVIA_REPO = 'https://github.com/quarcs-lab/ntl4bolivia';   // NTL4B
 export const PACKAGE_DOCS_URL = 'https://quarcs-lab.github.io/geo4bolivia/';
 export const PACKAGE_REPO_URL = 'https://github.com/quarcs-lab/geo4bolivia';
 export const PACKAGE_COLAB_URL = 'https://colab.research.google.com/github/quarcs-lab/geo4bolivia/blob/main/notebooks/get-started.ipynb';
+// The package documentation's articles on the night-time lights (the `guides` row of their pages)
+const ARTICLES_URL = PACKAGE_DOCS_URL + 'articles/';
+const NTL_GUIDE = { title: 'Which dataset, which statistic', url: ARTICLES_URL + 'ntl-guide.html' };
+const NTL_CASE = { title: 'Case study, 1992–2024', url: ARTICLES_URL + 'case-study-ntl.html' };
+const NTL_DEVELOPMENT = { title: 'Lights and development', url: ARTICLES_URL + 'ntl-development.html' };
+const NTL_MONTHLY = { title: 'Seasons and shocks', url: ARTICLES_URL + 'ntl-monthly.html' };
+const NTL_BREAKS = { title: 'Breaks and monthly data', url: ARTICLES_URL + 'time-breaks.html' };
+const NTL_GUIDES_ANNUAL = [NTL_GUIDE, NTL_CASE, NTL_DEVELOPMENT, NTL_BREAKS];
+const NTL_GUIDES_MONTHLY = [NTL_GUIDE, NTL_MONTHLY, NTL_CASE, NTL_BREAKS];
+const NTL_GUIDE_LINE = '# Guide: ' + ARTICLES_URL + 'ntl-guide.html';
 export const RAW_URL = 'https://raw.githubusercontent.com/quarcs-lab/gdo4bolivia/main/';
 export const COLAB_URL = 'https://colab.research.google.com/github/quarcs-lab/gdo4bolivia/blob/main/notebooks/';
 export const COLAB_EMPTY = 'https://colab.research.google.com/notebooks/empty.ipynb';
@@ -2305,6 +2315,7 @@ px.scatter(dep.sort_values("index_sdg17"), x="index_sdg17", y="department",
     code: {
       python: `${PYTHON_SETUP}
 
+${NTL_GUIDE_LINE}
 # NTL4Bolivia's own department values (every pixel of each department)
 dep = geo.load("ntl_viirs", scale="department", variables="ln_ntl_mean",
                names=True)
@@ -2325,6 +2336,7 @@ px.line(dep, x="year", y="ln_ntl_mean", color="department",
       ...wideTabs('ntl_viirs', 'map343', 'ln_ntl_mean_2024', 'Log mean light over land', 'Log mean light over land, 2024',
                   undefined, { headlines: true }),
     },
+    guides: NTL_GUIDES_ANNUAL,
     examples: [
       {
         title: 'Map the growth of light within the VIIRS era',
@@ -2359,6 +2371,15 @@ px.bar(dep, x="department", y="ntl_gini",
        labels={"ntl_gini": "Gini index of the light over land"},
        title="Inequality of light inside each department, 2024")`,
       },
+      {
+        title: 'Do the VIIRS-like and DMSP-like lights agree?',
+        text: 'NTL4Bolivia publishes two lights built from different satellites, in different units. geo.compare_series() measures, year by year, how closely they rank the municipalities, the correlation of their logarithms and the share of units more than ten percentile points apart. The breaks of either series are drawn and named; each year is compared within itself, so they do not mix the two sides.',
+        code: `${PYTHON_SETUP}
+
+res = geo.compare_series("ntl_viirs", "ntl_dmsp", "ntl_mean")
+print(res.interpret())
+res.fig`,
+      },
     ],
   },
   {
@@ -2386,6 +2407,7 @@ px.bar(dep, x="department", y="ntl_gini",
       python: `${PYTHON_SETUP}
 import pandas as pd
 
+${NTL_GUIDE_LINE}
 # Bolivia's mean light, original and reharmonized (NTL4Bolivia's national values)
 orig = geo.load("ntl_viirs", scale="country", variables="ntl_mean")
 rh = geo.load("ntl_viirs_rh", scale="country", variables="ntl_mean_rh")
@@ -2408,6 +2430,7 @@ px.line(dep, x="year", y="ln_ntl_mean_rh", color="department",
       ...wideTabs('ntl_viirs_rh', 'map343', 'ln_ntl_mean_rh_2024', 'Log mean light, reharmonized', 'Log mean light over land, reharmonized, 2024',
                   undefined, { headlines: true }),
     },
+    guides: NTL_GUIDES_ANNUAL,
     examples: [
       {
         title: 'A municipality with its interval',
@@ -2428,6 +2451,16 @@ px.line(alto, x="year", y="value", color="variable",
 
 df = geo.load("ntl_viirs_rh", variables="ln_ntl_mean_rh", years=[2005, 2024])
 geo.map(df, "ln_ntl_mean_rh", change=True)`,
+      },
+      {
+        title: 'How much did the reharmonization change?',
+        text: 'The original and the reharmonized series, year by year. They rank the municipalities almost alike from 2012 on and part most in era 1 (1992–2011), which the reharmonization rescaled unit by unit; the ratio of their means shows the level shift. The reharmonized columns end in _rh, hence variable_b.',
+        code: `${PYTHON_SETUP}
+
+res = geo.compare_series("ntl_viirs", "ntl_viirs_rh", "ntl_mean",
+                         variable_b="ntl_mean_rh")
+print(res.interpret())
+res.fig`,
       },
     ],
   },
@@ -2455,6 +2488,7 @@ geo.map(df, "ln_ntl_mean_rh", change=True)`,
     code: {
       python: `${PYTHON_SETUP}
 
+${NTL_GUIDE_LINE}
 # NTL4Bolivia's own department values (every pixel of each department)
 dep = geo.load("ntl_dmsp", scale="department", variables="ln_ntl_mean",
                names=True)
@@ -2475,6 +2509,7 @@ px.line(dep, x="year", y="ln_ntl_mean", color="department",
       ...wideTabs('ntl_dmsp', 'map343', 'ln_ntl_mean_2024', 'Log mean light over land', 'Log mean light over land (DMSP-like), 2024',
                   undefined, { headlines: true }),
     },
+    guides: NTL_GUIDES_ANNUAL,
     examples: [
       {
         title: 'How many municipalities the satellites see',
@@ -2510,6 +2545,15 @@ px.scatter(df, x="ln_ntl_mean_viirs", y="ln_ntl_mean_dmsp", hover_name="name",
                    "ln_ntl_mean_dmsp": "Log mean light, DMSP-like"},
            title="Two night-light series, 2024")`,
       },
+      {
+        title: 'How closely does the DMSP-like light follow the VIIRS-like one?',
+        text: 'Since 2014 the DMSP-like light is derived from VIIRS images. geo.compare_series() compares it with the VIIRS-like light in each year from 2014: the rank correlation, the correlation of the logarithms, and the municipalities the two series rank most differently. The two are in different units, so their levels are not compared.',
+        code: `${PYTHON_SETUP}
+
+res = geo.compare_series("ntl_dmsp", "ntl_viirs", "ntl_mean", first=2014)
+print(res.interpret())
+res.fig`,
+      },
     ],
   },
   {
@@ -2537,6 +2581,7 @@ px.scatter(df, x="ln_ntl_mean_viirs", y="ln_ntl_mean_dmsp", hover_name="name",
       python: `${PYTHON_SETUP}
 import pandas as pd
 
+${NTL_GUIDE_LINE}
 # Bolivia's mean light, original and reharmonized (NTL4Bolivia's national values)
 orig = geo.load("ntl_dmsp", scale="country", variables="ntl_mean")
 rh = geo.load("ntl_dmsp_rh", scale="country", variables="ntl_mean_rh")
@@ -2559,6 +2604,7 @@ px.line(dep, x="year", y="ln_ntl_mean_rh", color="department",
       ...wideTabs('ntl_dmsp_rh', 'map343', 'ln_ntl_mean_rh_2024', 'Log mean light, reharmonized', 'Log mean light over land (DMSP-like), reharmonized, 2024',
                   undefined, { headlines: true }),
     },
+    guides: NTL_GUIDES_ANNUAL,
     examples: [
       {
         title: 'A city with its interval',
@@ -2579,6 +2625,16 @@ px.line(city, x="year", y="value", color="variable",
 
 df = geo.load("ntl_dmsp_rh", variables="ln_ntl_mean_rh", years=[2000, 2024])
 geo.map(df, "ln_ntl_mean_rh", change=True)`,
+      },
+      {
+        title: 'How much did the reharmonization change?',
+        text: 'The original and the reharmonized DMSP-like series, year by year. The reharmonization rescaled era 1 (1992–2013) unit by unit: the ratio of their means shows the level shift, and the rank correlation how little it reorders the municipalities. The reharmonized columns end in _rh, hence variable_b.',
+        code: `${PYTHON_SETUP}
+
+res = geo.compare_series("ntl_dmsp", "ntl_dmsp_rh", "ntl_mean",
+                         variable_b="ntl_mean_rh")
+print(res.interpret())
+res.fig`,
       },
     ],
   },
@@ -2607,6 +2663,7 @@ geo.map(df, "ln_ntl_mean_rh", change=True)`,
       python: `${PYTHON_SETUP}
 import pandas as pd
 
+${NTL_GUIDE_LINE}
 # Bolivia's mean light month by month (NTL4Bolivia's national values)
 bo = geo.load("ntl_viirs_m", scale="country", variables="ntl_mean")
 bo["date"] = pd.to_datetime(bo[["year", "month"]].assign(day=1))
@@ -2627,6 +2684,7 @@ px.line(city, x="date", y="ntl_mean",
       ...wideTabs('ntl_viirs_m', 'map343', 'ln_ntl_mean_2024m12', 'Log mean light over land', 'Log mean light over land, December 2024',
                   undefined, { headlines: true }),
     },
+    guides: NTL_GUIDES_MONTHLY,
     examples: [
       {
         title: 'December to December, 2013 to 2024',
@@ -2661,6 +2719,15 @@ px.bar(share, x="month", y="share", color="flag",
        labels={"share": "Share of municipality-months"},
        title="Cloudy months and fires by calendar month, 2013-2024")`,
       },
+      {
+        title: 'The seasons of the light, by department',
+        text: 'geo.seasonality() divides each month by its municipality’s mean in the same year, averages over 2017–2024 (after the January 2017 step) and draws the median per department. Part of the cycle is clouds in the rainy season and fires in the dry season, which the flags flag_obs_gap and flag_fire mark.',
+        code: `${PYTHON_SETUP}
+
+res = geo.seasonality("ntl_viirs_m", "ntl_mean", by="department", first=2017)
+print(res.interpret())
+res.fig`,
+      },
     ],
   },
   {
@@ -2688,6 +2755,7 @@ px.bar(share, x="month", y="share", color="flag",
       python: `${PYTHON_SETUP}
 import pandas as pd
 
+${NTL_GUIDE_LINE}
 # Bolivia's mean light around the seam, original and reharmonized
 keep = dict(scale="country", years=range(2008, 2017))
 orig = geo.load("ntl_viirs_m", variables="ntl_mean", **keep)
@@ -2710,6 +2778,7 @@ px.line(bo, x="month", y="ntl_mean_rh", color="year",
       ...wideTabs('ntl_viirs_m_rh', 'map343', 'ln_ntl_mean_rh_2024m12', 'Log mean light, reharmonized', 'Log mean light over land, reharmonized, December 2024',
                   undefined, { headlines: true }),
     },
+    guides: NTL_GUIDES_MONTHLY,
     examples: [
       {
         title: 'Months into years',
@@ -2734,6 +2803,16 @@ px.line(df, x="year", y="ntl_mean_rh", color="series",
 df = geo.load("ntl_viirs_m_rh", variables="ln_ntl_mean_rh",
               periods=["2017-12", "2024-12"])
 geo.map(df, "ln_ntl_mean_rh", change=True)`,
+      },
+      {
+        title: 'The 2020 dip, against the same months of 2017–2019',
+        text: 'geo.anomalies() compares each month of 2020 and 2021 with the mean of the same calendar month in 2017–2019, in percent (100 × the difference of the logarithms), so the seasons cancel out. The heatmap shows the median municipality; period="2020-08" maps one month instead.',
+        code: `${PYTHON_SETUP}
+
+res = geo.anomalies("ntl_viirs_m_rh", "ntl_mean_rh", baseline=(2017, 2019),
+                    first="2020-01", last="2021-12")
+print(res.interpret())
+res.fig`,
       },
     ],
   },
@@ -3451,6 +3530,7 @@ theil.fig` },
     date: '2026-12-08', pinned: true,
     links: [
       { label: 'Visit the Atlas', url: 'https://quarcs-lab.github.io/ntl4bolivia/', kind: 'external' },
+      { label: 'Case study with geo4bolivia', url: NTL_CASE.url, kind: 'external' },
     ],
     related: ['municipalities343-ntl-viirs', 'municipalities343-ntl-viirs-rh', 'municipalities343-ntl-dmsp',
               'municipalities343-ntl-dmsp-rh', 'municipalities343-ntl-viirs-m', 'municipalities343-ntl-viirs-m-rh',

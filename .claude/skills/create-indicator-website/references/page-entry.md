@@ -29,6 +29,9 @@ Variables, sources, license and references come from the metadata; do not repeat
   examples: [                                                // optional: short recipes under the code tabs
     { title: 'Map the growth of light within the VIIRS era', text: 'One sentence on what it shows.', code: `${PYTHON_SETUP}\n...` },
   ],
+  guides: [                                                  // optional: articles of the package docs on this data
+    { title: 'Which dataset, which statistic', url: 'https://quarcs-lab.github.io/geo4bolivia/articles/ntl-guide.html' },
+  ],                                                         // shown under the python tab as "Learn with geo4bolivia"
 },
 ```
 

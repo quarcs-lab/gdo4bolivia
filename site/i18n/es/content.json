@@ -702,6 +702,24 @@
     {
      "title": "Desigualdad de la luz dentro de cada departamento",
      "text": "Agregar el panel municipal devuelve los valores departamentales propios de NTL4Bolivia, calculados sobre todos los píxeles: los totales suman, y también están los estadísticos que ninguna regla puede agregar, como el índice de Gini de la luz."
+    },
+    {
+     "title": "¿Coinciden las luces tipo VIIRS y tipo DMSP?",
+     "text": "NTL4Bolivia publica dos luces construidas con satélites distintos, en unidades distintas. geo.compare_series() mide, año por año, cuán parecido ordenan a los municipios, la correlación de sus logaritmos y la proporción de unidades separadas por más de diez puntos percentiles. Los quiebres de cada serie se dibujan y se nombran; cada año se compara consigo mismo, así que no mezclan los dos lados."
+    }
+   ],
+   "guides": [
+    {
+     "title": "Qué conjunto, qué estadístico"
+    },
+    {
+     "title": "Estudio de caso, 1992–2024"
+    },
+    {
+     "title": "Luces y desarrollo"
+    },
+    {
+     "title": "Quiebres y datos mensuales"
     }
    ]
   },
@@ -734,6 +752,24 @@
     {
      "title": "Crecimiento a través de la costura, de 2005 a 2024",
      "text": "El cambio del logaritmo de la luz media rearmonizada de 2005 a 2024. La costura está ajustada, por lo que geo4bolivia solo la anota, pero advierte sobre el salto de enero de 2017, que la corrección reduce sin eliminar; la evaluación de NTL4Bolivia no recomienda ninguna serie para el crecimiento a través de la costura, porque su prueba carece de potencia."
+    },
+    {
+     "title": "¿Cuánto cambió la rearmonización?",
+     "text": "La serie original y la rearmonizada, año por año. Ordenan a los municipios casi igual desde 2012 y se apartan más en la era 1 (1992–2011), que la rearmonización reescaló unidad por unidad; la razón de sus medias muestra el cambio de nivel. Las columnas rearmonizadas terminan en _rh, de ahí variable_b."
+    }
+   ],
+   "guides": [
+    {
+     "title": "Qué conjunto, qué estadístico"
+    },
+    {
+     "title": "Estudio de caso, 1992–2024"
+    },
+    {
+     "title": "Luces y desarrollo"
+    },
+    {
+     "title": "Quiebres y datos mensuales"
     }
    ]
   },
@@ -770,6 +806,24 @@
     {
      "title": "Luz tipo DMSP y tipo VIIRS, 2024",
      "text": "Las dos series miden la luz en escalas y grillas distintas; entre municipios, sus logaritmos se alinean estrechamente."
+    },
+    {
+     "title": "¿Cuánto sigue la luz tipo DMSP a la tipo VIIRS?",
+     "text": "Desde 2014 la luz tipo DMSP se deriva de imágenes VIIRS. geo.compare_series() la compara con la luz tipo VIIRS en cada año desde 2014: la correlación de rangos, la correlación de los logaritmos y los municipios que las dos series ordenan más distinto. Las dos están en unidades distintas, así que no se comparan sus niveles."
+    }
+   ],
+   "guides": [
+    {
+     "title": "Qué conjunto, qué estadístico"
+    },
+    {
+     "title": "Estudio de caso, 1992–2024"
+    },
+    {
+     "title": "Luces y desarrollo"
+    },
+    {
+     "title": "Quiebres y datos mensuales"
     }
    ]
   },
@@ -802,6 +856,24 @@
     {
      "title": "Crecimiento a través de la costura, de 2000 a 2024",
      "text": "El cambio del logaritmo de la luz media rearmonizada de 2000 a 2024. La costura está ajustada, por lo que geo4bolivia solo la anota, pero advierte sobre el salto de enero de 2017, que la corrección reduce sin eliminar; la evaluación de NTL4Bolivia no recomienda ninguna serie para el crecimiento a través de la costura."
+    },
+    {
+     "title": "¿Cuánto cambió la rearmonización?",
+     "text": "La serie tipo DMSP original y la rearmonizada, año por año. La rearmonización reescaló la era 1 (1992–2013) unidad por unidad: la razón de sus medias muestra el cambio de nivel, y la correlación de rangos cuán poco reordena a los municipios. Las columnas rearmonizadas terminan en _rh, de ahí variable_b."
+    }
+   ],
+   "guides": [
+    {
+     "title": "Qué conjunto, qué estadístico"
+    },
+    {
+     "title": "Estudio de caso, 1992–2024"
+    },
+    {
+     "title": "Luces y desarrollo"
+    },
+    {
+     "title": "Quiebres y datos mensuales"
     }
    ]
   },
@@ -838,6 +910,24 @@
     {
      "title": "Nubes e incendios",
      "text": "La proporción de municipios marcados en cada mes del calendario, de 2013 a 2024: meses sin una observación libre de nubes (flag_obs_gap) y meses con luz de incendios (flag_fire)."
+    },
+    {
+     "title": "Las estaciones de la luz, por departamento",
+     "text": "geo.seasonality() divide cada mes entre la media de su municipio en el mismo año, promedia 2017–2024 (después del salto de enero de 2017) y dibuja la mediana de cada departamento. Parte del ciclo son las nubes de la época de lluvias y los incendios de la época seca, que marcan las banderas flag_obs_gap y flag_fire."
+    }
+   ],
+   "guides": [
+    {
+     "title": "Qué conjunto, qué estadístico"
+    },
+    {
+     "title": "Estaciones y choques"
+    },
+    {
+     "title": "Estudio de caso, 1992–2024"
+    },
+    {
+     "title": "Quiebres y datos mensuales"
     }
    ]
   },
@@ -870,6 +960,24 @@
     {
      "title": "De diciembre a diciembre, de 2017 a 2024",
      "text": "El cambio del logaritmo de la luz media rearmonizada entre diciembre de 2017 y diciembre de 2024, después de todos los quiebres de la serie."
+    },
+    {
+     "title": "La caída de 2020, frente a los mismos meses de 2017–2019",
+     "text": "geo.anomalies() compara cada mes de 2020 y 2021 con la media del mismo mes calendario en 2017–2019, en porcentaje (100 × la diferencia de los logaritmos), de modo que las estaciones se cancelan. El mapa de calor muestra el municipio mediano; period=\"2020-08\" mapea un solo mes."
+    }
+   ],
+   "guides": [
+    {
+     "title": "Qué conjunto, qué estadístico"
+    },
+    {
+     "title": "Estaciones y choques"
+    },
+    {
+     "title": "Estudio de caso, 1992–2024"
+    },
+    {
+     "title": "Quiebres y datos mensuales"
     }
    ]
   },
@@ -1597,6 +1705,9 @@
    "links": [
     {
      "label": "Visitar el Atlas"
+    },
+    {
+     "label": "Estudio de caso con geo4bolivia"
     }
    ]
   },

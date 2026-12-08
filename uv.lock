@@ -1022,7 +1022,7 @@ wheels = [
 
 [[package]]
 name = "gdo4bolivia"
-version = "0.10.0"
+version = "0.11.0"
 source = { virtual = "." }
 dependencies = [
     { name = "geo4bolivia", extra = ["all"] },
@@ -1051,7 +1051,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "geo4bolivia", extras = ["all"], specifier = ">=0.10.0" }]
+requires-dist = [{ name = "geo4bolivia", extras = ["all"], specifier = ">=0.11.0" }]
 
 [package.metadata.requires-dev]
 analysis = [
@@ -1076,7 +1076,7 @@ dev = [
 
 [[package]]
 name = "geo4bolivia"
-version = "0.10.0"
+version = "0.11.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "esda", version = "2.9.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -1103,9 +1103,9 @@ dependencies = [
     { name = "spreg", version = "1.9.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "statsmodels" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/91/13/72c3dc8135660be2f7ec7459439b964c13cae2aee93ff4aa3e4c9a63de99/geo4bolivia-0.10.0.tar.gz", hash = "sha256:814e3ce6684055e3e8de4a026dc752f68ec15e180372d50f7e54ae3f954061ae", size = 313751, upload-time = "2026-12-08T02:33:01.525Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8e/8a/aed8ae186f8d733f9b2a7092e408c485c1caabaa1bf9ad202c7be2ad6532/geo4bolivia-0.11.0.tar.gz", hash = "sha256:4d4e0bcfc28ae621c41e35d4677767ecac7f226c9c3224ab584e881566dd847f", size = 327821, upload-time = "2026-12-08T04:29:00.369Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9e/01/d98e4643a8f179ce992e8879ac76bff73eb4f948dcca25ffba0db0ecde6e/geo4bolivia-0.10.0-py3-none-any.whl", hash = "sha256:e681ca6339e86a7fe3f90da2e1daed25be40ab1ce8a7c21ba47e03628b39507d", size = 363492, upload-time = "2026-12-08T02:33:00.099Z" },
+    { url = "https://files.pythonhosted.org/packages/47/73/f10b8f301a5e96eb6114db93cd26985c87e6e3cea64ddf201000fb159d44/geo4bolivia-0.11.0-py3-none-any.whl", hash = "sha256:d2e9025acbbf3d93c2fb8cc57686090a6e0aef6147160597170be797e6e09a8c", size = 378334, upload-time = "2026-12-08T04:28:58.785Z" },
 ]
 
 [package.optional-dependencies]

@@ -472,7 +472,24 @@ const CODE_TABS = [['python', 'Python · package'], ['pandas', 'Python · URL'],
 const CODE_LANG = { pandas: 'python', gpkg: 'python', geolibre: 'python' };
 const CODE_TITLE = { python: 'Colab · with geo4bolivia', pandas: 'Colab · without the package', gpkg: 'Colab · the wide GeoPackage', geolibre: 'Colab · GeoLibre' };
 
-const CodeTabs = ({ code, idPrefix, itemId, slot = '' }) => {
+// guides: optional [{ title, url }] (an indicator's articles in the package documentation), shown
+// under the first tab's box ('python', the one that uses the package), so the row hides with its tab
+const GuideLinks = ({ guides }) => (
+  <p className="mt-3 text-sm text-salt-300 leading-relaxed">
+    <span className="font-semibold text-salt-200">{t('Learn with geo4bolivia')}:</span>{' '}
+    {guides.map((g, i) => (
+      <React.Fragment key={g.url}>
+        {i > 0 && <span aria-hidden="true" className="text-salt-500"> · </span>}
+        <a href={g.url} target="_blank" rel="noopener noreferrer" hrefLang={language() === 'es' ? 'en' : undefined}
+           className="text-brand-turquoise underline decoration-brand-turquoise/50 underline-offset-2 hover:decoration-brand-turquoise">
+          {g.title}<span className="sr-only"> {t('(opens in a new tab)')}</span>
+        </a>
+      </React.Fragment>
+    ))}
+  </p>
+);
+
+const CodeTabs = ({ code, idPrefix, itemId, slot = '', guides }) => {
   const tabs = CODE_TABS.filter(([k]) => code[k]);
   const [active, setActive] = useState(tabs[0][0]);
   // ARIA tabs pattern: arrow keys (and Home/End) move between tabs; only the active tab is in the tab order
@@ -499,6 +516,7 @@ const CodeTabs = ({ code, idPrefix, itemId, slot = '' }) => {
       {tabs.map(([k]) => (
         <div key={k} role="tabpanel" id={`${idPrefix}-panel-${k}`} aria-labelledby={`${idPrefix}-tab-${k}`} hidden={active !== k}>
           <CodeBlock code={code[k]} language={CODE_LANG[k] || k} title={t(CODE_TITLE[k] || 'example')} colab={itemId ? snippetPath(itemId, slot + k) : true} />
+          {k === 'python' && guides?.length > 0 && <GuideLinks guides={guides} />}
         </div>
       ))}
     </div>
@@ -2240,7 +2258,7 @@ const IndicatorDetail = ({ item }) => {
           : <MetadataStatus state={meta} ids={ids} />}
       </Block>
       <Block title={t('Use it in your code')} id="d-code">
-        <CodeTabs code={item.code} idPrefix={`code-${item.id}`} itemId={item.id} />
+        <CodeTabs code={item.code} idPrefix={`code-${item.id}`} itemId={item.id} guides={item.guides} />
         {item.examples?.length > 0 && <CodeExamples examples={item.examples} itemId={item.id} />}
       </Block>
       <Block title={t('License')} id="d-license">

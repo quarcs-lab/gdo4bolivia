@@ -65,6 +65,7 @@ Copy an existing entry (e.g. `municipalities343-sdg01`) and change every field. 
 | `code` | yes | | The four code tabs ([Code](#code)) |
 | `aiPrompts` | yes, 4–6 | no | The AI Notebook's questions for Gemini ([AI Notebook](#ai-notebook)) |
 | `examples` | optional | `title`, `text` | More examples under the code tabs: `{ title, text, code }` |
+| `guides` | optional | `title` | Articles that teach the data, `[{ title, url }]`: a "Learn with geo4bolivia" row under the first code tab (`python`), links in a new tab (`hreflang="en"` on the Spanish site) |
 | `notice` | optional | yes | An amber caveat under About (e.g. nominal years) |
 
 ### Code
@@ -172,7 +173,7 @@ Geospatial files come before the non-spatial ones, and GitHub comes last. Add a 
 | About the dataset | `#d-about` | `description`, the `notice` (if any), Original source (sources with `geo:role: original`) | entry, metadata |
 | Explore the map | `#d-map` | The Our map \| GeoLibre switch; the interactive map (any variable and year, or the change between the first and last year, or between the two `geo:map.panels` when set; five Fisher–Jenks classes; on logs for very skewed variables, with zeros in the lowest class) or GeoLibre's viewer, embedded. On monthly data the map has a Year select (with "Change") and a Month select of that year's months | metadata, `geolibre` |
 | Variables | `#d-variables` | Name, label, description of every column; then the fields found only in the files of coarser scales, each marked "only in the files of: departments, country" | metadata |
-| Use it in your code | `#d-code` | The four code tabs, each with Copy and Open in Colab; then More examples | `code`, `examples` |
+| Use it in your code | `#d-code` | The four code tabs, each with Copy and Open in Colab; under the `python` tab, the `guides` row (if any); then More examples | `code`, `guides`, `examples` |
 | License | `#d-license` | The data's license and each source's | metadata |
 | Cite this dataset | `#d-cite` | APA citations with copy buttons: original sources, the observatory, other sources | metadata, `CITATION_APA` |
 | References | `#d-refs` | Every source with its link | metadata |
@@ -240,7 +241,7 @@ They are not translated.
 
 The website is bilingual; the indicator is not complete until its Spanish is:
 
-- **`site/i18n/es/content.json`** `items.<id>`: every prose field of the entry, i.e. `title`, `scope`, `summary`, `description`, `geography`, `period`, `frequency`, `categories`, `tags`, `imageAlt`, `mapAlt`, `notice`, and each example's `title` and `text`.
+- **`site/i18n/es/content.json`** `items.<id>`: every prose field of the entry, i.e. `title`, `scope`, `summary`, `description`, `geography`, `period`, `frequency`, `categories`, `tags`, `imageAlt`, `mapAlt`, `notice`, each example's `title` and `text`, and each guide's `title`.
 - **`site/i18n/es/metadata/<dataset>.json`**: the dataset's title and each variable's label and description.
 - Interface strings belong to the components, not the indicator: a new `t('…')` in `app.jsx` or `map.jsx` needs its Spanish in `ui.json`.
 - Never translated:

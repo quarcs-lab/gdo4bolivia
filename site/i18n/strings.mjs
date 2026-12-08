@@ -21,7 +21,7 @@ export const ITEM_FIELDS = {
   title: 1, summary: 1, description: 1, geography: 1, period: 1, frequency: 1, categories: 1, tags: 1,
   imageAlt: 1, mapAlt: 1, notice: 1, installNote: 1, team: 1, status: 1, subtype: 1,
   dateLabel: 1, time: 1, venue: 1, themes: 1, objectives: 1,
-  examples: ['title', 'text'], features: ['title', 'text'], tutorial: ['title', 'text'], links: ['label'],
+  examples: ['title', 'text'], features: ['title', 'text'], tutorial: ['title', 'text'], links: ['label'], guides: ['title'],
   summarySections: ['h', 'p'], media: ['label'],
 };
 // `scope` is prose on indicators and a pip command on packages

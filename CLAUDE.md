@@ -154,11 +154,11 @@ uv run python scripts/web_boundaries.py    # regenerate the website's boundaries
 ```
 
 - Always use `uv run` for Python and Jupyter.
-- **Where the package comes from.** `pyproject.toml` describes a project that is not published (`gdo4bolivia`, `package = false`) and depends on `geo4bolivia[all]>=0.10.0`, normally from PyPI. While a version is in development, `[tool.uv.sources]` points the dependency at a sibling checkout of the package, installed editable (`geo4bolivia = { path = "../geo4bolivia-package", editable = true }`), so edits there take effect here at once. That block is for development only: remove it and run `uv lock` once the version is on PyPI, so a fresh clone installs the released package.
+- **Where the package comes from.** `pyproject.toml` describes a project that is not published (`gdo4bolivia`, `package = false`) and depends on `geo4bolivia[all]>=0.11.0`, normally from PyPI. While a version is in development, `[tool.uv.sources]` points the dependency at a sibling checkout of the package, installed editable (`geo4bolivia = { path = "../geo4bolivia-package", editable = true }`), so edits there take effect here at once. That block is for development only: remove it and run `uv lock` once the version is on PyPI, so a fresh clone installs the released package.
 - **Package changes are made and tested in the package repository** (`uv sync --all-extras`, `uv run pytest -n 6 -p no:warnings` and `uv run ruff check src tests` there). Its data tests read this checkout when it sits next to the package under the repository's name (`gdo4bolivia`) or when `GEO4BOLIVIA_DATA_DIR` points to it, and GitHub otherwise. After a package change that touches the build helpers or the validator, also run `validate` and `pytest` here.
 - After changing anything in `raw/`, a `data/<dataset>/datapackage.json`, `geo/scales.yaml` or `builders/`, run `build`, `validate` and `pytest`, and commit the regenerated files.
 - **Dependencies.** The rule of a light default install with heavier libraries in extras (`[dynamics]`, `[mgwr]`, `[panel]`, `[raster]`, `[all]`) now belongs to the package repository (its `RELEASING.md`). Here `dependencies` holds only the package; the `analysis` group holds what the notebooks use besides it (matplotlib, seaborn, folium, contextily, splot, scikit-learn, xgboost, jupyter, jupytext, expdpy, geometrics) and the `dev` group what the builders, tests and image scripts need (openpyxl for the Atlas workbook, pytest, pillow). The `constraint-dependencies` (numba, quantecon, giddy) mirror the package's.
-- **Versions and releases.** The package is released from its own repository (`RELEASING.md` there). This repository is tagged with the same `vX.Y.Z` at each release, so `ref="v0.10.0"` freezes the data; keep `version` in `pyproject.toml` and `CITATION.cff` equal to the package version. Data changes need no release: the package reads `main` by default.
+- **Versions and releases.** The package is released from its own repository (`RELEASING.md` there). This repository is tagged with the same `vX.Y.Z` at each release, so `ref="v0.11.0"` freezes the data; keep `version` in `pyproject.toml` and `CITATION.cff` equal to the package version. Data changes need no release: the package reads `main` by default.
 - In a builder or a script, `geo4bolivia.scales` is the public function `geo.scales()` (a table), not the module; for the registry use `from geo4bolivia.scales import scales as registry`.
 - Commit `uv.lock` after changing dependencies. Never commit `.venv/`.
 - The notebooks install packages only when they are missing, so they run unchanged in Colab and locally.
@@ -237,6 +237,9 @@ geo.correlation("sdg01"); geo.extremes(mpi, "sdg1_2_mpi", year=2024)   # correla
 geo.distribution(mpi, "sdg1_2_mpi", by="department")                  # distribution per year or per group
 geo.scatter("sdg", "urbanization", "index_sdg", year=2024)            # two variables, with a fitted line
 geo.trend("ntl_viirs", "ln_ntl_mean", by="department", first=2017)  # a variable over time
+geo.seasonality("ntl_viirs_m", "ntl_mean", by="department", first=2017)   # monthly: each month vs its year
+geo.anomalies("ntl_viirs_m", "ntl_mean", baseline=(2017, 2019), first=2020)   # vs the same months of 2017-2019
+geo.compare_series("ntl_viirs", "ntl_dmsp", "ntl_mean")   # do two series rank the units alike, year by year?
 geo.map(mpi, "sdg1_2_mpi", year=[2012, 2024], scheme="fisher_jenks")  # a Plotly figure: both years, common classes
 geo.map(mpi, "sdg1_2_mpi", change=True)                               # change between the first and last year
 w = geo.weights("map343", method="knn", k=6)                    # optional: every spatial function defaults to queen
@@ -261,7 +264,7 @@ df, df_def = geo.for_expdpy("ntl_viirs", variables="ln_ntl_mean", groups=["depar
 ```
 
 - **Use the package's analysis functions first.** Write an analysis by hand with esda, spreg or statsmodels, or hand the data to expdpy or geometrics, only for a method the package does not have (e.g. plain GWR, bivariate LISA, event studies, machine learning). Arguments and results of every function are in the reference, https://quarcs-lab.github.io/geo4bolivia/reference/; check a signature with `help(geo.lisa)` before writing code.
-- **Location of the data.** Outside the repo, the package reads from GitHub: `ref=` or `GEO4BOLIVIA_REF` pins a tag or commit (`ref="v0.10.0"`), and `GEO4BOLIVIA_DATA_DIR` points it to a checkout. Inside the repo it reads local files.
+- **Location of the data.** Outside the repo, the package reads from GitHub: `ref=` or `GEO4BOLIVIA_REF` pins a tag or commit (`ref="v0.11.0"`), and `GEO4BOLIVIA_DATA_DIR` points it to a checkout. Inside the repo it reads local files.
 - **Without the package**, use the raw URLs, e.g. `https://raw.githubusercontent.com/quarcs-lab/gdo4bolivia/main/data/ntl_viirs/map343/ntl_viirs.csv` (a monthly panel is `.csv.gz`, which `pd.read_csv` reads as it is).
 - **Documentation must always show both ways** of loading: with the package and with plain URLs.
 
