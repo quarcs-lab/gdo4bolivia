@@ -1477,35 +1477,38 @@
    ]
   },
   "bolivia-population-panel": {
-   "title": "Panel de población de Bolivia: 1992–2024",
+   "title": "Observatorio Censal de Bolivia: 1976–2024",
    "scope": "Por Favio Leiva",
-   "summary": "Compare cuatro censos de población en un mapa común de 339 municipios, descargue el panel y consulte cómo se armonizaron las cifras.",
-   "description": "Explore las cifras de población municipal de los censos bolivianos de 1992, 2001, 2012 y 2024. El panel armoniza los cuatro censos a la geografía de referencia de 339 municipios de 2015 que utiliza geo4bolivia, para facilitar las comparaciones en el tiempo. La aplicación documenta las fuentes y las decisiones de armonización y ofrece datos descargables. Desarrollada por Favio Leiva.",
+   "summary": "Explore cinco censos de población (1976–2024) en 290 Áreas Mínimas Comparables, además de paneles 1992–2024 en 339 municipios y 343 territorios, en 34 módulos temáticos.",
+   "description": "Observatorio censal interactivo (v1.1.1) que armoniza los censos bolivianos de 1976, 1992, 2001, 2012 y 2024 desde microdatos del INE en tres geografías documentadas: 290 Áreas Mínimas Comparables (AMC, 1976–2024; 256 municipios intactos y 34 uniones AMC documentadas con 98,28 % de asignación exacta en 1976), 339 municipios (1992–2024) y 343 territorios (1992–2024). Recorra 34 módulos censales —demografía, educación, trabajo, agua, saneamiento, vivienda, etnicidad y migración—, compare vistas total, hombres, mujeres y brecha en escala conjunta log(1+x), consulte trayectorias nacionales y territoriales y rankings de 10 mayores y 10 menores, exporte mapas PNG/SVG y paquetes CSV/GeoJSON/Shapefile, y revise 127 referencias bibliográficas. Bilingüe (ES/EN). Desarrollado por Favio Leiva.",
    "tags": [
     "población",
     "censo",
-    "municipios",
+    "290 AMC",
     "armonización"
    ],
-   "imageAlt": "Ilustración de cuatro años censales conectados en una línea de tiempo común",
+   "imageAlt": "Captura del Observatorio Censal de Bolivia con el mapa coroplético de población total 2024 en 290 Áreas Mínimas Comparables, la tendencia nacional 1976–2024 y los rankings de 10 mayores y 10 menores",
    "links": [
     {
      "label": "Abrir la aplicación"
+    },
+    {
+     "label": "Código fuente"
     }
    ]
   },
   "bolivia-agricultural-census-2013": {
-   "title": "Censo Agropecuario de Bolivia: 2013",
+   "title": "Observatorio del Censo Agropecuario de Bolivia: 2013",
    "scope": "Por Favio Leiva",
-   "summary": "Mapee y compare indicadores municipales de cultivos, ganadería, agua, trabajo y equipamiento del Censo Agropecuario de 2013.",
-   "description": "Explore el Censo Agropecuario de Bolivia de 2013 en 339 municipios. Seleccione indicadores, consulte la tabla municipal y descargue los datos para analizarlos. La aplicación incluye cultivos y superficies, ganadería, agua, trabajo, infraestructura, maquinaria y servicios, con notas sobre las fuentes y su interpretación. Desarrollada por Favio Leiva.",
+   "summary": "Mapee y compare 13 módulos ampliados, 11.829 indicadores analíticos y 611 códigos de productos del Censo Agropecuario de Bolivia 2013 en 339 municipios.",
+   "description": "Observatorio municipal interactivo del Censo Nacional Agropecuario 2013 de Bolivia (INE CNA 2013) enlazado a la geografía de referencia de 339 municipios de 2015 de GeoBolivia/DS4Bolivia vía geo4bolivia. Explore 20 temas interactivos en 13 módulos ampliados —ganadería por especie, 611 códigos de cultivos y usos, riego y tierras, maquinaria e infraestructura, trabajo familiar, tenencia de la UPA, bosques, pesca y crédito— con 11.829 indicadores analíticos en la ampliación (22.864 variables almacenadas incluyendo diagnósticos). Alterne entre conteos absolutos, tasas por UPA y por 1.000 habitantes estimados, compare el top 10 nacional de productos (kg, cabezas o hectáreas), consulte la tabla de 339 municipios, exporte mapas SVG y descargue paquetes en CSV, Parquet, GeoPackage y diccionario bilingüe con notas de verificación de fuentes. Bilingüe (ES/EN). Desarrollado por Favio Leiva.",
    "tags": [
     "agricultura",
     "censo 2013",
     "municipios",
     "mapa interactivo"
    ],
-   "imageAlt": "Ilustración de surcos agrícolas y una planta en crecimiento",
+   "imageAlt": "Captura del Observatorio del Censo Agropecuario 2013 con el mapa coroplético en quintiles verdes de existencias bovinas en 339 municipios, la ficha municipal de Sucre y el ranking de mayores valores",
    "links": [
     {
      "label": "Abrir la aplicación"
@@ -1513,17 +1516,17 @@
    ]
   },
   "bolivia-satellite-observatory": {
-   "title": "Observatorio satelital de Bolivia",
+   "title": "Observatorio Satelital de Bolivia",
    "scope": "Por Favio Leiva",
-   "summary": "Explore el clima, la vegetación, las luces nocturnas, las áreas quemadas y las partículas finas en 339 municipios.",
-   "description": "Compare mapas y series municipales de temperatura y precipitación, luces nocturnas de HKU y NASA Black Marble, índices de vegetación NDVI y EVI, áreas quemadas y PM2.5. La aplicación combina productos satelitales y climáticos, documenta su cobertura y ofrece descargas. Usa la geografía original de 339 municipios, sin armonizarla al mapa de 343 unidades del atlas. Desarrollada por Favio Leiva.",
+   "summary": "Explore siete productos satelitales y climáticos —temperatura ERA5, precipitación GPM, luces nocturnas HKU y Black Marble, área quemada, NDVI/EVI y PM2.5— en 339 municipios.",
+   "description": "Observatorio ambiental y satelital municipal que reúne siete productos trazables en 339 municipios de Bolivia (geografía original de referencia 2015, sin armonizar al mapa de 343 unidades del atlas): temperatura mensual ERA5 (1990–2026), precipitación GPM, luces nocturnas HKU (1992–2024), área quemada, índices de vegetación NDVI/EVI, calidad del aire PM2.5 y luces diarias NASA Black Marble. Alterne entre 10 resúmenes estadísticos (media, mediana, mínimo, máximo, desviación estándar, percentiles y rango intercuartílico) y escalas visuales lineal o logarítmica sin modificar los valores originales, consulte rankings Top 10 y Bottom 10, explore trayectorias multiterritoriales con bandas p10–p90 y p25–p75 por país, departamento o provincia, y descargue datos reproducibles por producto en CSV/ZIP junto con su documentación metodológica. Bilingüe (ES/EN). Desarrollado por Favio Leiva.",
    "tags": [
     "teledetección",
     "clima",
     "luces nocturnas",
     "PM2.5"
    ],
-   "imageAlt": "Ilustración de un satélite que observa la Tierra",
+   "imageAlt": "Captura del Observatorio Satelital de Bolivia con el mapa de temperatura media ERA5 de noviembre de 2025 en 339 municipios, medias históricas, escala térmica divergente y rankings Top 10 y Bottom 10",
    "links": [
     {
      "label": "Abrir la aplicación"

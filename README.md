@@ -240,9 +240,9 @@ geo4bolivia covers the fundamentals on its own; the two companions take over whe
   - [monthly VIIRS-like, April 1992 – December 2024](https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-viirs-like-monthly-original) (`ntl_viirs_m`) and [reharmonized](https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-viirs-like-monthly-reharmonized) (`ntl_viirs_m_rh`)
   - [Black Marble, night by night](https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-black-marble-daily): NASA's daily light since January 2012
 - Dashboards by Favio Leiva:
-  - [Bolivia Population Panel, 1992–2024](https://geo4bolivialeiva2026.netlify.app/panel339/): four population censuses on a common map of 339 municipalities, with the panel to download
-  - [Bolivia Agricultural Census, 2013](https://geo4boliviaagricultureleiva2026.netlify.app/agro2013/): municipal indicators on crops, livestock, water, labour and equipment
-  - [Bolivia Satellite Observatory](https://geo4boliviasatellitesleiva2026.netlify.app/): climate, vegetation, night-time lights, burned area and fine particulate matter across 339 municipalities
+  - [Bolivia Census Observatory, 1976–2024](https://geo4boliviacensus2026.vercel.app/PanelAMC/index.html?measure=C12_COUNT_pop_total&year=2024&sex=total&lang=es): five population censuses (1976–2024) across 290 Minimum Comparable Areas plus 1992–2024 panels on 339 municipalities and 343 territories, across 34 thematic modules
+  - [Bolivia Agricultural Census Observatory, 2013](https://geo4boliviaagriculture2026-livid.vercel.app/Agro2013/index.html): 13 expanded modules, 11,829 analytical indicators, and 611 product codes across 339 municipalities
+  - [Bolivia Satellite Observatory](https://geo4boliviasatellites2026-gamma.vercel.app/?product=era5&variable=base__temperature_mean&date=2025-11&lang=es&group=national&mapscale=linear): seven satellite and climate products (ERA5 temperature, GPM precipitation, HKU and Black Marble night-time lights, burned area, NDVI/EVI, and PM2.5) across 339 municipalities
 
   See [`apps/README.md`](apps/README.md).
 
