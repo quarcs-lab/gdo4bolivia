@@ -75,13 +75,31 @@ def upstream() -> None:
         got = hashlib.sha256(source.encode()).hexdigest()[:16]
         if got != FINGERPRINTS[name]:
             fail(f"GeoLibre changed its {name} code (fingerprint {got}): compare with site/geolibre.mjs, then update FINGERPRINTS")
-    types = fetch(UPSTREAM + "packages/core/src/types.ts")[0].decode()
+    types = core_types()
     for needle in ("vectorStyleStops: VectorStyleStop[];", "popup?: LayerPopupConfig;"):
         if needle not in types:
-            fail(f"GeoLibre's types.ts no longer has {needle!r}")
+            fail(f"GeoLibre's core types no longer have {needle!r}")
     if '"natural-breaks"' not in ramp:
         fail("GeoLibre no longer has the natural-breaks scheme (color-ramp.ts)")
     print(f"  checked project version, viridis, swipe, {len(parts)} fingerprints, the layer style keys")
+
+
+def core_types() -> str:
+    """GeoLibre's core type declarations: types.ts and the modules it re-exports (types/ since December 2026)."""
+    seen, text = set(), []
+
+    def read(path: str) -> None:
+        if path in seen:
+            return
+        seen.add(path)
+        source = fetch(UPSTREAM + path)[0].decode()
+        text.append(source)
+        folder = path.rsplit("/", 1)[0]
+        for module in re.findall(r'export \* from "\./([A-Za-z0-9_/-]+)"', source):
+            read(f"{folder}/{module}.ts")
+
+    read("packages/core/src/types.ts")
+    return "\n".join(text)
 
 
 def indicators() -> list[tuple[str, list[str]]]:
