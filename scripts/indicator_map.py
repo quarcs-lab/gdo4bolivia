@@ -1,8 +1,9 @@
 """Render a dataset's headline map for its indicator page on the website.
 
-    uv run python scripts/indicator_map.py <dataset> [--variable V] [--year Y] [--scale S] [--name N] [--log]
+    uv run python scripts/indicator_map.py <dataset> [--variable V] [--year Y | --period P] [--scale S] [--name N] [--log]
 
-Maps one variable in one year (by default the dataset's ``geo:map`` in its datapackage) in three
+Maps one variable in one year, or one month of monthly data (``--period 2024-12``; by default the
+dataset's ``geo:map`` in its datapackage) in three
 natural-break classes (Fisher-Jenks: Low, Middle, High) plus "No data", over a keyless basemap
 whose labels are drawn above the units. Title, legend with the class ranges, data source and
 basemap attribution are part of the image. Writes two WebP images:
@@ -13,7 +14,9 @@ basemap attribution are part of the image. Writes two WebP images:
 With ``"panels": [first, last]`` in ``geo:map`` (and no --year), the page's map shows the
 variable in each of those years side by side, classified on the pooled values of both so the
 panels compare, and the legend counts the units of each year; the card shows ``year`` alone,
-in the same classes. A year is labelled by the field's ``geo:reference_years`` when it has them.
+in the same classes. A year is labelled by the field's ``geo:reference_years`` when it has them, a
+month as "Dec 2024". ``"classify": "log"`` finds the breaks on the logarithm of a skewed variable;
+zeros, which have no logarithm, fall in the lowest class.
 
 The units are drawn on the website's boundaries, ``site/data/<scale>.geojson``
 (scripts/web_boundaries.py), when they exist, else on the package's boundaries.
@@ -27,6 +30,7 @@ from __future__ import annotations
 import argparse
 import io
 import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -47,6 +51,19 @@ DEFAULTS = {
                "no_data": "#5c6b6a", "classes": ["#1f8a80", "#ec8f99", "#ffd9de"]},
 }
 CLASSES = ["Low", "Middle", "High"]
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def split(period) -> tuple[int, int | None]:
+    """A period as (year, month): 2024 -> (2024, None), "2024-12" -> (2024, 12)."""
+    m = re.fullmatch(r"(\d{4})-(\d{2})", str(period))
+    return (int(m[1]), int(m[2])) if m else (int(period), None)
+
+
+def key(period) -> str:
+    """A period as a column suffix: "2024", "2024m12"."""
+    y, m = split(period)
+    return str(y) if m is None else f"{y}m{m:02d}"
 
 
 def settings() -> dict:
@@ -77,12 +94,21 @@ def number(lo: float, hi: float):
     return lambda v: f"{v:,.{decimals}f}".replace("-", "−")
 
 
-def headline(dataset: str, variable: str | None, year: int | None, scale: str | None, log: bool | None = None):
-    """The units of the scale with the variable in each year to draw, their shared classes, and the metadata.
+def significant(v: float) -> str:
+    """Two significant digits, for the classes of a log scale (0.0034 – 0.12, 0.12 – 32)."""
+    if v == 0:
+        return "0"
+    decimals = max(0, 1 - math.floor(math.log10(abs(v))))
+    return f"{v:,.{decimals}f}".replace("-", "−")
 
-    Returns ``(gdf, field, sid, years, legend, missing, log)``: ``gdf`` holds ``_class_<year>``
-    (-1 = no data) for each year, ``years`` the years to draw (the page's panels; the last one is
-    the card's), ``legend`` (name, range, {year: n}) from High to Low and ``missing`` {year: n}.
+
+def headline(dataset: str, variable: str | None, year, scale: str | None, log: bool | None = None):
+    """The units of the scale with the variable in each period to draw, their shared classes, and the metadata.
+
+    Returns ``(gdf, field, sid, years, legend, missing, log)``: ``gdf`` holds ``_class_<period>``
+    (-1 = no data) for each period (a year, or a month "2024-12" of monthly data), ``years`` the periods
+    to draw (the page's panels; the last one is the card's), ``legend`` (name, range, {period: n}) from
+    High to Low and ``missing`` {period: n}.
     """
     import mapclassify
     spec = metadata.package(dataset).get("geo:map", {})
@@ -90,41 +116,54 @@ def headline(dataset: str, variable: str | None, year: int | None, scale: str | 
     variable, year = variable or spec.get("variable"), year or spec.get("year")
     if not (variable and year):
         raise SystemExit(f"{dataset}: give --variable and --year, or set geo:map in its datapackage")
-    years = [int(y) for y in panels] if panels else [int(year)]
-    if int(year) not in years:
+    years = [str(y) for y in panels] if panels else [str(year)]
+    if str(year) not in years:
         raise SystemExit(f"{dataset}: geo:map year {year} is not one of its panels {years}")
-    years = [y for y in years if y != int(year)] + [int(year)]          # the card's year last
+    years = [y for y in years if y != str(year)] + [str(year)]          # the card's period last
     res = metadata.resource(dataset, scale or spec.get("scale"))
     sid = res["geo:scale"]
     field = next(f for f in res["schema"]["fields"] if f["name"] == variable)
-    data = geo.load(dataset, scale=sid, years=years, variables=[variable])
+    monthly = any(split(y)[1] for y in years)
+    data = (geo.load(dataset, scale=sid, periods=years, variables=[variable]) if monthly
+            else geo.load(dataset, scale=sid, years=[int(y) for y in years], variables=[variable]))
     values = data[variable].dropna()
     if values.nunique() < 3:
         raise SystemExit(f"{dataset}: {variable} has fewer than 3 distinct values in {years}")
-    # "classify": "log" finds the breaks on the logarithm of a skewed, positive variable
+    # "classify": "log" finds the breaks on the logarithm of a skewed variable; zeros fall in the lowest class
     log = spec.get("classify") == "log" if log is None else log
-    if log and (values <= 0).any():
-        raise SystemExit(f"{dataset}: {variable} has values <= 0, so it cannot be classified on a log scale")
-    scaled = (lambda v: np.log(v)) if log else (lambda v: v)
-    fj = mapclassify.FisherJenks(scaled(values.to_numpy()), k=3)        # pooled over the years drawn
+    if log and (values < 0).any():
+        raise SystemExit(f"{dataset}: {variable} has negative values, so it cannot be classified on a log scale")
+
+    def scaled(v):
+        if not log:
+            return v
+        with np.errstate(divide="ignore"):
+            return np.log(v)                       # log(0) = -inf: the lowest class
+    fj = mapclassify.FisherJenks(scaled(values[values > 0].to_numpy() if log else values.to_numpy()), k=3)
     gdf = map_boundaries(sid)
     counts, missing = {k: {} for k in range(3)}, {}
     for y in years:
-        v = gdf[["geo_id"]].merge(data.loc[data["year"] == y, ["geo_id", variable]], on="geo_id", how="left")[variable]
+        yr, mo = split(y)
+        rows = data["year"] == yr if mo is None else (data["year"] == yr) & (data["month"] == mo)
+        v = gdf[["geo_id"]].merge(data.loc[rows, ["geo_id", variable]], on="geo_id", how="left")[variable]
         cls = np.where(v.isna(), -1, np.minimum(np.searchsorted(fj.bins, scaled(v.fillna(1).to_numpy())), 2))
-        gdf[f"_class_{y}"] = cls
-        gdf[f"_value_{y}"] = v.to_numpy()
+        gdf[f"_class_{key(y)}"] = cls
+        gdf[f"_value_{key(y)}"] = v.to_numpy()
         for k in range(3):
             counts[k][y] = int((cls == k).sum())
         missing[y] = int(v.isna().sum())
     edges = [values.min(), *(np.exp(fj.bins) if log else fj.bins)]
-    fmt = number(values.min(), values.max())
+    fmt = significant if log else number(values.min(), values.max())
     legend = [(CLASSES[k], f"{fmt(edges[k])} – {fmt(edges[k + 1])}", counts[k]) for k in range(3)]
     return gdf.to_crs(3857), field, sid, years, legend[::-1], missing, log
 
 
-def year_label(field: dict, year: int) -> str:
-    return field.get("geo:reference_years", {}).get(str(year), str(year))
+def year_label(field: dict, year) -> str:
+    """A period's label: the field's reference years for a nominal year, else the year, or "Dec 2024"."""
+    y, m = split(year)
+    if m is not None:
+        return f"{MONTHS[m - 1]} {y}"
+    return field.get("geo:reference_years", {}).get(str(y), str(y))
 
 
 def tiles(url: str, extent, zoom: int):
@@ -179,7 +218,7 @@ def draw_map(ax, gdf, extent, cfg, year: int) -> None:
     zoom = basemap_zoom(x1 - x0)
     base, ext = tiles(cfg["basemap"]["base"], extent, zoom)
     ax.imshow(base, extent=ext, interpolation="lanczos", zorder=0)
-    klass = gdf[f"_class_{year}"]
+    klass = gdf[f"_class_{key(year)}"]
     nodata = gdf[klass < 0]
     if len(nodata):
         nodata.plot(ax=ax, facecolor="none", edgecolor=col["no_data"], hatch="////", linewidth=0.3, zorder=1)
@@ -221,6 +260,7 @@ def texts(field, dataset, sid, years, cfg):
         "subtitle": metadata.package(dataset)["title"],
         "units": f"units: {scale_label}",
         "method": "Fisher–Jenks natural breaks" + (", log scale" if cfg.get("log") else ""),
+        "zeros": cfg.get("zeros", False),
         "source": f"Data: {source}" if source else "",
         "credit": f"{boundary_credit(sid)}. {cfg['basemap']['attribution']}",
         "site": f"{geo.config()['short_name']} · {geo.config().get('website', '')}",
@@ -256,8 +296,9 @@ def draw(gdf, field, dataset, sid, years, legend, missing, cfg, w=1600, h=900):
     block(t["title"], 29 * scale, 0.45, color="white", weight="bold")
     block(t["subtitle"], 18 * scale, 0.7, color=col["muted"])
     block(f"{len(gdf)} {t['units']}", 14 * scale, 0.2, color=col["muted"])
-    classes = "Three classes" + (" over both years" if len(years) > 1 else "")
-    block(f"{classes}: {t['method']}", 14 * scale, 1.4, color=col["muted"])
+    classes = "Three classes" + (" over both years" if len(years) > 1 and not split(years[0])[1]
+                                 else " over both months" if len(years) > 1 else "")
+    block(f"{classes}: {t['method']}" + ("; zeros in Low" if t["zeros"] else ""), 14 * scale, 1.4, color=col["muted"])
     title = t["unit"]
     if len(years) > 1:
         title = (f"{title}; " if title else "") + "n in " + " · ".join(year_label(field, yr) for yr in years)
@@ -289,7 +330,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("dataset")
     ap.add_argument("--variable")
-    ap.add_argument("--year", type=int)
+    ap.add_argument("--year", "--period", dest="year", help="a year, or a month of monthly data (2024-12)")
     ap.add_argument("--scale")
     ap.add_argument("--name", help="image file name (default: the dataset id)")
     ap.add_argument("--log", action="store_true", help="find the breaks on a log scale (skewed variables)")
@@ -298,6 +339,7 @@ def main() -> None:
     gdf, field, sid, years, legend, missing, log = headline(args.dataset, args.variable, args.year, args.scale,
                                                             True if args.log else None)
     cfg["log"] = log
+    cfg["zeros"] = bool(log) and any((gdf[f"_value_{key(y)}"] == 0).any() for y in years)
     name = args.name or args.dataset
     import matplotlib
     matplotlib.use("Agg")
@@ -309,7 +351,7 @@ def main() -> None:
               OUT / f"{name}.webp")
     # facts for the image's alt text
     for y in years:
-        top = gdf.dropna(subset=[f"_value_{y}"]).nlargest(3, f"_value_{y}")["name"].tolist()
+        top = gdf.dropna(subset=[f"_value_{key(y)}"]).nlargest(3, f"_value_{key(y)}")["name"].tolist()
         print(f"  {y}: classes (High→Low): {[(n, r, c[y]) for n, r, c in legend]}; no data: {missing[y]}; "
               f"highest: {', '.join(top)}")
 

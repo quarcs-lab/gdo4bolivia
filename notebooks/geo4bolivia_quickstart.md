@@ -65,7 +65,7 @@ print("geo4bolivia", geo.__version__)
 
 ## 1. Discover what is available
 
-The catalog lists every dataset with its scale, its years and the number of units with data. The SDG Atlas has two periods for all 343 units; the datasets DS4Bolivia computed on the older 2015 map (population, lights, embeddings) are published on that map, `map339`, for its 339 municipalities, which kept their geo IDs in the 2025 map (`map343`).
+The catalog lists every dataset with its scale, its years and the number of units with data. The SDG Atlas has two periods for all 343 units of the 2025 map (`map343`), and the night-time lights of NTL4Bolivia cover the same 343 units every year from 1992 to 2024 (every month in `ntl_viirs_m`), and are also published for the 9 departments and the country. The datasets DS4Bolivia computed on the older 2015 map (population, embeddings) are published on that map, `map339`, for its 339 municipalities, which kept their geo IDs in the 2025 map.
 
 ```{code-cell} ipython3
 geo.datasets()[["dataset", "title", "years", "units", "variables"]]
@@ -108,7 +108,7 @@ print(geo.cite("sdg03"))
 
 Every published file is a plain URL, so pandas, geopandas, R, Stata or Excel can read it directly:
 
-- **`data/<dataset>/<scale>/<dataset>.csv`**: the indicators, one folder per dataset (with its `README.md` and `datapackage.json`), as a panel with one row per unit (`geo_id`) and year; the municipal scales are named after their map: `map343` (SDSN Bolivia 2025, the SDG Atlas) and `map339` (2015, population, lights and embeddings)
+- **`data/<dataset>/<scale>/<dataset>.csv`**: the indicators, one folder per dataset (with its `README.md` and `datapackage.json`), as a panel with one row per unit (`geo_id`) and year; the municipal scales are named after their map: `map343` (SDSN Bolivia 2025: the SDG Atlas and the night-time lights) and `map339` (2015: population and embeddings)
 - **`geo/units.csv`**: names, parent units and the codes other sources use (INE, DS4Bolivia, GADM)
 - **`geo/boundaries/<scale>.geojson`**: polygons, keyed by the same `geo_id`
 
@@ -206,13 +206,27 @@ px.line(dep, x="year", y="sdg1_2_mpi", color="name", markers=True,
         title="Multidimensional poverty by department (census-population weighted)")
 ```
 
-Night-time lights cover the 339 municipalities of the 2015 map (`map339`), but the raw series has no value for a few of them in 2020, and the coverage shows it. Their logs have no aggregation rule, so an explicit rule is needed:
+Some datasets publish their own values for the coarser units. NTL4Bolivia computes the night-time lights of each department and of Bolivia from the pixels themselves, so they are exact, and they include statistics that no rule can aggregate, such as the Gini index of the light inside each department (`ntl_gini`). Given the dataset's own municipal values, `geo.aggregate()` returns those published values, and `attrs["geo:published"]` lists the variables that took them:
 
 ```{code-cell} ipython3
-ntl_dep = geo.aggregate(geo.load("ntl", years=2020), to="department",
-                        rules={"ln_NTLpc": "mean"}, variables="ln_NTLpc")
-ntl_dep[["geo_id", "ln_NTLpc", "n_units", "coverage"]]
+ntl = geo.load("ntl_viirs", years=2024, variables=["ntl_mean", "ntl_pw", "ntl_gini"])
+ntl_dep = geo.aggregate(ntl, to="department")
+print("Published values:", ntl_dep.attrs["geo:published"])
+geo.add_names(ntl_dep)[["name", "ntl_mean", "ntl_pw", "ntl_gini", "coverage"]].round(3)
 ```
+
+Provinces have no published values, so there the package applies the rules of the metadata: the mean light over land (`ntl_mean`) is weighted by each municipality's land pixels and the light where people live (`ntl_pw`) by its population, weights it loads by itself. The Gini index has no rule and is left out, with a warning. A plain average of the municipalities would be far off: it gives a small bright city the weight of a vast dark municipality.
+
+```{code-cell} ipython3
+ntl_prov = geo.aggregate(ntl, to="province")
+print("Published values:", ntl_prov.attrs["geo:published"], "| columns:", list(ntl_prov.columns))
+plain = geo.add_names(ntl, groups=["department"]).groupby("department")["ntl_mean"].mean()
+print("Cochabamba, mean light over land:",
+      round(ntl_dep.set_index("geo_id").loc["BO-02", "ntl_mean"], 3),
+      "| plain average of its municipalities:", round(plain["Cochabamba"], 3))
+```
+
+In Cochabamba the mean light over the department's land is 0.336 nW/cm²/sr in 2024, but the plain average of its 48 municipalities is 1.829, more than five times as much.
 
 `geo.combine()` puts several datasets on one scale, aggregating them as needed:
 
@@ -446,5 +460,6 @@ A few of them need an extra library, installed with the package when you ask for
 - One question, did Bolivia's municipalities converge, answered with geo4bolivia and its companion packages expdpy and geometrics: [`three_packages.ipynb`](https://colab.research.google.com/github/quarcs-lab/gdo4bolivia/blob/main/notebooks/three_packages.ipynb)
 - Exploring multidimensional poverty with the exploration functions: [`eda.ipynb`](https://colab.research.google.com/github/quarcs-lab/gdo4bolivia/blob/main/notebooks/eda.ipynb)
 - Change, convergence and rank mobility of the 15 goals: [`sdg_dynamics.ipynb`](https://colab.research.google.com/github/quarcs-lab/gdo4bolivia/blob/main/notebooks/sdg_dynamics.ipynb)
+- The night-time lights atlas: levels, dynamics, monthly series and the breaks in the series: [`ntl_atlas.ipynb`](https://colab.research.google.com/github/quarcs-lab/gdo4bolivia/blob/main/notebooks/ntl_atlas.ipynb)
 - How the data are organised: [the data infrastructure](https://github.com/quarcs-lab/gdo4bolivia/blob/main/docs/data-infrastructure.md)
 - Every function also has help: `help(geo.change)`

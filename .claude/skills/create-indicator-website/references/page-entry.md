@@ -5,26 +5,29 @@ Variables, sources, license and references come from the metadata; do not repeat
 
 ```js
 {
-  id: 'municipalities339-ntl', type: 'indicator', section: 'indicators',
-  title: 'Night-time lights per capita',
-  scope: '339 municipalities (2015 map) · 2012–2020',             // shown above the title
+  id: 'municipalities343-ntl-viirs', type: 'indicator', section: 'indicators',
+  title: 'Night-time lights, VIIRS-like',
+  scope: '343 municipalities · 1992–2024 · 91 statistics',       // shown above the title
   summary: 'One sentence for the card and the header.',
   description: 'The About paragraph: what, where, when, how, why, caveats.',
-  geography: 'Municipality (map339, 2015 map)', units: 339, period: '2012–2020', frequency: 'Annual',
-  key: 'geo_id', idExample: 'XX-01-02-03',                   // a real geo_id of the scale
+  geography: 'Municipality', units: 343, period: '1992–2024', frequency: 'Annual',   // 'Monthly' for monthly data
+  key: 'geo_id', idExample: 'BO-04-17-04',                   // a real geo_id of the scale
   categories: ['Economy'], tags: ['night-time lights', 'VIIRS'],
-  image: 'images/indicators/ntl.webp',                       // the 16:9 card (indicator_map.py)
+  image: 'images/indicators/ntl_viirs.webp',                 // the 16:9 card (indicator_map.py)
   imageAlt: 'Map of ... in three natural-break classes: high in ..., low in ...',
-  map: 'images/indicators/ntl-map.webp',                     // the page's map
+  map: 'images/indicators/ntl_viirs-map.webp',               // the page's map (two panels with geo:map's panels)
   mapAlt: '<imageAlt>. Legend: High a to b (n units), Middle ..., Low ..., no data k.',
-  date: '2026-10-29', pinned: false,
-  dataset: 'ntl', scale: 'map339',                           // or datasets: ['a', 'b'] for one page of several
-  geolibre: true,                                            // "Open in GeoLibre" (geo:map's variable); or { variable, year }
+  date: '2026-12-08', pinned: false,
+  dataset: 'ntl_viirs', scale: 'map343',                     // or datasets: ['a', 'b'] for one page of several
+  geolibre: { variable: 'ln_ntl_mean', year: 2024 },         // "Open in GeoLibre": true maps geo:map's variable;
+                                                             // monthly data give the month, year: '2024-12'
   aiPrompts: [ /* 4-6 questions to ask Colab's Gemini, naming the dataset's variables */ ],   // "Open in AI Notebook"
-  notice: 'Optional warning shown under the description.',
-  code: { python: `...`, pandas: `...`, ...wideTabs('ntl', 'map339', 'ln_NTLpc_2020', '<label>', '<label>, 2020') },
+  notice: 'Optional warning shown under the description (e.g. the series’ breaks: compare within one era).',
+  code: { python: `...`, pandas: `...`,
+    ...wideTabs('ntl_viirs', 'map343', 'ln_ntl_mean_2024', '<label>', '<label>, 2024',
+                undefined, { headlines: true }) },           // headlines: the wide files hold only geo:wide
   examples: [                                                // optional: short recipes under the code tabs
-    { title: 'Compute the index from its indicators', text: 'One sentence on what it shows.', code: `${PYTHON_SETUP}\n...` },
+    { title: 'Map the growth of light within the VIIRS era', text: 'One sentence on what it shows.', code: `${PYTHON_SETUP}\n...` },
   ],
 },
 ```
@@ -53,6 +56,10 @@ download links: the page no longer uses them.
   (`notebooks/snippets/<id>/`, written by the website's build): it must run alone in a fresh
   session, with its own install line and imports, never relying on another box.
 - **Lines of about 84 characters at most.**
+- **Wide columns** are `<variable>_<year>` (`ln_ntl_mean_2024`), and `<variable>_<YYYY>m<MM>` for
+  monthly data (`ln_ntl_mean_2024m12`); `wideTabs` wraps long lines and words the comment for either.
+- **A series with breaks** (`geo:breaks`): examples compare periods within one era, and say so when
+  geo4bolivia warns (`geo.BreakWarning`).
 - **Examples** (optional): 2–4 recipes of 8–20 lines that show how to use the dataset's
   variables (e.g. rebuild a composite index from its components, rank departments, relate two
   variables). Each starts with `${PYTHON_SETUP}` and ends with one Plotly Express figure.

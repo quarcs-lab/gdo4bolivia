@@ -14,6 +14,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { gunzipSync } from 'node:zlib';
 import * as esbuild from 'esbuild';
 import postcss from 'postcss';
 import tailwindcss from 'tailwindcss';
@@ -65,13 +66,24 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
 // --------------------------------------------------------------------------- static files
-// --full reproduces the old "serve the repository" deployment, so URLs of data and docs keep working
+// --full reproduces the old "serve the repository" deployment, so URLs of data and docs keep working.
+// project.yaml `site.pages_exclude` lists folders kept off the site (e.g. large raw copies), and
+// `site.pages_max_mb` stops the build before the deploy outgrows GitHub Pages' limit (1 GB)
 if (FULL) {
   const files = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter(Boolean);
+  const excluded = (project.site?.pages_exclude || []).map((p) => p.replace(/\/?$/, '/'));
+  let bytes = 0;
   for (const f of files) {
     if (/^(site|\.github)\//.test(f) || ['index.html', '404.html', 'sitemap.xml'].includes(f)) continue;
+    if (excluded.some((p) => f.startsWith(p)) || !existsSync(join(ROOT, f))) continue;
     mkdirSync(dirname(join(OUT, f)), { recursive: true });
     cpSync(join(ROOT, f), join(OUT, f));
+    bytes += statSync(join(ROOT, f)).size;
+  }
+  const limit = project.site?.pages_max_mb;
+  if (limit && bytes > limit * 1e6) {
+    console.error(`The repository's files would take ${(bytes / 1e6).toFixed(0)} MB of the site, more than site.pages_max_mb (${limit}) in project.yaml: add large folders to site.pages_exclude`);
+    process.exit(1);
   }
 } else {
   for (const p of ['images', 'robots.txt', 'site.webmanifest']) {
@@ -147,9 +159,17 @@ const yearSpan = (resources) => {
 };
 const itemDatasets = (item) => (item.datasets || (item.dataset ? [item.dataset] : [])).filter((d) => PKG[d]);
 const variables = (pkg) => pkg.resources[0].schema.fields.filter((f) => !f['geo:role']);
+// The files of every dataset the pages offer (its first resource's), under their real names: a compressed
+// resource (geo:compress) has a .csv.gz and a .dta.zip
+const DOWNLOADS = Object.fromEntries(DATASETS.map((d) => {
+  const res = PKG[d].resources[0];
+  return [d, { csv: res['geo:path'], dta: res['geo:dta'], gpkg: res['geo:gpkg'], geojson: res['geo:geojson'],
+    freq: res['geo:frequency'] || 'annual' }];
+}));
 
 // --------------------------------------------------------------------------- data of the interactive maps
-// One JSON per dataset: the units in a fixed order and, for every numeric variable, its values by year
+// One JSON per dataset: the units in a fixed order and, for every numeric variable (those of geo:wide when
+// the dataset names them, as its wide files do), its values by year, or by month ("2024-12") for monthly data
 const parseCSV = (text) => {
   const rows = []; let row = [], field = '', quoted = false;
   for (let i = 0; i < text.length; i++) {
@@ -176,18 +196,23 @@ for (const d of DATASETS) {
   const scale = res['geo:scale'];
   const ids = units.filter((u) => u.scale === scale).map((u) => u.geo_id).sort();
   const index = Object.fromEntries(ids.map((id, i) => [id, i]));
-  const rows = parseCSV(readFileSync(join(ROOT, res['geo:path']), 'utf8'));
-  const vars = variables(pkg).filter((f) => f.type === 'number' || f.type === 'integer').map((f) => {
+  const raw = readFileSync(join(ROOT, res['geo:path']));
+  const rows = parseCSV((res['geo:path'].endsWith('.gz') ? gunzipSync(raw) : raw).toString('utf8'));
+  const monthly = res['geo:frequency'] === 'monthly';
+  const period = monthly ? (r) => `${r.year}-${String(r.month).padStart(2, '0')}` : (r) => r.year;
+  const digits = monthly ? 4 : 6;     // a monthly series has twelve times the values
+  const wide = res['geo:wide'] || pkg['geo:wide'];
+  const vars = variables(pkg).filter((f) => (f.type === 'number' || f.type === 'integer') && (!wide || wide.includes(f.name))).map((f) => {
     const years = {};
     for (const r of rows) {
       if (r[f.name] === '' || r[f.name] === undefined || !(r.geo_id in index)) continue;
       const v = Number(r[f.name]);
       if (!Number.isFinite(v)) continue;
-      (years[r.year] ||= Array(ids.length).fill(null))[index[r.geo_id]] = Number(v.toPrecision(6));
+      (years[period(r)] ||= Array(ids.length).fill(null))[index[r.geo_id]] = Number(v.toPrecision(digits));
     }
     return { name: f.name, title: f.title, unit: f['geo:unit'] || '', years };
   }).filter((v) => Object.keys(v.years).length);
-  mapData[d] = { dataset: d, title: pkg.title, scale, units: ids, variables: vars, default: pkg['geo:map'] || null };
+  mapData[d] = { dataset: d, title: pkg.title, scale, freq: monthly ? 'monthly' : 'annual', units: ids, variables: vars, default: pkg['geo:map'] || null };
   write(`assets/data/${d}.json`, JSON.stringify(mapData[d]));
 }
 // the boundaries of every map (scripts/web_boundaries.py): one file per scale, named after it
@@ -242,6 +267,8 @@ const js = await esbuild.build({
     __YEAR_SPAN__: JSON.stringify(yearSpan(Object.values(PKG).flatMap((p) => p.resources || []))),
     // the smaller copies of each picture (see "responsive images"), e.g. {"images/bands/x.webp": {"widths": [480, 800, 1200], ...}}
     __IMAGE_VARIANTS__: JSON.stringify(imageVariants),
+    // the files of every dataset, under their real names, e.g. {"sdg01": {"csv": "data/sdg01/map343/sdg01.csv", ..., "freq": "annual"}}
+    __DOWNLOADS__: JSON.stringify(DOWNLOADS),
   },
 });
 const appJs = `assets/${basename(Object.entries(js.metafile.outputs).find(([, o]) => o.entryPoint && o.entryPoint.endsWith('src/app.jsx'))[0])}`;

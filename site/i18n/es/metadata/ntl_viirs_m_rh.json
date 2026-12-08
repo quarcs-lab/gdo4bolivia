@@ -1,0 +1,297 @@
+{
+  "title": "Luces nocturnas mensuales, tipo VIIRS rearmonizadas (NTL4Bolivia)",
+  "fields": {
+    "geo_id": {
+      "title": "ID del municipio",
+      "description": "Geo ID de municipio de GDO-Bolivia (BO-DD-PP-MM) del mapa municipal de 343 unidades (SDSN Bolivia 2025: municipios y autonomías indígenas), numerado como en GADM 4.1 más cuatro unidades creadas desde entonces; map343; su límite está en geo/boundaries/map343. Se anida por prefijo en los ID de departamento (BO-DD) y de provincia (BO-DD-PP); los números de departamento y provincia siguen el orden de GADM y difieren de los códigos del INE."
+    },
+    "year": {
+      "title": "Año",
+      "description": "El año calendario de la imagen de luz."
+    },
+    "month": {
+      "title": "Mes",
+      "description": "El mes calendario de la imagen, 1 = enero a 12 = diciembre."
+    },
+    "ine_mun_id": {
+      "title": "Código municipal del INE (2024)",
+      "description": "Código municipal del INE de 2024 (geo/units `ine_code_2024`); siete unidades difieren de la lista de códigos del Atlas de los ODS 2026 (`ine_code`)."
+    },
+    "era": {
+      "title": "Era satelital",
+      "description": "De cuál de las dos eras satelitales viene el valor. Las eras vienen de satélites distintos: un cambio a través de la costura mezcla crecimiento con el cambio de fuente."
+    },
+    "viirs_phase": {
+      "title": "Fase del insumo",
+      "description": "Qué insumo usó la serie VIIRS-like: 0 la reconstrucción, 1 VIIRS 2012–2016, 2 VIIRS desde 2017, cuando la fuente cambió su insumo (un salto en enero de 2017)."
+    },
+    "n_px": {
+      "title": "Píxeles de tierra",
+      "description": "El número de píxeles de tierra de la unidad en el año: sus píxeles cuyo centro está en la unidad, menos el agua permanente del año y los salares. El peso de la media simple en todo agregado. Cambia cuando los lagos crecen o se reducen (la máscara de agua es la de cada año)."
+    },
+    "n_px_all": {
+      "title": "Todos los píxeles",
+      "description": "El número de píxeles de la unidad, con agua y salares: los píxeles que ponderan los estadísticos de población. Las unidades pequeñas tienen pocos píxeles: sus estadísticos se mueven con un puñado de píxeles."
+    },
+    "pop_wp_2024": {
+      "title": "Personas (WorldPop 2024)",
+      "description": "Las personas que WorldPop ubica en los píxeles de la unidad en 2024, las mismas en todos los años: el peso de los estadísticos de población. Un conteo modelado, fijo en 2024: no es el censo."
+    },
+    "ntl_mean_rh": {
+      "title": "Luz media sobre tierra",
+      "description": "La media simple de la luz sobre los píxeles de tierra de la unidad: cada píxel cuyo centro está en la unidad cuenta una vez, un píxel oscuro como 0; se excluyen el agua permanente del año y los salares. Las dos eras satelitales no coinciden: lea el cambio solo dentro de una era."
+    },
+    "ntl_sum_rh": {
+      "title": "Luz total",
+      "description": "Toda la luz de los píxeles de tierra de la unidad, sumada (la media simple × los píxeles de tierra). Se suma entre unidades para obtener departamentos y el país. Incluye la luz de quemas de gas, minas y carreteras: las luces aproximan la actividad, no son el PIB. Lea el cambio solo dentro de una era."
+    },
+    "ntl_min_rh": {
+      "title": "Píxel de tierra más oscuro (mínimo)",
+      "description": "La luz del píxel de tierra más oscuro de la unidad (un píxel oscuro es 0). La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+    },
+    "ntl_p10_rh": {
+      "title": "Percentil 10 de los píxeles de tierra",
+      "description": "El percentil 10 de la luz de los píxeles de tierra de la unidad: el 10 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0). La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+    },
+    "ntl_p25_rh": {
+      "title": "Percentil 25 de los píxeles de tierra",
+      "description": "El percentil 25 de la luz de los píxeles de tierra de la unidad: el 25 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0). La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+    },
+    "ntl_p50_rh": {
+      "title": "Píxel de tierra mediano",
+      "description": "El percentil 50 de la luz de los píxeles de tierra de la unidad: el 50 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0). La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+    },
+    "ntl_p75_rh": {
+      "title": "Percentil 75 de los píxeles de tierra",
+      "description": "El percentil 75 de la luz de los píxeles de tierra de la unidad: el 75 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0). La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+    },
+    "ntl_p90_rh": {
+      "title": "Percentil 90 de los píxeles de tierra",
+      "description": "El percentil 90 de la luz de los píxeles de tierra de la unidad: el 90 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0). La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+    },
+    "ntl_p99_rh": {
+      "title": "Percentil 99 de los píxeles de tierra",
+      "description": "El percentil 99 de la luz de los píxeles de tierra de la unidad: el 99 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0). Su cola superior salta en la costura, también en los conjuntos rearmonizados (DATA_GUIDE §8.8). Lea el cambio solo dentro de una era."
+    },
+    "ntl_max_rh": {
+      "title": "Píxel de tierra más brillante (máximo)",
+      "description": "La luz del píxel de tierra más brillante de la unidad: su lugar más brillante, a menudo el centro de un pueblo, una mina o una quema de gas. Su cola superior salta en la costura, también en los conjuntos rearmonizados (DATA_GUIDE §8.8). Lea el cambio solo dentro de una era."
+    },
+    "ntl_pc_census_rh": {
+      "title": "Luz por persona (censo)",
+      "description": "Luz total dividida por la población censal del año (interpolada entre los censos de 1992, 2001, 2012 y 2024). No es un brillo: es luz por persona. Los campos de gas y las minas pueden volverla extrema."
+    },
+    "ntl_sd_rh": {
+      "title": "Dispersión de los píxeles (DE)",
+      "description": "La desviación estándar de la luz de los píxeles de tierra de la unidad: qué tan desigual es la luz en su territorio. Crece con el nivel: compárela con la media, o use el CV. Su cola superior salta en la costura (DATA_GUIDE §8.8)."
+    },
+    "ntl_cv_rh": {
+      "title": "Coeficiente de variación",
+      "description": "El coeficiente de variación: la desviación estándar sobre la media de los píxeles de tierra. Sin unidades; en blanco donde la unidad es toda oscura. Un enlace reescala la luz, no la forma: en un conjunto rearmonizado se calcula sobre la imagen del propio conjunto, e iguala al original donde el enlace es un factor por unidad. Un cambio de satélite sí lo cambia: compárelo dentro de una era, también en los conjuntos rearmonizados."
+    },
+    "ntl_gini_rh": {
+      "title": "Concentración de la luz (Gini)",
+      "description": "El coeficiente de Gini de la luz de los píxeles de tierra de la unidad, con los oscuros: 0 si todos los píxeles tienen la misma luz, cerca de 1 si un solo píxel tiene toda la luz. Cerca de 1 en la mayoría de las unidades rurales, donde unos pocos píxeles iluminados están entre tierra oscura. Un enlace no lo cambia, pero un cambio de satélite sí: compárelo dentro de una era, también en los conjuntos rearmonizados."
+    },
+    "ntl_pw_rh": {
+      "title": "Brillo donde vive la gente (media PP)",
+      "description": "La media de la luz ponderada por población: cada píxel pesa según las personas que WorldPop ubica en él en 2024, así que es el brillo en el hogar del residente promedio. La ponderación es dónde vivía la gente en 2024, en todos los años: no ve la migración. Lea el cambio solo dentro de una era."
+    },
+    "ntl_pw_p10_rh": {
+      "title": "Luz de la persona del percentil 10",
+      "description": "La luz en el hogar del residente del percentil 10 de la unidad: el 10 % de su gente (WorldPop 2024) vive en píxeles con esa luz o menos. La mayoría de la gente de las unidades rurales vive en píxeles oscuros, así que a menudo vale 0."
+    },
+    "ntl_pw_p50_rh": {
+      "title": "Luz de la persona mediana",
+      "description": "La luz en el hogar del residente mediana de la unidad: el 50 % de su gente (WorldPop 2024) vive en píxeles con esa luz o menos. La mayoría de la gente de las unidades rurales vive en píxeles oscuros, así que a menudo vale 0."
+    },
+    "ntl_pw_p90_rh": {
+      "title": "Luz de la persona del percentil 90",
+      "description": "La luz en el hogar del residente del percentil 90 de la unidad: el 90 % de su gente (WorldPop 2024) vive en píxeles con esa luz o menos. La ponderación es dónde vivía la gente en 2024, en todos los años. Lea el cambio solo dentro de una era."
+    },
+    "ntl_pw_sd_rh": {
+      "title": "Dispersión de la luz entre la gente (DE PP)",
+      "description": "La desviación estándar de la luz ponderada por población: qué tan desigual es la luz entre la gente de la unidad. Crece con el nivel: compárela con la media ponderada."
+    },
+    "ntl_theil_rh": {
+      "title": "Theil T de la luz de la tierra",
+      "description": "El índice de Theil T de la luz de la tierra: 0 = igual; se suma entre unidades (dentro + entre). Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+    },
+    "ntl_top1_rh": {
+      "title": "Parte del 1 % superior de la luz de la tierra",
+      "description": "La parte de la luz de la unidad en su 1 % de píxeles de tierra más brillantes. Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+    },
+    "ntl_pw_gini_rh": {
+      "title": "Gini de la luz entre la gente",
+      "description": "El coeficiente de Gini de la luz entre la gente. 0 = igual; cerca de 1 = todo en un lugar. Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+    },
+    "ntl_pw_theil_rh": {
+      "title": "Theil T de la luz entre la gente",
+      "description": "El índice de Theil T de la luz entre la gente: 0 = igual; se suma entre unidades (dentro + entre). Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+    },
+    "ntl_pw_top10_rh": {
+      "title": "Parte del 10 % superior de la luz entre la gente",
+      "description": "La parte de la luz ponderada por personas que tiene el 10 % mejor iluminado de la gente. Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+    },
+    "ntl_pw_gini_lit_rh": {
+      "title": "Gini de la luz entre la gente, iluminados",
+      "description": "El coeficiente de Gini de la luz entre la gente, solo los iluminados: la desigualdad donde hay luz. Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+    },
+    "ntl_lpp_gini_rh": {
+      "title": "Gini de la luz por persona",
+      "description": "El coeficiente de Gini de la luz por persona. 0 = igual; cerca de 1 = todo en un lugar. Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+    },
+    "ntl_lpp_theil_rh": {
+      "title": "Theil T de la luz por persona",
+      "description": "El índice de Theil T de la luz por persona: 0 = igual; se suma entre unidades (dentro + entre). Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+    },
+    "ntl_lpp_top10_rh": {
+      "title": "Parte del 10 % superior de la luz por persona",
+      "description": "La parte de la luz que tiene el 10 % de la gente con más luz por persona. Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+    },
+    "ntl_nldi_rh": {
+      "title": "Índice de Desarrollo de Luz Nocturna (NLDI)",
+      "description": "El Índice de Desarrollo de Luz Nocturna (Elvidge et al. 2012): qué tan desigual se reparte la luz entre la gente de la unidad. Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+    },
+    "ntl_mean_rh_lo": {
+      "title": "Luz media sobre tierra, 95 % inf.",
+      "description": "Era 1: el valor con el enlace en el extremo inferior de su intervalo del 95 %, así que lleva la incertidumbre del enlace. Era 2: igual al valor."
+    },
+    "ntl_mean_rh_hi": {
+      "title": "Luz media sobre tierra, 95 % sup.",
+      "description": "Era 1: el valor con el enlace en el extremo superior de su intervalo del 95 %. Era 2: igual al valor."
+    },
+    "ntl_mean_rh_rs": {
+      "title": "Luz media sobre tierra, en la escala de la reconstrucción",
+      "description": "La misma serie expresada en la escala de la era 1: la era 1 como en el original, la era 2 dividida por el enlace. El crecimiento dentro de cada era no cambia."
+    },
+    "ntl_pw_rh_lo": {
+      "title": "Brillo donde vive la gente, 95 % inf.",
+      "description": "Era 1: el valor con el enlace en el extremo inferior de su intervalo del 95 %, así que lleva la incertidumbre del enlace. Era 2: igual al valor."
+    },
+    "ntl_pw_rh_hi": {
+      "title": "Brillo donde vive la gente, 95 % sup.",
+      "description": "Era 1: el valor con el enlace en el extremo superior de su intervalo del 95 %. Era 2: igual al valor."
+    },
+    "ntl_pw_rh_rs": {
+      "title": "Brillo donde vive la gente (media PP), en la escala de la reconstrucción",
+      "description": "La misma serie expresada en la escala de la era 1: la era 1 como en el original, la era 2 dividida por el enlace. El crecimiento dentro de cada era no cambia."
+    },
+    "flag_rh_dark_mean": {
+      "title": "Oscuro en la era 1 (media simple)",
+      "description": "1 en años de la era 1 en que la media simple de la fuente es 0: el valor rearmonizado también es 0, una cota inferior y no una medición."
+    },
+    "flag_rh_dark_pw": {
+      "title": "Oscuro en la era 1 (media PW)",
+      "description": "1 en años de la era 1 en que la media PW de la fuente es 0: el valor rearmonizado también es 0, una cota inferior y no una medición."
+    },
+    "flag_repeat_months": {
+      "title": "Mes repetido",
+      "description": "1 para un mes reconstruido cuya imagen de la unidad repite otro mes del mismo año: su cambio mes a mes no se observa."
+    },
+    "flag_obs_gap": {
+      "title": "Las nubes ocultaron la luz",
+      "description": "1 si más de un décimo de la luz habitual de la unidad cayó en píxeles que VIIRS no vio con cielo despejado ese mes: el mes parece más oscuro de lo que fue."
+    },
+    "flag_fire": {
+      "title": "Luz de incendios",
+      "description": "1 si más de un décimo de la luz del mes cayó en píxeles con un incendio activo (NASA FIRMS): esa luz puede ser quema, no asentamiento."
+    },
+    "flag_viirs_2012": {
+      "title": "Primeros meses VIIRS",
+      "description": "1 en abril–diciembre de 2012, los primeros meses VIIRS, que quedan bajos: un cambio que empieza o termina ahí está sesgado."
+    },
+    "obs_none_share": {
+      "title": "Tierra no observada",
+      "description": "La proporción de píxeles de tierra de la unidad sin ninguna observación VIIRS sin nubes ese mes (desde 2012-04)."
+    },
+    "obs_none_light_share": {
+      "title": "Luz no observada",
+      "description": "La proporción de la luz habitual de la unidad en píxeles no observados ese mes (desde 2012-04)."
+    },
+    "fire_share": {
+      "title": "Tierra en llamas",
+      "description": "La proporción de píxeles de tierra de la unidad con un incendio activo ese mes (NASA FIRMS, desde 2000-11)."
+    },
+    "fire_light_share": {
+      "title": "Luz en píxeles con incendio",
+      "description": "La proporción de la luz del mes en píxeles con un incendio activo (desde 2000-11)."
+    },
+    "ln_ntl_mean_rh": {
+      "title": "Log de la media simple rearmonizada",
+      "description": "ln(ntl_mean_rh), faltante donde es 0."
+    },
+    "ln_ntl_pw_rh": {
+      "title": "Log de la media PW rearmonizada",
+      "description": "ln(ntl_pw_rh), faltante donde es 0."
+    },
+    "link_ln_mean": {
+      "title": "Enlace de la media simple (log)",
+      "description": "Cuánto más brillante se ve la era 2 que la era 1 en esta unidad, en escala logarítmica: la era 1 de cada estadístico de área se multiplica por exp(enlace). Un número por unidad, el mismo cada año."
+    },
+    "link_sd_mean": {
+      "title": "Incertidumbre del enlace de la media simple",
+      "description": "La desviación estándar del enlace: el intervalo del 95 % de un valor de la era 1 es el valor × exp(±1,96 de)."
+    },
+    "link_common_sd_mean": {
+      "title": "Error común del enlace de la media simple",
+      "description": "La parte del error del enlace compartida por todas las unidades de su quinto: no se promedia al sumar unidades."
+    },
+    "link_weight_mean": {
+      "title": "Peso de los datos propios del enlace de la media simple",
+      "description": "Cuánto descansa el enlace en los datos propios de la unidad (1) en lugar de unidades similares (0)."
+    },
+    "link_identified_mean": {
+      "title": "Enlace de la media simple medido",
+      "description": "1 si el enlace propio de la unidad pudo medirse; 0 si se toma de unidades similares, con un intervalo más ancho."
+    },
+    "link_ln_pw": {
+      "title": "Enlace de la media PW (log)",
+      "description": "Cuánto más brillante se ve la era 2 que la era 1 en esta unidad, en escala logarítmica: la era 1 de cada estadístico de personas se multiplica por exp(enlace). Un número por unidad, el mismo cada año."
+    },
+    "link_sd_pw": {
+      "title": "Incertidumbre del enlace de la media PW",
+      "description": "La desviación estándar del enlace: el intervalo del 95 % de un valor de la era 1 es el valor × exp(±1,96 de)."
+    },
+    "link_common_sd_pw": {
+      "title": "Error común del enlace de la media PW",
+      "description": "La parte del error del enlace compartida por todas las unidades de su quinto: no se promedia al sumar unidades."
+    },
+    "link_weight_pw": {
+      "title": "Peso de los datos propios del enlace de la media PW",
+      "description": "Cuánto descansa el enlace en los datos propios de la unidad (1) en lugar de unidades similares (0)."
+    },
+    "link_identified_pw": {
+      "title": "Enlace de la media PW medido",
+      "description": "1 si el enlace propio de la unidad pudo medirse; 0 si se toma de unidades similares, con un intervalo más ancho."
+    },
+    "fifth": {
+      "title": "Quinto de brillo",
+      "description": "El quinto de brillo de la unidad, 1 = más oscuro a 5 = más brillante, el mismo en todos los conjuntos (media PW de VIIRS-like, 2009–2011)."
+    },
+    "ntl_theil_within_rh": {
+      "title": "Theil T de la luz de la tierra: parte dentro de las unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_theil_between_rh": {
+      "title": "Theil T de la luz de la tierra: parte entre unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_pw_theil_within_rh": {
+      "title": "Theil T de la luz entre la gente: parte dentro de las unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_pw_theil_between_rh": {
+      "title": "Theil T de la luz entre la gente: parte entre unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_lpp_theil_within_rh": {
+      "title": "Theil T de la luz por persona: parte dentro de las unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_lpp_theil_between_rh": {
+      "title": "Theil T de la luz por persona: parte entre unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona."
+    }
+  }
+}

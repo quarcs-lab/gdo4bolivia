@@ -5,6 +5,7 @@
 // ====================================================================
 export const SITE_URL = 'https://quarcs-lab.github.io/gdo4bolivia/';
 export const REPO_URL = 'https://github.com/quarcs-lab/gdo4bolivia';
+const NTL4BOLIVIA_REPO = 'https://github.com/quarcs-lab/ntl4bolivia';   // NTL4Bolivia (its apps' sources)
 // The geo4bolivia Python package lives in its own repository, with its own documentation site
 // (get started, articles and the function reference); REPO_URL is the observatory's (data, notebooks)
 export const PACKAGE_DOCS_URL = 'https://quarcs-lab.github.io/geo4bolivia/';
@@ -28,7 +29,8 @@ export const MAP_VIEW = { center: [-16.3, -64.6], zoom: 5 };
 export const REDIRECTS = {
   'tools/geo4bolivia-reference': PACKAGE_DOCS_URL + 'reference/',
   'indicators/municipalities339-sdg': 'indicators/municipalities343-sdg',   // the combined SDG page of 0.2
-  'indicators/municipalities343-ntl': 'indicators/municipalities339-ntl',   // on map343 in 0.4–0.7
+  'indicators/municipalities343-ntl': 'indicators/municipalities343-ntl-viirs',   // DS4Bolivia's lights, 0.4–0.7
+  'indicators/municipalities339-ntl': 'indicators/municipalities343-ntl-viirs',   // retired in 0.10 for NTL4Bolivia
   'indicators/municipalities343-pop': 'indicators/municipalities339-pop',   // on map343 in 0.4–0.7
   'indicators/municipalities343-emb': 'indicators/municipalities339-emb',   // on map343 in 0.4–0.7
   'indicators/municipalities339-sdg01': 'indicators/municipalities343-sdg01',
@@ -57,15 +59,23 @@ import geo4bolivia as geo
 import plotly.express as px`;
 
 // The code tab that reads a dataset's wide GeoPackage (data/<dataset>/<map>/<dataset>_wide.gpkg):
-// one row per municipality, a column per variable and year, with boundaries
-const wideCode = (dataset, scale, column, label, title) => `import geopandas as gpd
+// one row per municipality, a column per variable and year (or month: <variable>_<YYYY>m<MM>), with
+// boundaries; `headlines` when the dataset's geo:wide keeps only its headline variables there
+// The first form of a line when it fits the website's code box (84 characters), else the second
+const fit = (line, wrapped) => (line.length <= 84 ? line : wrapped);
+const widePer = (column, headlines) => (/_\d{4}m\d{2}$/.test(column)
+  ? `and month (<variable>_<YYYY>m<MM>)${headlines ? ' for the headline\n# variables' : ''}`
+  : `and year (<variable>_<year>)${headlines ? ' for the headline variables' : ''}`);
+const wideCode = (dataset, scale, column, label, title, headlines = false) => `import geopandas as gpd
 import plotly.express as px
 
 # No geo4bolivia needed: one row per municipality, a column per variable
-# and year (<variable>_<year>), with boundaries
+# ${widePer(column, headlines)}, with boundaries
 BASE = "${RAW_URL}"
 gdf = gpd.read_file(BASE + "data/${dataset}/${scale}/${dataset}_wide.gpkg",
-                    layer="${dataset}")   # or ${dataset}_wide.geojson (lighter)
+${fit(`                    layer="${dataset}")   # or ${dataset}_wide.geojson (lighter)`,
+      `                    layer="${dataset}")
+# or ${dataset}_wide.geojson (lighter)`)}
 px.choropleth_map(gdf, geojson=gdf.geometry, locations=gdf.index,
           color="${column}", hover_name="name",
           center={"lat": -16.3, "lon": -64}, zoom=4,
@@ -80,19 +90,22 @@ const geolibreCode = (dataset, scale, column, name) => `!pip install -q geolibre
 from geolibre import Map
 
 # GeoLibre in the notebook: the wide GeoJSON, one feature per municipality
-# and a column per variable and year (<variable>_<year>); restyle any of
-# them in the Style panel
+${/_\d{4}m\d{2}$/.test(column)
+    ? '# and a column per variable and month (<variable>_<YYYY>m<MM>); restyle any\n# of them in the Style panel'
+    : '# and a column per variable and year (<variable>_<year>); restyle any of\n# them in the Style panel'}
 BASE = "${RAW_URL}"
 m = Map(center=[-64.5, -16.5], zoom=4.5, height="600px")
 m.add_choropleth(BASE + "data/${dataset}/${scale}/${dataset}_wide.geojson",
-                 column="${column}", name="${name}",
+${fit(`                 column="${column}", name="${name}",`,
+      `                 column="${column}",
+                 name="${name}",`)}
                  strokeColor="#ffffff", strokeWidth=0.3)
 m`;
 
 // The tabs that read the wide files: the GeoPackage (gpkg) and GeoLibre (geolibre), on the same column
 // unless GeoLibre maps another ([column, name]; the column of the entry's GeoLibre project)
-const wideTabs = (dataset, scale, column, label, title, geolibre = [column, title]) => ({
-  gpkg: wideCode(dataset, scale, column, label, title),
+const wideTabs = (dataset, scale, column, label, title, geolibre = [column, title], { headlines = false } = {}) => ({
+  gpkg: wideCode(dataset, scale, column, label, title, headlines),
   geolibre: geolibreCode(dataset, scale, ...geolibre),
 });
 
@@ -412,17 +425,19 @@ px.scatter(dep.sort_values("index_sdg1"), x="index_sdg1", y="department",
       },
       {
         title: "Poverty and night-time lights",
-        text: "Links multidimensional poverty near 2012 with the trend of night-time lights per capita in 2012 from the observatory's ntl dataset (the 339 municipalities of the 2015 map, which keep their geo IDs in the 343-unit map).",
+        text: "Links multidimensional poverty in both periods with the mean night-time light of NTL4Bolivia (dataset ntl_viirs, on the same 343 units) in 2013 and 2024, both VIIRS years; 2013 stands for ~2012, since the lights of 2012 cover nine months and sit on the seam between two satellite eras. Units without light have no logarithm and drop out.",
         code: `${PYTHON_SETUP}
 
-mpi = geo.load("sdg01", variables="sdg1_2_mpi", years=2012)
-ntl = geo.load("ntl", variables="ln_t400NTLpc", years=2012)
+mpi = geo.load("sdg01", variables="sdg1_2_mpi")
+ntl = geo.load("ntl_viirs", variables="ln_ntl_mean", years=[2013, 2024])
+ntl["year"] = ntl["year"].replace({2013: 2012})    # lights of 2013 for ~2012
 df = mpi.merge(ntl, on=["geo_id", "year"])
 df["name"] = df["geo_id"].map(geo.units("map343").set_index("geo_id")["name"])
-px.scatter(df, x="ln_t400NTLpc", y="sdg1_2_mpi", hover_name="name",
-           labels={"ln_t400NTLpc": "Log night-time lights per capita (trend)",
+df["period"] = df["year"].map({2012: "~2012", 2024: "~2024"})
+px.scatter(df, x="ln_ntl_mean", y="sdg1_2_mpi", color="period", hover_name="name",
+           labels={"ln_ntl_mean": "Log mean night-time light",
                    "sdg1_2_mpi": "Multidimensional poverty index"},
-           title="Poverty and night-time lights, 2012")`,
+           title="Poverty and night-time lights, ~2012 and ~2024")`,
       },
     ],
   },
@@ -2262,57 +2277,465 @@ px.scatter(dep.sort_values("index_sdg17"), x="index_sdg17", y="department",
       },
     ],
   },
+  // ---------------------------------------------------------------- NTL4Bolivia: night-time lights
+  // Six datasets of NTL4Bolivia 2.2 on map343 (four annual, two monthly). Their series have breaks
+  // (geo:breaks): the maps and examples compare periods within one satellite era
   {
-    id: 'municipalities339-ntl', type: 'indicator', section: 'indicators',
+    id: 'municipalities343-ntl-viirs', type: 'indicator', section: 'indicators',
     // "Open in AI Notebook": questions its Colab notebook suggests asking Gemini (English, like the notebook)
     aiPrompts: [
-      "Plot log night-time lights per capita (ln_NTLpc) by department from 2012 to 2020 with geo.trend(\"ntl\", \"ln_NTLpc\", by=\"department\") and describe the trends.",
-      "Map the change of the trend (ln_t400NTLpc) between 2012 and 2020 and list the 10 municipalities that grew most.",
-      "Did night-time lights per capita form convergence clubs? Run geo.convergence_clubs(\"ntl\", \"ln_NTLpc\"), map the clubs and explain them.",
-      "Are lights spatially clustered? Run geo.moran and geo.lisa on ln_NTLpc in 2020 and describe the clusters on a map.",
-      "Merge ntl with pop (both on map339) and plot ln_NTLpc against population density in 2020 (geo.combine).",
+      "List the breaks of this series with geo.breaks(\"ntl_viirs\") and explain which periods can be compared.",
+      "Map the change of log mean light (ln_ntl_mean) between 2017 and 2024 and list the 10 municipalities whose light grew most.",
+      "Is night-time light spatially clustered? Run geo.moran and geo.lisa on ln_ntl_mean in 2024 and describe the clusters.",
+      "Did municipal light converge within the VIIRS era? Load ntl_mean for 2017-2024, set its zeros (unlit units) to missing, run geo.beta_convergence(df, \"ntl_mean\") and explain the result.",
+      "Plot log mean light (ln_ntl_mean) against multidimensional poverty (sdg1_2_mpi, dataset sdg01) in 2024 and describe the relationship.",
     ],
-    title: 'Night-time lights per capita',
-    scope: '339 municipalities (2015 map) · 2012–2020',
-    summary: 'Nine years of VIIRS night-time lights per person for 339 municipalities, with a long-run trend: a satellite proxy for local economic activity.',
-    description: 'Annual night-time lights per capita for Bolivia’s 339 municipalities of the 2015 map from 2012 to 2020: the summed radiance of the Earth Observation Group’s annual VIIRS night-time lights (version 2, background masked) over each municipality, divided by its WorldPop population, in natural logs. A Hodrick–Prescott trend (λ = 400) of the same series separates the long-run path from year-to-year noise; it is complete for every municipality, while the raw log is missing where a municipality had no measurable light. Night-time lights track electrification and economic activity where official local statistics are scarce. The values were computed on DS4Bolivia’s polygons of the 2015 municipal map, so they are published on that map, map339, for all its 339 municipalities, which keep their geo IDs in the 343-unit map of 2025. Six of them (Colquechaca, Mizque, Porco, Tomave, San Ignacio and Santa Ana) have since lost territory to four new units, which have no data; their values describe their 2015 territory.',
-    geography: 'Municipality (map339, 2015 map)', units: 339, period: '2012–2020', frequency: 'Annual', key: 'geo_id', idExample: 'BO-04-17-04',
-    categories: ['Economy'], tags: ['night-time lights', 'VIIRS', 'remote sensing', 'panel data'],
-    image: 'images/indicators/ntl.webp',
-    imageAlt: 'Map of log night-time lights per capita in 2020 across Bolivia’s 339 municipalities of the 2015 map in three natural-break classes: highest across Santa Cruz, the Chaco and the southern altiplano, lowest in northern La Paz, parts of Pando and clusters in the Potosí and Chuquisaca valleys',
-    map: 'images/indicators/ntl-map.webp',
-    mapAlt: 'Map of log night-time lights per capita in 2020 across Bolivia’s 339 municipalities of the 2015 map in three natural-break classes: highest across Santa Cruz, the Chaco and the southern altiplano, lowest in northern La Paz, parts of Pando and clusters in the Potosí and Chuquisaca valleys. Legend: High 14.5 to 17.9 (108 municipalities), Middle 13.0 to 14.5 (143), Low 10.5 to 13.0 (77), no data 15.',
-    date: '2026-10-28', pinned: false, dataset: 'ntl', scale: 'map339', geolibre: true,
+    title: 'Night-time lights, VIIRS-like',
+    scope: '343 municipalities · 1992–2024 · 91 statistics',
+    summary: 'Thirty-three years of night-time light for every municipality, from NTL4Bolivia: the plain mean, the population-weighted mean and 89 other statistics of the VIIRS-like light, as its source gives it.',
+    description: 'Annual night-time lights for Bolivia’s 343 municipalities and indigenous territories from 1992 to 2024, from NTL4Bolivia, the Subnational Nighttime Lights Atlas of Bolivia (version 2.2). NTL4Bolivia computes 91 zonal statistics of the VIIRS-like light of Cheng et al. (2026), which reconstructs 1992–2011 from the DMSP-OLS satellites and uses VIIRS from 2012 (radiance in nW/cm²/sr, 15″ pixels of about 464 m). The area statistics describe each unit’s land (the plain mean, its headline, the total, percentiles, the lit share), the people statistics weight each pixel by the people who live in it in 2024 (WorldPop; the population-weighted mean is their headline), and the inequality statistics say how unequal the light is inside the unit. This is the original series, as the source gives it: its two satellite eras meet at a seam between 2011 and 2012. NTL4Bolivia’s evaluation recommends this dataset’s plain mean for levels (one year across units) and for growth within an era, and no series for growth across the seam. The departments and Bolivia have their own exact values, computed over all their pixels, which geo.aggregate() returns. NTL4Bolivia uses SDSN Bolivia’s 2025 municipal map, the map of the SDG Atlas 2026, so the lights join every map343 dataset on geo_id.',
+    notice: 'Compare periods within one era: 1992–2011 is reconstructed from DMSP and 2012–2024 is VIIRS, and the two do not match. Within the VIIRS era the source’s input changed in January 2017, which lifts dim units most, and 1992 and 2012 cover nine months only. geo.breaks("ntl_viirs") lists these breaks, and geo4bolivia warns when a comparison crosses one. The plain mean is 0 in 3.7% of unit-years, where its logarithm is missing. The maps compare 2013 and 2024.',
+    geography: 'Municipality', units: 343, period: '1992–2024', frequency: 'Annual', key: 'geo_id', idExample: 'BO-04-17-04',
+    categories: ['Economy'], tags: ['night-time lights', 'VIIRS', 'NTL4Bolivia', 'remote sensing', 'panel data'],
+    image: 'images/indicators/ntl_viirs.webp',
+    imageAlt: 'Map of the mean night-time light over land in 2024 across Bolivia’s 343 municipalities and indigenous territories in three natural-break classes on a log scale: High 0.15 – 32 nW/cm²/sr (76 units), Middle 0.0085 – 0.15 (202), Low 0 – 0.0085 (65), the dark ones in Pando, Beni and the eastern lowlands. Brightest: El Alto, Colcapirhua and Cochabamba.',
+    map: 'images/indicators/ntl_viirs-map.webp',
+    mapAlt: 'Two maps of the mean night-time light over land in 2013 and 2024 across Bolivia’s 343 municipalities and indigenous territories, in three natural-break classes on a log scale shared by both years. Legend: High 0.15 – 32 nW/cm²/sr (48 units in 2013, 76 in 2024); Middle 0.0085 – 0.15 (122 and 202); Low 0 – 0.0085 (173 and 65). Brightest in 2024: El Alto, Colcapirhua and Cochabamba.',
+    date: '2026-12-08', pinned: true, dataset: 'ntl_viirs', scale: 'map343', geolibre: { variable: 'ln_ntl_mean', year: 2024 },
     code: {
       python: `${PYTHON_SETUP}
 
-df = geo.load("ntl")
-df = df.merge(geo.units("map339")[["geo_id", "department_id"]], on="geo_id")
-
-# Long-run trend of lights per capita: mean by department
-trend = df.groupby(["year", "department_id"], as_index=False)["ln_t400NTLpc"].mean()
-names = geo.units("department").set_index("geo_id")["name"]
-trend["department"] = trend["department_id"].map(names)
-px.line(trend, x="year", y="ln_t400NTLpc", color="department",
-labels={"ln_t400NTLpc": "Log lights per capita (trend)"},
-title="Night-time lights by department")`,
+# NTL4Bolivia's own department values (every pixel of each department)
+dep = geo.load("ntl_viirs", scale="department", variables="ln_ntl_mean",
+               names=True)
+px.line(dep, x="year", y="ln_ntl_mean", color="name",
+        labels={"ln_ntl_mean": "Log mean light over land", "name": "Department"},
+        title="Night-time light by department (eras meet in 2011|2012)")`,
       pandas: `import pandas as pd
 import plotly.express as px
 
 BASE = "${RAW_URL}"
-df = pd.read_csv(BASE + "data/ntl/map339/ntl.csv")
-units = pd.read_csv(BASE + "geo/units.csv")   # every scale and map
-units = units[units["scale"].isin(["map339", "department"])]
-df = df.merge(units[["geo_id", "department_id"]], on="geo_id")
-
-# Long-run trend of lights per capita: mean by department
-trend = df.groupby(["year", "department_id"], as_index=False)["ln_t400NTLpc"].mean()
-trend["department"] = trend["department_id"].map(units.set_index("geo_id")["name"])
-px.line(trend, x="year", y="ln_t400NTLpc", color="department",
-labels={"ln_t400NTLpc": "Log lights per capita (trend)"},
-title="Night-time lights by department")`,
-      ...wideTabs('ntl', 'map339', 'ln_NTLpc_2020', 'Log night-time lights per capita', 'Log night-time lights per capita, 2020'),
+dep = pd.read_csv(BASE + "data/ntl_viirs/department/ntl_viirs.csv")
+units = pd.read_csv(BASE + "geo/units.csv")       # every scale and map
+names = units[units["scale"] == "department"].set_index("geo_id")["name"]
+dep["department"] = dep["geo_id"].map(names)
+px.line(dep, x="year", y="ln_ntl_mean", color="department",
+        labels={"ln_ntl_mean": "Log mean light over land"},
+        title="Night-time light by department (eras meet in 2011|2012)")`,
+      ...wideTabs('ntl_viirs', 'map343', 'ln_ntl_mean_2024', 'Log mean light over land', 'Log mean light over land, 2024',
+                  undefined, { headlines: true }),
     },
+    examples: [
+      {
+        title: 'Map the growth of light within the VIIRS era',
+        text: 'The change in log mean light from 2013 to 2024, both years in the VIIRS era. geo4bolivia warns that the source’s input changed in January 2017, which lifts dim units most; for a comparison free of breaks, start in 2017. Units without light in either year have no logarithm and stay grey.',
+        code: `${PYTHON_SETUP}
+
+df = geo.load("ntl_viirs", variables="ln_ntl_mean", years=[2013, 2024])
+geo.map(df, "ln_ntl_mean", change=True)    # warns: the January 2017 step`,
+      },
+      {
+        title: 'Light and poverty, 2024',
+        text: 'Joins the lights with multidimensional poverty of the SDG Atlas 2026 (dataset sdg01), which is on the same map, and fits a line through the municipalities.',
+        code: `${PYTHON_SETUP}
+
+df = geo.combine({"ntl_viirs": "ln_ntl_mean", "sdg01": "sdg1_2_mpi"},
+                 scale="map343", years=2024)
+res = geo.scatter(df, "ln_ntl_mean", "sdg1_2_mpi", year=2024)
+print(res.interpret())
+res.fig`,
+      },
+      {
+        title: 'Inequality of light inside each department',
+        text: 'Aggregating the municipal panel returns NTL4Bolivia’s own department values, computed over every pixel: totals add up, and statistics that no rule can aggregate, such as the Gini index of the light, are there too.',
+        code: `${PYTHON_SETUP}
+
+df = geo.load("ntl_viirs", variables=["ntl_sum", "ntl_gini"], years=2024)
+dep = geo.aggregate(df, to="department")       # the published values
+print(dep.attrs["geo:published"])
+dep["department"] = dep["geo_id"].map(
+    geo.units("department").set_index("geo_id")["name"])
+px.bar(dep, x="department", y="ntl_gini",
+       labels={"ntl_gini": "Gini index of the light over land"},
+       title="Inequality of light inside each department, 2024")`,
+      },
+    ],
+  },
+  {
+    id: 'municipalities343-ntl-viirs-rh', type: 'indicator', section: 'indicators',
+    aiPrompts: [
+      "Plot Bolivia's mean light (scale=\"country\") from ntl_viirs and ntl_viirs_rh from 1992 to 2024 and explain what the reharmonization changes at the 2011|2012 seam.",
+      "For El Alto (BO-04-17-02), plot ntl_mean_rh with its 95% interval (ntl_mean_rh_lo, ntl_mean_rh_hi) and explain why the interval is wider before 2012.",
+      "Map the change of ln_ntl_mean_rh between 2005 and 2024. What does NTL4Bolivia's evaluation say about growth across the seam?",
+      "Which breaks remain in this series? Run geo.breaks(\"ntl_viirs_rh\") and explain which entries are adjusted.",
+      "Compare the population-weighted mean (ntl_pw_rh) of the departments in 2000 and 2024 with geo.load(..., scale=\"department\").",
+    ],
+    title: 'Night-time lights, VIIRS-like reharmonized',
+    scope: '343 municipalities · 1992–2024 · 83 statistics',
+    summary: 'The VIIRS-like night-time lights of NTL4Bolivia with the older era rescaled, unit by unit, onto the VIIRS scale, so that a series runs through the 2011–2012 seam, with a 95% interval for the rescaling.',
+    description: 'The reharmonized version of NTL4Bolivia’s VIIRS-like night-time lights for Bolivia’s 343 municipalities and indigenous territories, 1992 to 2024 (NTL4Bolivia, the Subnational Nighttime Lights Atlas of Bolivia, version 2.2). The source, Cheng et al. (2026), reconstructs 1992–2011 from the DMSP-OLS satellites and uses VIIRS from 2012. NTL4Bolivia estimates, for every unit, a link between the two eras where they meet, one for the area statistics and one for the people statistics, and rescales era 1 by it, with a 95% interval for the plain and population-weighted means; in the VIIRS era it corrects the step of January 2017 with a per-pixel offset, which reduces the step in dim units without removing it, and sets values below a floor to 0. Its 83 statistics are the area, people and inequality statistics that a link can rescale (counts and shares are only in the original dataset). NTL4Bolivia’s evaluation finds that the reharmonized plain mean passes its test of continuity at the seam, but that the test lacks the power the criteria require, so it recommends no series for growth across the seam; the population-weighted mean keeps a seam among the darkest fifth of units. The departments and Bolivia have their own exact values.',
+    notice: 'The rescaling of 1992–2011 is an estimate: read era-1 values with their interval (ntl_mean_rh_lo and _hi, ntl_pw_rh_lo and _hi). The seam is adjusted for the rescaled statistics, so geo4bolivia only notes it, but the population-weighted mean keeps part of it in the darkest units. The correction of the January 2017 step reduces it in dim units without removing it, so geo4bolivia warns when a comparison crosses it. 1992 and 2012 cover nine months only. The plain mean is 0 in 3.7% of unit-years, where its logarithm is missing. The maps compare 2013 and 2024.',
+    geography: 'Municipality', units: 343, period: '1992–2024', frequency: 'Annual', key: 'geo_id', idExample: 'BO-04-17-04',
+    categories: ['Economy'], tags: ['night-time lights', 'VIIRS', 'NTL4Bolivia', 'harmonization', 'panel data'],
+    image: 'images/indicators/ntl_viirs_rh.webp',
+    imageAlt: 'Map of the reharmonized mean night-time light over land in 2024 across Bolivia’s 343 municipalities and indigenous territories in three natural-break classes on a log scale: High 0.14 – 32 nW/cm²/sr (77 units), Middle 0.0072 – 0.14 (201), Low 0 – 0.0072 (65). Brightest: El Alto, Colcapirhua and Cochabamba.',
+    map: 'images/indicators/ntl_viirs_rh-map.webp',
+    mapAlt: 'Two maps of the reharmonized mean night-time light over land in 2013 and 2024 across Bolivia’s 343 municipalities and indigenous territories, in three natural-break classes on a log scale shared by both years. Legend: High 0.14 – 32 nW/cm²/sr (50 units in 2013, 77 in 2024); Middle 0.0072 – 0.14 (119 and 201); Low 0 – 0.0072 (174 and 65). Brightest in 2024: El Alto, Colcapirhua and Cochabamba.',
+    date: '2026-12-08', pinned: false, dataset: 'ntl_viirs_rh', scale: 'map343', geolibre: { variable: 'ln_ntl_mean_rh', year: 2024 },
+    code: {
+      python: `${PYTHON_SETUP}
+import pandas as pd
+
+# Bolivia's mean light, original and reharmonized (NTL4Bolivia's national values)
+orig = geo.load("ntl_viirs", scale="country", variables="ntl_mean")
+rh = geo.load("ntl_viirs_rh", scale="country", variables="ntl_mean_rh")
+df = pd.concat([orig.assign(series="original", light=orig["ntl_mean"]),
+                rh.assign(series="reharmonized", light=rh["ntl_mean_rh"])])
+px.line(df, x="year", y="light", color="series",
+        labels={"light": "Mean light over land (nW/cm²/sr)"},
+        title="Bolivia's night-time light across the 2011|2012 seam")`,
+      pandas: `import pandas as pd
+import plotly.express as px
+
+BASE = "${RAW_URL}"
+dep = pd.read_csv(BASE + "data/ntl_viirs_rh/department/ntl_viirs_rh.csv")
+units = pd.read_csv(BASE + "geo/units.csv")       # every scale and map
+names = units[units["scale"] == "department"].set_index("geo_id")["name"]
+dep["department"] = dep["geo_id"].map(names)
+px.line(dep, x="year", y="ln_ntl_mean_rh", color="department",
+        labels={"ln_ntl_mean_rh": "Log mean light, reharmonized"},
+        title="Night-time light by department, reharmonized, 1992-2024")`,
+      ...wideTabs('ntl_viirs_rh', 'map343', 'ln_ntl_mean_rh_2024', 'Log mean light, reharmonized', 'Log mean light over land, reharmonized, 2024',
+                  undefined, { headlines: true }),
+    },
+    examples: [
+      {
+        title: 'A municipality with its interval',
+        text: 'El Alto’s reharmonized mean light with the 95% interval of its link: before 2012 the values are rescaled estimates, and the interval says how far they could be.',
+        code: `${PYTHON_SETUP}
+
+cols = ["ntl_mean_rh", "ntl_mean_rh_lo", "ntl_mean_rh_hi"]
+df = geo.load("ntl_viirs_rh", variables=cols)
+alto = df[df["geo_id"] == "BO-04-17-02"].melt(id_vars="year", value_vars=cols)
+px.line(alto, x="year", y="value", color="variable",
+        labels={"value": "Mean light over land (nW/cm²/sr)"},
+        title="El Alto: reharmonized mean light and its 95% interval")`,
+      },
+      {
+        title: 'Growth across the seam, 2005 to 2024',
+        text: 'The change in log reharmonized mean light from 2005 to 2024. The seam is adjusted, so geo4bolivia only notes it, but it warns about the January 2017 step, which the correction reduces without removing; NTL4Bolivia’s evaluation recommends no series for growth across the seam, since its test lacks power.',
+        code: `${PYTHON_SETUP}
+
+df = geo.load("ntl_viirs_rh", variables="ln_ntl_mean_rh", years=[2005, 2024])
+geo.map(df, "ln_ntl_mean_rh", change=True)`,
+      },
+    ],
+  },
+  {
+    id: 'municipalities343-ntl-dmsp', type: 'indicator', section: 'indicators',
+    aiPrompts: [
+      "List the breaks of this series with geo.breaks(\"ntl_dmsp\") and explain why the eras meet in 2013|2014.",
+      "In what share of municipalities is ntl_mean above 0 each year, 1992-2024? Plot it and explain what it says about the DMSP-OLS sensor.",
+      "Map the change of log mean light (ln_ntl_mean) between 2014 and 2024 and list the 10 municipalities whose light grew most.",
+      "Compare the DMSP-like (ntl_dmsp) and VIIRS-like (ntl_viirs) mean light of the municipalities in 2024 on a log-log scatter.",
+      "Which departments are brightest? Load scale=\"department\" and rank them by ntl_mean in 1995 and in 2010.",
+    ],
+    title: 'Night-time lights, DMSP-like',
+    scope: '343 municipalities · 1992–2024 · 99 statistics',
+    summary: 'Thirty-three years of night-time light for every municipality on the DMSP scale, from NTL4Bolivia: the plain mean, the population-weighted mean and 97 other statistics of the DMSP-like light, as its source gives it.',
+    description: 'Annual night-time lights for Bolivia’s 343 municipalities and indigenous territories from 1992 to 2024, from NTL4Bolivia, the Subnational Nighttime Lights Atlas of Bolivia (version 2.2). NTL4Bolivia computes 99 zonal statistics of the DMSP-like light of Chiovelli et al. (2026), which uses the DMSP-OLS satellites until 2013 and derives DMSP-like values from VIIRS from 2014 (digital numbers, DN, corrected for blooming, so that bright pixels can exceed the sensor’s 63; 30″ pixels of about 928 m). The area statistics describe each unit’s land (the plain mean, its headline, the total, percentiles, the lit share), the people statistics weight each pixel by the people who live in it in 2024 (WorldPop; the population-weighted mean is their headline), and the inequality statistics say how unequal the light is inside the unit. This is the original series, as the source gives it: its two satellite eras meet at a seam between 2013 and 2014. DMSP-OLS detects little dim light, so many rural units are dark in its era. NTL4Bolivia’s evaluation recommends each series’ plain mean for growth within an era, and no series for growth across the seam. The departments and Bolivia have their own exact values, computed over all their pixels.',
+    notice: 'Compare periods within one era: 1992–2013 is DMSP-OLS and 2014–2024 is derived from VIIRS, and the two do not match. geo.breaks("ntl_dmsp") lists the breaks, and geo4bolivia warns when a comparison crosses one. DMSP-OLS sees little dim light: the plain mean is 0 in 44% of unit-years, where its logarithm is missing, so say how many units a comparison uses. Values are digital numbers (DN), not radiance; the blooming correction lets bright pixels exceed the sensor’s 63. The maps compare 2014 and 2024.',
+    geography: 'Municipality', units: 343, period: '1992–2024', frequency: 'Annual', key: 'geo_id', idExample: 'BO-04-17-04',
+    categories: ['Economy'], tags: ['night-time lights', 'DMSP', 'NTL4Bolivia', 'remote sensing', 'panel data'],
+    image: 'images/indicators/ntl_dmsp.webp',
+    imageAlt: 'Map of the DMSP-like mean night-time light over land in 2024 across Bolivia’s 343 municipalities and indigenous territories in three natural-break classes on a log scale: High 0.56 – 108 (67 units), Middle 0.021 – 0.56 (133), Low 0 – 0.021 (143). Brightest: El Alto, Colcapirhua and Cochabamba.',
+    map: 'images/indicators/ntl_dmsp-map.webp',
+    mapAlt: 'Two maps of the DMSP-like mean night-time light over land in 2014 and 2024 across Bolivia’s 343 municipalities and indigenous territories, in three natural-break classes on a log scale shared by both years. Legend: High 0.56 – 108 (43 units in 2014, 67 in 2024); Middle 0.021 – 0.56 (94 and 133); Low 0 – 0.021 (206 and 143). Brightest in 2024: El Alto, Colcapirhua and Cochabamba.',
+    date: '2026-12-08', pinned: false, dataset: 'ntl_dmsp', scale: 'map343', geolibre: { variable: 'ln_ntl_mean', year: 2024 },
+    code: {
+      python: `${PYTHON_SETUP}
+
+# NTL4Bolivia's own department values (every pixel of each department)
+dep = geo.load("ntl_dmsp", scale="department", variables="ln_ntl_mean",
+               names=True)
+px.line(dep, x="year", y="ln_ntl_mean", color="name",
+        labels={"ln_ntl_mean": "Log mean light over land", "name": "Department"},
+        title="DMSP-like light by department (eras meet in 2013|2014)")`,
+      pandas: `import pandas as pd
+import plotly.express as px
+
+BASE = "${RAW_URL}"
+dep = pd.read_csv(BASE + "data/ntl_dmsp/department/ntl_dmsp.csv")
+units = pd.read_csv(BASE + "geo/units.csv")       # every scale and map
+names = units[units["scale"] == "department"].set_index("geo_id")["name"]
+dep["department"] = dep["geo_id"].map(names)
+px.line(dep, x="year", y="ln_ntl_mean", color="department",
+        labels={"ln_ntl_mean": "Log mean light over land"},
+        title="DMSP-like light by department (eras meet in 2013|2014)")`,
+      ...wideTabs('ntl_dmsp', 'map343', 'ln_ntl_mean_2024', 'Log mean light over land', 'Log mean light over land (DMSP-like), 2024',
+                  undefined, { headlines: true }),
+    },
+    examples: [
+      {
+        title: 'How many municipalities the satellites see',
+        text: 'The share of municipalities with any light, year by year. DMSP-OLS misses dim light: the share rises from about a quarter in 1992 to under two thirds in 2013, and keeps rising in the VIIRS-derived era, to above four fifths in 2024.',
+        code: `${PYTHON_SETUP}
+
+df = geo.load("ntl_dmsp", variables="ntl_mean")
+df["lit"] = df["ntl_mean"] > 0
+lit = df.groupby("year", as_index=False)["lit"].mean()
+px.line(lit, x="year", y="lit",
+        labels={"lit": "Share of municipalities with light"},
+        title="Municipalities with any DMSP-like light, 1992-2024")`,
+      },
+      {
+        title: 'Map the growth of light within the VIIRS-derived era',
+        text: 'The change in log mean light from 2014 to 2024, both years in the second era. geo4bolivia warns that the VIIRS input changed in January 2017. Units without light in either year have no logarithm and stay grey.',
+        code: `${PYTHON_SETUP}
+
+df = geo.load("ntl_dmsp", variables="ln_ntl_mean", years=[2014, 2024])
+geo.map(df, "ln_ntl_mean", change=True)`,
+      },
+      {
+        title: 'DMSP-like and VIIRS-like light, 2024',
+        text: 'The two series measure light on different scales and grids; across municipalities their logs line up closely.',
+        code: `${PYTHON_SETUP}
+
+dmsp = geo.load("ntl_dmsp", variables="ln_ntl_mean", years=2024)
+viirs = geo.load("ntl_viirs", variables="ln_ntl_mean", years=2024)
+df = dmsp.merge(viirs, on=["geo_id", "year"], suffixes=("_dmsp", "_viirs"))
+df["name"] = df["geo_id"].map(geo.units("map343").set_index("geo_id")["name"])
+px.scatter(df, x="ln_ntl_mean_viirs", y="ln_ntl_mean_dmsp", hover_name="name",
+           labels={"ln_ntl_mean_viirs": "Log mean light, VIIRS-like",
+                   "ln_ntl_mean_dmsp": "Log mean light, DMSP-like"},
+           title="Two night-light series, 2024")`,
+      },
+    ],
+  },
+  {
+    id: 'municipalities343-ntl-dmsp-rh', type: 'indicator', section: 'indicators',
+    aiPrompts: [
+      "Plot Bolivia's mean light (scale=\"country\") from ntl_dmsp and ntl_dmsp_rh from 1992 to 2024 and explain what the reharmonization changes at the 2013|2014 seam.",
+      "For Santa Cruz de la Sierra (BO-08-01-05), plot ntl_mean_rh with its 95% interval (ntl_mean_rh_lo, ntl_mean_rh_hi).",
+      "Which breaks remain in this series? Run geo.breaks(\"ntl_dmsp_rh\") and explain which entries are adjusted.",
+      "Map the change of ln_ntl_mean_rh between 2000 and 2024 and describe where light grew most.",
+      "Compare the reharmonized DMSP-like (ntl_dmsp_rh) and VIIRS-like (ntl_viirs_rh) national series and explain their differences.",
+    ],
+    title: 'Night-time lights, DMSP-like reharmonized',
+    scope: '343 municipalities · 1992–2024 · 83 statistics',
+    summary: 'The DMSP-like night-time lights of NTL4Bolivia with the DMSP-OLS era rescaled, unit by unit, onto the scale of the later era, so that a series runs through the 2013–2014 seam, with a 95% interval for the rescaling.',
+    description: 'The reharmonized version of NTL4Bolivia’s DMSP-like night-time lights for Bolivia’s 343 municipalities and indigenous territories, 1992 to 2024 (NTL4Bolivia, the Subnational Nighttime Lights Atlas of Bolivia, version 2.2). The source, Chiovelli et al. (2026), uses the DMSP-OLS satellites until 2013 and derives DMSP-like values from VIIRS from 2014. NTL4Bolivia estimates, for every unit, a link between the two eras where they meet, one for the area statistics and one for the people statistics, and rescales era 1 by it, with a 95% interval for the plain and population-weighted means. Its 83 statistics are those a link can rescale (counts and shares are only in the original dataset). NTL4Bolivia’s evaluation could not tell whether the DMSP-like series are continuous at the seam, because few dim units are lit in DMSP-OLS, and it recommends no series for growth across the seam. The departments and Bolivia have their own exact values.',
+    notice: 'The rescaling of 1992–2013 is an estimate: read era-1 values with their interval (ntl_mean_rh_lo and _hi, ntl_pw_rh_lo and _hi). The seam is adjusted for the rescaled statistics, so geo4bolivia only notes it; the correction of the January 2017 step reduces it in dim units without removing it, so geo4bolivia warns when a comparison crosses it. The plain mean is 0 in 44% of unit-years, where its logarithm is missing. Values are on the DMSP scale (digital numbers), not radiance. The maps compare 2014 and 2024.',
+    geography: 'Municipality', units: 343, period: '1992–2024', frequency: 'Annual', key: 'geo_id', idExample: 'BO-04-17-04',
+    categories: ['Economy'], tags: ['night-time lights', 'DMSP', 'NTL4Bolivia', 'harmonization', 'panel data'],
+    image: 'images/indicators/ntl_dmsp_rh.webp',
+    imageAlt: 'Map of the reharmonized DMSP-like mean night-time light over land in 2024 across Bolivia’s 343 municipalities and indigenous territories in three natural-break classes on a log scale: High 0.56 – 108 (63 units), Middle 0.020 – 0.56 (130), Low 0 – 0.020 (150). Brightest: El Alto, Colcapirhua and Cochabamba.',
+    map: 'images/indicators/ntl_dmsp_rh-map.webp',
+    mapAlt: 'Two maps of the reharmonized DMSP-like mean night-time light over land in 2014 and 2024 across Bolivia’s 343 municipalities and indigenous territories, in three natural-break classes on a log scale shared by both years. Legend: High 0.56 – 108 (43 units in 2014, 63 in 2024); Middle 0.020 – 0.56 (95 and 130); Low 0 – 0.020 (205 and 150). Brightest in 2024: El Alto, Colcapirhua and Cochabamba.',
+    date: '2026-12-08', pinned: false, dataset: 'ntl_dmsp_rh', scale: 'map343', geolibre: { variable: 'ln_ntl_mean_rh', year: 2024 },
+    code: {
+      python: `${PYTHON_SETUP}
+import pandas as pd
+
+# Bolivia's mean light, original and reharmonized (NTL4Bolivia's national values)
+orig = geo.load("ntl_dmsp", scale="country", variables="ntl_mean")
+rh = geo.load("ntl_dmsp_rh", scale="country", variables="ntl_mean_rh")
+df = pd.concat([orig.assign(series="original", light=orig["ntl_mean"]),
+                rh.assign(series="reharmonized", light=rh["ntl_mean_rh"])])
+px.line(df, x="year", y="light", color="series",
+        labels={"light": "Mean light over land (DMSP scale)"},
+        title="Bolivia's DMSP-like light across the 2013|2014 seam")`,
+      pandas: `import pandas as pd
+import plotly.express as px
+
+BASE = "${RAW_URL}"
+dep = pd.read_csv(BASE + "data/ntl_dmsp_rh/department/ntl_dmsp_rh.csv")
+units = pd.read_csv(BASE + "geo/units.csv")       # every scale and map
+names = units[units["scale"] == "department"].set_index("geo_id")["name"]
+dep["department"] = dep["geo_id"].map(names)
+px.line(dep, x="year", y="ln_ntl_mean_rh", color="department",
+        labels={"ln_ntl_mean_rh": "Log mean light, reharmonized"},
+        title="DMSP-like light by department, reharmonized, 1992-2024")`,
+      ...wideTabs('ntl_dmsp_rh', 'map343', 'ln_ntl_mean_rh_2024', 'Log mean light, reharmonized', 'Log mean light over land (DMSP-like), reharmonized, 2024',
+                  undefined, { headlines: true }),
+    },
+    examples: [
+      {
+        title: 'A city with its interval',
+        text: 'Santa Cruz de la Sierra’s reharmonized mean light with the 95% interval of its link: before 2014 the values are rescaled estimates, and the interval says how far they could be.',
+        code: `${PYTHON_SETUP}
+
+cols = ["ntl_mean_rh", "ntl_mean_rh_lo", "ntl_mean_rh_hi"]
+df = geo.load("ntl_dmsp_rh", variables=cols)
+city = df[df["geo_id"] == "BO-08-01-05"].melt(id_vars="year", value_vars=cols)
+px.line(city, x="year", y="value", color="variable",
+        labels={"value": "Mean light over land (DMSP scale)"},
+        title="Santa Cruz de la Sierra: reharmonized light and its 95% interval")`,
+      },
+      {
+        title: 'Growth across the seam, 2000 to 2024',
+        text: 'The change in log reharmonized mean light from 2000 to 2024. The seam is adjusted, so geo4bolivia only notes it, but it warns about the January 2017 step, which the correction reduces without removing; NTL4Bolivia’s evaluation recommends no series for growth across the seam.',
+        code: `${PYTHON_SETUP}
+
+df = geo.load("ntl_dmsp_rh", variables="ln_ntl_mean_rh", years=[2000, 2024])
+geo.map(df, "ln_ntl_mean_rh", change=True)`,
+      },
+    ],
+  },
+  {
+    id: 'municipalities343-ntl-viirs-m', type: 'indicator', section: 'indicators',
+    aiPrompts: [
+      "Plot Bolivia's monthly mean light (scale=\"country\") from 2013 to 2024 and describe its seasonal cycle.",
+      "Map the change of log mean light (ln_ntl_mean) from December 2013 to December 2024 with geo.map(..., change=True).",
+      "Which months are most often cloudy (flag_obs_gap) or burning (flag_fire)? Summarise the flags by calendar month for 2013-2024.",
+      "Average the months into years with geo.annual() and compare the result with the annual dataset ntl_viirs for 2013-2024.",
+      "Find the municipalities whose light fell most in 2020 compared with 2019, month by month (the same calendar month in both years).",
+    ],
+    title: 'Monthly night-time lights, VIIRS-like',
+    scope: '343 municipalities · April 1992 – December 2024 · monthly · 39 statistics',
+    summary: 'Every month of night-time light for every municipality since April 1992, from NTL4Bolivia: the plain and population-weighted means and 37 other statistics of the monthly VIIRS-like light, with flags for clouds and fires.',
+    description: 'Monthly night-time lights for Bolivia’s 343 municipalities and indigenous territories from April 1992 to December 2024, 393 months, from NTL4Bolivia, the Subnational Nighttime Lights Atlas of Bolivia (version 2.2). NTL4Bolivia computes 39 zonal statistics of the monthly VIIRS-like images of Cheng et al. (2026), on the same units, grid, masks and weights as the annual dataset: era 1 (to March 2012) is reconstructed from DMSP and era 2 (from April 2012) is VIIRS. Flags mark months without a cloud-free VIIRS observation (mostly December to March), light in fire pixels (mostly August to October), repeated reconstructed months and the first, low VIIRS months of 2012. Use the months for the seasons and short shocks, and the annual datasets for years: the months do not average exactly to the annual values. The departments and Bolivia have their own exact values, month by month. The municipal CSV is gzipped and the Stata file zipped.',
+    notice: 'Light has a seasonal cycle: compare a month with the same month of another year (geo.change does so by default) or average the months into years with geo.annual(). The satellite eras meet between March and April 2012, and the source’s input changed in January 2017; geo4bolivia warns when a comparison crosses either. Cloudy months read 0 (flag_obs_gap) and fires add light (flag_fire). The maps compare December 2013 and December 2024.',
+    geography: 'Municipality', units: 343, period: 'Apr 1992 – Dec 2024', frequency: 'Monthly', key: 'geo_id', idExample: 'BO-04-17-04',
+    categories: ['Economy'], tags: ['night-time lights', 'VIIRS', 'NTL4Bolivia', 'monthly data', 'seasonality'],
+    image: 'images/indicators/ntl_viirs_m.webp',
+    imageAlt: 'Map of the mean night-time light over land in December 2024 across Bolivia’s 343 municipalities and indigenous territories in three natural-break classes on a log scale: High 0.13 – 32 nW/cm²/sr (79 units), Middle 0.0069 – 0.13 (203), Low 0 – 0.0069 (61). Brightest: El Alto, Colcapirhua and Cochabamba.',
+    map: 'images/indicators/ntl_viirs_m-map.webp',
+    mapAlt: 'Two maps of the mean night-time light over land in December 2013 and December 2024 across Bolivia’s 343 municipalities and indigenous territories, in three natural-break classes on a log scale shared by both months. Legend: High 0.13 – 32 nW/cm²/sr (51 units in December 2013, 79 in December 2024); Middle 0.0069 – 0.13 (124 and 203); Low 0 – 0.0069 (168 and 61). Brightest in December 2024: El Alto, Colcapirhua and Cochabamba.',
+    date: '2026-12-08', pinned: false, dataset: 'ntl_viirs_m', scale: 'map343', geolibre: { variable: 'ln_ntl_mean', year: '2024-12' },
+    code: {
+      python: `${PYTHON_SETUP}
+import pandas as pd
+
+# Bolivia's mean light month by month (NTL4Bolivia's national values)
+bo = geo.load("ntl_viirs_m", scale="country", variables="ntl_mean")
+bo["date"] = pd.to_datetime(bo[["year", "month"]].assign(day=1))
+px.line(bo, x="date", y="ntl_mean",
+        labels={"ntl_mean": "Mean light over land (nW/cm²/sr)", "date": "Month"},
+        title="Bolivia's night-time light, month by month (VIIRS from April 2012)")`,
+      pandas: `import pandas as pd
+import plotly.express as px
+
+# The municipal panel is gzipped (.csv.gz): pandas reads it as it is
+BASE = "${RAW_URL}"
+df = pd.read_csv(BASE + "data/ntl_viirs_m/map343/ntl_viirs_m.csv.gz")
+city = df[(df["geo_id"] == "BO-08-01-05") & (df["year"] >= 2013)].copy()
+city["date"] = pd.to_datetime(city[["year", "month"]].assign(day=1))
+px.line(city, x="date", y="ntl_mean",
+        labels={"ntl_mean": "Mean light over land (nW/cm²/sr)", "date": "Month"},
+        title="Santa Cruz de la Sierra, month by month, 2013-2024")`,
+      ...wideTabs('ntl_viirs_m', 'map343', 'ln_ntl_mean_2024m12', 'Log mean light over land', 'Log mean light over land, December 2024',
+                  undefined, { headlines: true }),
+    },
+    examples: [
+      {
+        title: 'December to December, 2013 to 2024',
+        text: 'The change in log mean light between the same month of two years, both in the VIIRS era. geo4bolivia warns that the source’s input changed in January 2017.',
+        code: `${PYTHON_SETUP}
+
+df = geo.load("ntl_viirs_m", variables="ln_ntl_mean",
+              periods=["2013-12", "2024-12"])
+geo.map(df, "ln_ntl_mean", change=True)`,
+      },
+      {
+        title: 'The seasons',
+        text: 'Bolivia’s mean light in each calendar month, one line per year of the VIIRS era: the light dips in the cloudy months of the rainy season and swells in the burning season.',
+        code: `${PYTHON_SETUP}
+
+bo = geo.load("ntl_viirs_m", scale="country", variables="ntl_mean",
+              years=range(2013, 2025))
+px.line(bo, x="month", y="ntl_mean", color="year",
+        labels={"ntl_mean": "Mean light over land (nW/cm²/sr)"},
+        title="Bolivia's night-time light by calendar month, 2013-2024")`,
+      },
+      {
+        title: 'Clouds and fires',
+        text: 'The share of municipalities flagged in each calendar month, 2013 to 2024: months without a cloud-free observation (flag_obs_gap) and months with light from fires (flag_fire).',
+        code: `${PYTHON_SETUP}
+
+flags = ["flag_obs_gap", "flag_fire"]
+df = geo.load("ntl_viirs_m", variables=flags, years=range(2013, 2025))
+share = df.groupby("month", as_index=False)[flags].mean()
+share = share.melt(id_vars="month", var_name="flag", value_name="share")
+px.bar(share, x="month", y="share", color="flag",
+       labels={"share": "Share of municipality-months"},
+       title="Cloudy months and fires by calendar month, 2013-2024")`,
+      },
+    ],
+  },
+  {
+    id: 'municipalities343-ntl-viirs-m-rh', type: 'indicator', section: 'indicators',
+    aiPrompts: [
+      "Plot Bolivia's monthly mean light (scale=\"country\") from ntl_viirs_m and ntl_viirs_m_rh between 2008 and 2016 and explain what changes at the March-April 2012 seam.",
+      "Which breaks remain in this series? Run geo.breaks(\"ntl_viirs_m_rh\") and explain why they are not marked as adjusted.",
+      "Average the reharmonized months into years with geo.annual() and compare them with the annual dataset ntl_viirs_rh.",
+      "Map the change of ln_ntl_mean_rh from December 2017 to December 2024.",
+      "For El Alto (BO-04-17-02), plot ntl_mean_rh with its 95% interval month by month before April 2012.",
+    ],
+    title: 'Monthly night-time lights, VIIRS-like reharmonized',
+    scope: '343 municipalities · April 1992 – December 2024 · monthly · 32 statistics',
+    summary: 'The monthly VIIRS-like night-time lights of NTL4Bolivia with the older era rescaled, unit by unit, onto the VIIRS scale, with a 95% interval for the rescaling and the January 2017 step reduced.',
+    description: 'The reharmonized version of NTL4Bolivia’s monthly VIIRS-like night-time lights for Bolivia’s 343 municipalities and indigenous territories, April 1992 to December 2024 (NTL4Bolivia, the Subnational Nighttime Lights Atlas of Bolivia, version 2.2). A frozen check found a seam between March and April 2012 in the monthly source of Cheng et al. (2026), so NTL4Bolivia re-fits each unit’s links between the eras on the yearly means of the months and rescales era 1 by them, with a 95% interval for the plain and population-weighted means; in the VIIRS era it subtracts the offset of January 2017 and sets values below a floor to 0. This removes most of the seam among the darkest units but leaves a downward one in the second to fourth fifths of brightness, and the offset reduces, without removing, the 2017 step in dim units. Its 32 statistics are those a link can rescale. NTL4Bolivia does not recommend growth across March–April 2012 from either monthly dataset. The departments and Bolivia have their own exact values, month by month. The municipal CSV is gzipped and the Stata file zipped.',
+    notice: 'The seam between March and April 2012 and the January 2017 step are reduced, not removed, so geo4bolivia still warns when a comparison crosses them; compare months within one era, and the same calendar month of two years. Read era-1 values with their interval (ntl_mean_rh_lo and _hi). Cloudy months read 0 (flag_obs_gap) and fires add light (flag_fire). The maps compare December 2013 and December 2024.',
+    geography: 'Municipality', units: 343, period: 'Apr 1992 – Dec 2024', frequency: 'Monthly', key: 'geo_id', idExample: 'BO-04-17-04',
+    categories: ['Economy'], tags: ['night-time lights', 'VIIRS', 'NTL4Bolivia', 'monthly data', 'harmonization'],
+    image: 'images/indicators/ntl_viirs_m_rh.webp',
+    imageAlt: 'Map of the reharmonized mean night-time light over land in December 2024 across Bolivia’s 343 municipalities and indigenous territories in three natural-break classes on a log scale: High 0.11 – 32 nW/cm²/sr (79 units), Middle 0.0057 – 0.11 (197), Low 0 – 0.0057 (67). Brightest: El Alto, Colcapirhua and Cochabamba.',
+    map: 'images/indicators/ntl_viirs_m_rh-map.webp',
+    mapAlt: 'Two maps of the reharmonized mean night-time light over land in December 2013 and December 2024 across Bolivia’s 343 municipalities and indigenous territories, in three natural-break classes on a log scale shared by both months. Legend: High 0.11 – 32 nW/cm²/sr (57 units in December 2013, 79 in December 2024); Middle 0.0057 – 0.11 (124 and 197); Low 0 – 0.0057 (162 and 67). Brightest in December 2024: El Alto, Colcapirhua and Cochabamba.',
+    date: '2026-12-08', pinned: false, dataset: 'ntl_viirs_m_rh', scale: 'map343', geolibre: { variable: 'ln_ntl_mean_rh', year: '2024-12' },
+    code: {
+      python: `${PYTHON_SETUP}
+import pandas as pd
+
+# Bolivia's mean light around the seam, original and reharmonized
+keep = dict(scale="country", years=range(2008, 2017))
+orig = geo.load("ntl_viirs_m", variables="ntl_mean", **keep)
+rh = geo.load("ntl_viirs_m_rh", variables="ntl_mean_rh", **keep)
+df = pd.concat([orig.assign(series="original", light=orig["ntl_mean"]),
+                rh.assign(series="reharmonized", light=rh["ntl_mean_rh"])])
+df["date"] = pd.to_datetime(df[["year", "month"]].assign(day=1))
+px.line(df, x="date", y="light", color="series",
+        labels={"light": "Mean light over land (nW/cm²/sr)", "date": "Month"},
+        title="Bolivia's monthly light across the March-April 2012 seam")`,
+      pandas: `import pandas as pd
+import plotly.express as px
+
+BASE = "${RAW_URL}"
+bo = pd.read_csv(BASE + "data/ntl_viirs_m_rh/country/ntl_viirs_m_rh.csv")
+bo = bo[bo["year"].between(2013, 2024)]
+px.line(bo, x="month", y="ntl_mean_rh", color="year",
+        labels={"ntl_mean_rh": "Mean light, reharmonized (nW/cm²/sr)"},
+        title="Bolivia's night-time light by calendar month, 2013-2024")`,
+      ...wideTabs('ntl_viirs_m_rh', 'map343', 'ln_ntl_mean_rh_2024m12', 'Log mean light, reharmonized', 'Log mean light over land, reharmonized, December 2024',
+                  undefined, { headlines: true }),
+    },
+    examples: [
+      {
+        title: 'Months into years',
+        text: 'Averages the reharmonized months of each year with geo.annual() and compares the national result with the annual reharmonized dataset: close, but not equal, since the annual series is built from annual images.',
+        code: `${PYTHON_SETUP}
+import pandas as pd
+
+m = geo.load("ntl_viirs_m_rh", scale="country", variables="ntl_mean_rh")
+months = geo.annual(m, min_months=12)               # complete years only
+years = geo.load("ntl_viirs_rh", scale="country", variables="ntl_mean_rh")
+df = pd.concat([months.assign(series="mean of the months"),
+                years.assign(series="annual dataset")])
+px.line(df, x="year", y="ntl_mean_rh", color="series",
+        labels={"ntl_mean_rh": "Mean light, reharmonized (nW/cm²/sr)"},
+        title="Bolivia's reharmonized light: months and years")`,
+      },
+      {
+        title: 'December to December, 2017 to 2024',
+        text: 'The change in log reharmonized mean light between December 2017 and December 2024, after every break of the series.',
+        code: `${PYTHON_SETUP}
+
+df = geo.load("ntl_viirs_m_rh", variables="ln_ntl_mean_rh",
+              periods=["2017-12", "2024-12"])
+geo.map(df, "ln_ntl_mean_rh", change=True)`,
+      },
+    ],
   },
   {
     id: 'municipalities339-pop', type: 'indicator', section: 'indicators',
@@ -2486,10 +2909,10 @@ px.box(df, x="department", y="sdg1_2_mpi", color="period",
     title: 'expdpy: explore and model panel data',
     scope: '!pip install -q geo4bolivia expdpy',
     summary: 'A companion package for specialised panel-data methods, beyond geo4bolivia’s built-in analyses: the split of variation between and within units, correlated random effects, instrumental variables, event studies and robust inference, each with a plain-language reading. geo4bolivia hands it Bolivian panels in one line.',
-    description: 'geo4bolivia runs the fundamental panel analyses itself: trends, regressions, and pooled, between, fixed- and random-effects models with a Hausman test. expdpy (a Python port of ExPanDaR) is its companion for going further with panels. Its explore functions describe a panel’s structure, decompose variation into between and within components (xtsum), and chart trajectories, distributions, transitions, missing values and correlations. Its analyze functions add correlated random effects, joint tests, fixest-style regressions with fixed effects and clustered or Driscoll–Kraay standard errors, wild-bootstrap inference, instrumental variables and event studies. Its learn functions simulate each concept from a known truth. Every result has an interactive figure or table and an interpret() method. The observatory’s datasets are exactly the long panels expdpy expects: geo.for_expdpy() hands them over, labelled and with the department of each municipality, in one line. The SDG Atlas gives two periods (~2012 and ~2024) for 343 units; night-time lights give a nine-year panel (2012–2020) for the 339 municipalities of the 2015 map.',
+    description: 'geo4bolivia runs the fundamental panel analyses itself: trends, regressions, and pooled, between, fixed- and random-effects models with a Hausman test. expdpy (a Python port of ExPanDaR) is its companion for going further with panels. Its explore functions describe a panel’s structure, decompose variation into between and within components (xtsum), and chart trajectories, distributions, transitions, missing values and correlations. Its analyze functions add correlated random effects, joint tests, fixest-style regressions with fixed effects and clustered or Driscoll–Kraay standard errors, wild-bootstrap inference, instrumental variables and event studies. Its learn functions simulate each concept from a known truth. Every result has an interactive figure or table and an interpret() method. The observatory’s datasets are exactly the long panels expdpy expects: geo.for_expdpy() hands them over, labelled and with the department of each municipality, in one line. The SDG Atlas gives two periods (~2012 and ~2024) for 343 units; NTL4Bolivia’s night-time lights give 33 years (1992–2024), and 393 months, for the same units.',
     tags: ['Python', 'panel data', 'econometrics', 'fixed effects', 'ExPanDaR'],
     image: 'images/tools/expdpy-package.webp',
-    imageAlt: 'Night-time lights per capita trajectories of 339 Bolivian municipalities, 2012–2020, with department means and the between/within split of their variation',
+    imageAlt: 'Trajectories of the log mean night-time light of 343 Bolivian municipalities, 2013–2024, with department means and the between/within split of their variation',
     date: '2026-11-17', pinned: true,
     install: `!pip install -q geo4bolivia expdpy`,
     quickstart: {
@@ -2525,17 +2948,18 @@ df, df_def = geo.for_expdpy("sdg01", variables="sdg1_2_mpi")
 df = ex.set_labels(df, df_def, set_panel=True)
 display(ex.explore_xtsum_table(df, var=["sdg1_2_mpi"]).gt)
 ex.explore_transition_matrix(df, "sdg1_2_mpi").fig` },
-      { id: 'trajectories', title: 'A longer panel: night-time lights, 2012–2020',
-        text: 'Nine years of lights per capita for 339 municipalities: one line per municipality and the mean by department.',
+      { id: 'trajectories', title: 'A longer panel: night-time lights, 2013–2024',
+        text: 'Twelve years of log mean night-time light for 343 municipalities from NTL4Bolivia (ntl_viirs), all in the VIIRS era: one line per municipality and the mean by department. Units without light in a year have no logarithm there.',
         code: `!pip install -q geo4bolivia expdpy
 import geo4bolivia as geo
 import expdpy as ex
 
-df, df_def = geo.for_expdpy("ntl", groups=["department"])   # 339 units
+df, df_def = geo.for_expdpy("ntl_viirs", variables="ln_ntl_mean",
+                            years=range(2013, 2025), groups=["department"])
 df = ex.set_labels(df, df_def, set_panel=True)
-ex.explore_spaghetti_plot(df, "ln_t400NTLpc").fig.show()
+ex.explore_spaghetti_plot(df, "ln_ntl_mean").fig.show()
 ex.explore_trend_plot_by_group(df, group_var="department",
-                               var="ln_t400NTLpc").fig` },
+                               var="ln_ntl_mean").fig` },
       { id: 'models', title: 'Pooled, between, fixed and random effects',
         text: 'Is sustainable development associated with population growth? Combine the IDS with log census population and compare the four estimators; the Hausman test chooses between fixed and random effects. With two periods and no year effects, the fixed-effects slope also absorbs the rise common to all municipalities, so read it with care.',
         code: `!pip install -q geo4bolivia expdpy
@@ -2565,7 +2989,7 @@ ex.analyze_panel_table(df, "index_sdg", ["ln_pop"]).etable` },
       { label: 'Source code', url: 'https://github.com/cmg777/expdpy', kind: 'github' },
       { label: 'No-code Analyze app', url: 'https://expdpy-analyze.streamlit.app', kind: 'launch' },
     ],
-    related: ['geo4bolivia-package', 'geometrics-package', 'three-packages', 'municipalities343-sdg', 'municipalities339-ntl'],
+    related: ['geo4bolivia-package', 'geometrics-package', 'three-packages', 'municipalities343-sdg', 'municipalities343-ntl-viirs'],
   },
   {
     id: 'geometrics-package', type: 'package', section: 'tools',
@@ -2665,7 +3089,7 @@ theil.fig` },
     id: 'geo4bolivia-quickstart', type: 'notebook', section: 'tools',
     title: 'Find, load and understand Bolivia’s subnational data with geo4bolivia',
     summary: 'A tour of the geo4bolivia package as a Colab notebook: discover the datasets and their documentation, load panels with and without the package, describe and map a variable, compare ~2012 with ~2024, move data across scales, link your own table, build an indicator from a raster, and take a first look at the built-in analyses.',
-    description: 'This Colab notebook introduces the geo4bolivia package step by step on the data of Bolivia’s 343 municipalities and indigenous autonomies. It searches the catalog, reads a dataset’s documentation, actual reference years and citation, and loads the same files as plain URLs and with the package, with names and departments. It describes education by period and by department and maps it interactively. It compares the two periods of the Sustainable Development Index: the index rose in 342 of the 343 units, by 10 points on average, and rose most where it started lowest (correlation −0.43). Aggregated with census-population weights, national multidimensional poverty fell from 0.133 to 0.033, and every department’s fell to between 18% and 32% of its 2012 value; night-time lights cover the 339 municipalities of the 2015 map (map339), and the coverage column shows the few without a raw value in 2020. The notebook then links tables by department names in any spelling and by INE codes, shows how shared names and typos are reported, builds a market-access indicator from a raster with zonal statistics, spreads the 2024 census population onto a 25 km grid and saves the result in the observatory’s format. Its last part introduces the package’s built-in analyses, each in one call with an interactive figure and a reading of the result in words, and points to the package’s documentation site for the rest.',
+    description: 'This Colab notebook introduces the geo4bolivia package step by step on the data of Bolivia’s 343 municipalities and indigenous autonomies. It searches the catalog, reads a dataset’s documentation, actual reference years and citation, and loads the same files as plain URLs and with the package, with names and departments. It describes education by period and by department and maps it interactively. It compares the two periods of the Sustainable Development Index: the index rose in 342 of the 343 units, by 10 points on average, and rose most where it started lowest (correlation −0.43). Aggregated with census-population weights, national multidimensional poverty fell from 0.133 to 0.033, and every department’s fell to between 18% and 32% of its 2012 value; for NTL4Bolivia’s night-time lights, aggregating to departments returns the atlas’s own published values (Cochabamba’s mean light over land is 0.336 nW/cm²/sr in 2024, against a plain average of 1.829 over its 48 municipalities), and aggregating to provinces applies the rules of the metadata. The notebook then links tables by department names in any spelling and by INE codes, shows how shared names and typos are reported, builds a market-access indicator from a raster with zonal statistics, spreads the 2024 census population onto a 25 km grid and saves the result in the observatory’s format. Its last part introduces the package’s built-in analyses, each in one call with an interactive figure and a reading of the result in words, and points to the package’s documentation site for the rest.',
     tags: ['geo4bolivia', 'quickstart', 'Python', 'Colab'],
     image: 'images/tools/geo4bolivia-quickstart.webp',
     imageAlt: 'Map of multidimensional poverty by Bolivian department in 2024, weighted by census population',
@@ -2681,16 +3105,16 @@ theil.fig` },
     id: 'mpi-eda', type: 'notebook', section: 'tools',
     title: 'Exploratory data analysis of multidimensional poverty',
     summary: 'How multidimensional poverty varies across 343 municipalities and 9 departments, how it changed between the 2012 and 2024 censuses, and how it relates to population and night-time lights.',
-    description: 'This Colab notebook explores the Multidimensional Poverty Index of the 2012 and 2024 censuses, from the SDG Atlas of Bolivia 2026, across Bolivia’s 343 municipalities and indigenous autonomies. Poverty fell in every unit: the municipal mean dropped from 0.234 to 0.063 and the population-weighted mean from 0.133 to 0.033. Chuquisaca and Potosí have the poorest municipalities in both periods and Tarija the least poor, but poverty varies far more within departments than between them (departments explain about a fifth of the variance). The poorest places fell most in absolute terms and the ranking persisted (correlation 0.86). On the 339 units of the 2015 map, which have satellite data, brighter municipalities are less poor (correlation −0.54 in 2012), and the relation is negative in all nine departments.',
+    description: 'This Colab notebook explores the Multidimensional Poverty Index of the 2012 and 2024 censuses, from the SDG Atlas of Bolivia 2026, across Bolivia’s 343 municipalities and indigenous autonomies. Poverty fell in every unit: the municipal mean dropped from 0.234 to 0.063 and the population-weighted mean from 0.133 to 0.033. Chuquisaca and Potosí have the poorest municipalities in both periods and Tarija the least poor, but poverty varies far more within departments than between them (departments explain about a fifth of the variance). The poorest places fell most in absolute terms and the ranking persisted (correlation 0.86). Across the 329 units with some light in 2013 (NTL4Bolivia’s night-time lights, standing for ~2012), brighter municipalities are less poor (correlation −0.60), and the relation is negative in all nine departments.',
     tags: ['EDA', 'poverty', 'night-time lights', 'Python'],
     image: 'images/tools/eda.webp',
-    imageAlt: 'Scatter plot of multidimensional poverty against log night-time lights per capita for 339 Bolivian municipalities in 2012, with a negative fitted line (r = −0.54)',
+    imageAlt: 'Scatter plot of multidimensional poverty around 2012 against the log mean night-time light of 2013 for 329 Bolivian municipalities, with a negative fitted line (r = −0.60)',
     date: '2026-10-28', pinned: false,
     links: [
       { label: 'Open in Colab', url: COLAB_URL + 'eda.ipynb', kind: 'colab' },
       { label: 'View on GitHub', url: REPO_URL + '/blob/main/notebooks/eda.ipynb', kind: 'github' },
     ],
-    related: ['municipalities343-sdg01', 'municipalities339-ntl', 'mpi-esda'],
+    related: ['municipalities343-sdg01', 'municipalities343-ntl-viirs', 'mpi-esda'],
   },
   {
     id: 'mpi-esda', type: 'notebook', section: 'tools',
@@ -2726,7 +3150,7 @@ theil.fig` },
     id: 'mpi-esda-inequality', type: 'notebook', section: 'tools',
     title: 'Spatial inequality of poverty and night-time lights',
     summary: 'Gini, Theil between and within departments, and the spatial Gini of multidimensional poverty in 2012 and 2024, and of night-time lights.',
-    description: 'This Colab notebook measures inequality in the Multidimensional Poverty Index across Bolivia’s 343 municipalities and indigenous autonomies in 2012 and 2024, and in log night-time lights per capita in 2012 on the 339 units of the 2015 map. As poverty fell, its relative inequality rose: the Gini went from 0.25 to 0.37 and the Theil index from 0.10 to 0.22, while the absolute spread narrowed. About 79% of poverty inequality lies within departments in both periods (83% for lights). Spatial Gini tests (p = 0.001) show that neighbouring municipalities are more alike than random pairs, and a department table compares simple and census-weighted poverty (0.133 nationally in 2012, 0.033 in 2024).',
+    description: 'This Colab notebook measures inequality in the Multidimensional Poverty Index across Bolivia’s 343 municipalities and indigenous autonomies in 2012 and 2024, and in night-time light every year from 2013 to 2024 (NTL4Bolivia’s mean light over land, in levels, for the 328 units lit in every year). As poverty fell, its relative inequality rose: the Gini went from 0.25 to 0.37 and the Theil index from 0.10 to 0.22, while the absolute spread narrowed. About 79% of poverty inequality lies within departments in both periods (84% for lights, whose Gini fell from 0.93 to 0.91). Spatial Gini tests (p = 0.001) show that neighbouring municipalities are more alike than random pairs, and a department table compares simple and census-weighted poverty (0.133 nationally in 2012, 0.033 in 2024).',
     tags: ['inequality', 'Theil', 'Gini', 'spatial Gini'],
     image: 'images/tools/esda-inequality.webp',
     imageAlt: 'Quintile map of multidimensional poverty in 2024 across Bolivia’s 343 municipalities, with the borders of the nine departments used to decompose inequality',
@@ -2735,31 +3159,31 @@ theil.fig` },
       { label: 'Open in Colab', url: COLAB_URL + 'esda_inequality.ipynb', kind: 'colab' },
       { label: 'View on GitHub', url: REPO_URL + '/blob/main/notebooks/esda_inequality.ipynb', kind: 'github' },
     ],
-    related: ['municipalities343-sdg01', 'municipalities339-ntl', 'geo4bolivia-package'],
+    related: ['municipalities343-sdg01', 'municipalities343-ntl-viirs', 'geo4bolivia-package'],
   },
   {
     id: 'mpi-esda-heterogeneity', type: 'notebook', section: 'tools',
     title: 'Where do lights predict poverty? Multiscale GWR',
-    summary: 'Is night-time light linked to poverty in the same way everywhere? A national regression and a multiscale geographically weighted regression (MGWR) of municipal poverty on lights per capita, for 2012 and 2024.',
-    description: 'This Colab notebook regresses the multidimensional poverty index of the SDG Atlas of Bolivia 2026 on log night-time lights per capita for the 339 municipalities with lights data (the 2015 map), first in 2012 and then with poverty in 2024 on lights in 2020. One national slope explains 29% of the variation in 2012. A multiscale geographically weighted regression (MGWR, with geo4bolivia’s geo.mgwr), which lets the intercept and the slope vary over space, each at its own scale, with bandwidths of 44 neighbours for the intercept and 65 for the slope, raises R² to 0.65. Every local slope is negative, but the link is about four times stronger in Cochabamba than in Beni. By 2024 the link is a little weaker (national R² 0.25) and the slope’s bandwidth widens to 101 neighbours.',
+    summary: 'Is night-time light linked to poverty in the same way everywhere? A national regression, a spatial error model and a multiscale geographically weighted regression (MGWR) of municipal poverty on night-time lights, around 2012 and in 2024.',
+    description: 'This Colab notebook regresses the multidimensional poverty index of the SDG Atlas of Bolivia 2026 on the log mean night-time light of NTL4Bolivia, for the municipalities with some light: 329 around 2012 (with the lights of 2013) and 339 in 2024. One national slope explains 35% of the variation around 2012 and leaves clustered residuals (Moran’s I 0.46). A multiscale geographically weighted regression (MGWR, with geo4bolivia’s geo.mgwr), which lets the intercept and the slope vary over space, each at its own scale, with bandwidths of 44 neighbours for the intercept and 72 for the slope, raises R² to 0.72 and fits better than a spatial error model. Every local slope is negative, but the link is about seven times stronger in the north of Potosí and the west of Chuquisaca than in parts of Beni. In 2024 the national link is weaker (R² 0.19), while MGWR still reaches 0.59 with about the same bandwidths (44 and 71).',
     tags: ['MGWR', 'spatial heterogeneity', 'night-time lights', 'geo4bolivia'],
     image: 'images/tools/esda-heterogeneity.webp',
-    imageAlt: 'Map of the significant local slopes of a multiscale GWR of poverty on night-time lights in 2012 across 339 Bolivian municipalities (bandwidth 65), steepest in Cochabamba, Chuquisaca and Potosí',
+    imageAlt: 'Map of the significant local slopes of a multiscale GWR of poverty around 2012 on the night-time light of 2013 across 329 Bolivian municipalities (bandwidth 72), steepest in Chuquisaca, Potosí, Tarija and Cochabamba',
     date: '2026-10-28', pinned: false,
     links: [
       { label: 'Open in Colab', url: COLAB_URL + 'esda_heterogeneity.ipynb', kind: 'colab' },
       { label: 'View on GitHub', url: REPO_URL + '/blob/main/notebooks/esda_heterogeneity.ipynb', kind: 'github' },
     ],
-    related: ['municipalities339-ntl', 'municipalities343-sdg01', 'geo4bolivia-package'],
+    related: ['municipalities343-ntl-viirs', 'municipalities343-sdg01', 'geo4bolivia-package'],
   },
   {
     id: 'mpi-eda-esda', type: 'notebook', section: 'tools',
     title: 'Poverty in Bolivia: an extended EDA and ESDA',
     summary: 'Exploratory and spatial analysis of multidimensional poverty in 343 municipalities, 2012 and 2024: correlates, clusters, bivariate LISA with night-time lights, inequality and a multiscale GWR.',
-    description: 'This Colab notebook uses the SDG Atlas of Bolivia 2026 to explore multidimensional poverty in 343 municipalities and indigenous autonomies around the 2012 and 2024 censuses. The municipal index fell from an average of 0.234 to 0.063, in every unit, but the ranking barely changed (rank correlation 0.86). Poverty moves most closely with electricity coverage and telephones (Spearman about −0.9) and is strongly clustered (Moran’s I 0.45 in 2012, 0.39 in 2024), with hot spots in the Chuquisaca–Potosí–Cochabamba valleys. A bivariate LISA on the 339 units with lights (the 2015 map) shows that poor municipalities tend to have dark neighbours (bivariate Moran’s I −0.27). Relative inequality rose as poverty fell (Gini 0.25 to 0.37), and a multiscale geographically weighted regression (MGWR) shows that the lights–poverty link is negative everywhere but strongest in the central-southern valleys.',
+    description: 'This Colab notebook uses the SDG Atlas of Bolivia 2026 to explore multidimensional poverty in 343 municipalities and indigenous autonomies around the 2012 and 2024 censuses. The municipal index fell from an average of 0.234 to 0.063, in every unit, but the ranking barely changed (rank correlation 0.86). Poverty moves most closely with electricity coverage and telephones (Spearman about −0.9) and is strongly clustered (Moran’s I 0.45 in 2012, 0.39 in 2024), with hot spots in the Chuquisaca–Potosí–Cochabamba valleys. A bivariate LISA on the 329 units with light in both periods (NTL4Bolivia’s lights of 2013 standing for ~2012) shows that poor municipalities tend to have dark neighbours (bivariate Moran’s I −0.28). Relative inequality rose as poverty fell (Gini 0.25 to 0.37), and a multiscale geographically weighted regression (MGWR) shows that the lights–poverty link is negative everywhere but strongest in the central-southern valleys.',
     tags: ['EDA', 'ESDA', 'bivariate LISA', 'infrastructure'],
     image: 'images/tools/eda-esda.webp',
-    imageAlt: 'Bivariate LISA map of 339 Bolivian municipalities relating each one’s poverty in 2012 to its neighbours’ night-time lights',
+    imageAlt: 'Bivariate LISA map of 329 Bolivian municipalities relating each one’s poverty around 2012 to its neighbours’ night-time light of 2013',
     date: '2026-10-28', pinned: false,
     links: [
       { label: 'Open in Colab', url: COLAB_URL + 'eda_esda.ipynb', kind: 'colab' },
@@ -2798,13 +3222,28 @@ theil.fig` },
     related: ['municipalities343-sdg', 'geo4bolivia-package', 'municipalities343-sdg01', 'mpi-esda'],
   },
   {
+    id: 'ntl-atlas', type: 'notebook', section: 'tools',
+    title: 'The nighttime lights atlas with geo4bolivia',
+    summary: 'Where Bolivia is lit, how unequal and clustered its light is, and how it changed from 2013 to 2024, year by year and month by month: NTL4Bolivia’s night-time lights analysed with geo4bolivia, with the breaks in the series in view.',
+    description: 'This Colab notebook analyses NTL4Bolivia, the Subnational Nighttime Lights Atlas of Bolivia, with geo4bolivia, across the 343 municipalities and indigenous autonomies and within the VIIRS era. Levels: between 2013 and 2024 the light rose in 330 of the 343 units and the units without any light fell from 14 to 4; a few cities hold most of the light (Gini 0.907 in 2024), and light clusters in space (Moran’s I 0.583), with hot spots in Cochabamba, La Paz and Santa Cruz. The departments’ published values rank them differently by the light over their land (Cochabamba first) and the light where people live (Oruro and La Paz first). Dynamics: dim units grew faster (β-convergence with a half-life of about 33 years, 42 within 2017–2024), the dispersion of the logs narrowed, the units form 8 convergence clubs, and the ranking barely moved (Spearman 0.929). Monthly: the trend of each department, the change from December to December, monthly data made annual with geo.annual(), and the flags for clouds (January to March) and fires. The step of January 2017, when the source’s VIIRS input changed, raised Bolivia’s mean light by 0.15 log points in one month, against 0.55 from December 2013 to December 2024; geo4bolivia warns when a comparison crosses it, and the notebook explains how to read the warning.',
+    tags: ['night-time lights', 'NTL4Bolivia', 'convergence', 'monthly data', 'geo4bolivia'],
+    image: 'images/tools/ntl-atlas.webp',
+    imageAlt: 'Line chart of Bolivia’s mean night-time light over land every month from April 2012 to December 2024, rising from about 0.04 to 0.09 nW/cm²/sr with seasonal dips, the Decembers marked and a dashed line at the step of January 2017; from December 2013 to December 2024 the light rose by 0.55 log points',
+    date: '2026-12-08', pinned: false,
+    links: [
+      { label: 'Open in Colab', url: COLAB_URL + 'ntl_atlas.ipynb', kind: 'colab' },
+      { label: 'View on GitHub', url: REPO_URL + '/blob/main/notebooks/ntl_atlas.ipynb', kind: 'github' },
+    ],
+    related: ['municipalities343-ntl-viirs', 'municipalities343-ntl-viirs-m', 'ntl4bolivia', 'geo4bolivia-package', 'sdg-dynamics'],
+  },
+  {
     id: 'embeddings-mpi-ml', type: 'notebook', section: 'tools',
     title: 'Predicting poverty from satellite embeddings',
     summary: 'Machine-learning models predict municipal multidimensional poverty in 2012 and 2024 from 2017 satellite embeddings and night-time lights, with random and spatial cross-validation.',
-    description: 'This Colab notebook trains random forests and XGBoost to predict the Multidimensional Poverty Index of the SDG Atlas of Bolivia 2026 for the 2012 and 2024 censuses from the 64 dimensions of Google’s 2017 satellite embeddings, and compares them with a baseline of night-time lights and population. It uses the 339 municipalities of the 2015 map the features were computed on. Under random 5-fold cross-validation, population-weighted embeddings plus lights explain 64% of the variance in 2012 poverty and 52% in 2024, against at most 38% for lights and population alone. When a whole department is held out, the best R² falls to 0.32 and 0.20, and the errors cluster by department; maps of the out-of-fold residuals show where the models fail, for example in Pando in 2012.',
+    description: 'This Colab notebook trains random forests and XGBoost to predict the Multidimensional Poverty Index of the SDG Atlas of Bolivia 2026 for the 2012 and 2024 censuses from the 64 dimensions of Google’s 2017 satellite embeddings, and compares them with a baseline of night-time lights and population. It uses the 339 municipalities of the 2015 map the embeddings were computed on, with NTL4Bolivia’s night-time lights of 2013 and 2024. Under random 5-fold cross-validation, population-weighted embeddings plus lights explain 65% of the variance in 2012 poverty and 53% in 2024, against at most 36% and 13% for lights and population alone. When a whole department is held out, the best R² falls to 0.43 and 0.25, and the errors cluster by department; maps of the out-of-fold residuals show where the models fail, for example in Pando in 2012.',
     tags: ['machine learning', 'satellite embeddings', 'poverty', 'spatial cross-validation'],
     image: 'images/tools/embeddings-mpi-ml.webp',
-    imageAlt: 'Scatter plot of out-of-fold predicted against observed multidimensional poverty in 2012 for 339 municipalities, from XGBoost on satellite embeddings, lights and population, random 5-fold cross-validation, R² 0.62',
+    imageAlt: 'Scatter plot of out-of-fold predicted against observed multidimensional poverty in 2012 for 339 municipalities, from XGBoost on satellite embeddings, lights and population, random 5-fold cross-validation, R² 0.65',
     date: '2026-10-28', pinned: true,
     links: [
       { label: 'Open in Colab', url: COLAB_URL + 'embeddings_mpi_ml.ipynb', kind: 'colab' },
@@ -2827,7 +3266,7 @@ theil.fig` },
       { label: 'Launch app', url: 'https://carlos-mendez.projects.earthengine.app/view/geoexplorer1v100bolivia', kind: 'launch' },
       { label: 'Source code', url: REPO_URL + '/blob/main/apps/geoexplorer1v100bolivia.js', kind: 'github' },
     ],
-    related: ['municipalities339-ntl', 'municipalities339-pop'],
+    related: ['municipalities343-ntl-viirs', 'municipalities339-pop'],
   },
 
   {
@@ -2867,7 +3306,115 @@ theil.fig` },
     imageAlt: "Illustration of a satellite scanning the Earth",
     date: '2026-11-30', pinned: false,
     links: [{ label: 'Launch app', url: "https://geo4boliviasatellitesleiva2026.netlify.app/?product=era5&variable=base__temperature_mean&date=2025-11&lang=en&group=national&mapscale=linear", kind: 'launch' }],
-    related: ["municipalities339-ntl", "local-pollution-dynamics"],
+    related: ["municipalities343-ntl-viirs", "local-pollution-dynamics"],
+  },
+
+  // NTL4Bolivia's Earth Engine apps (gee-apps/ of quarcs-lab/ntl4bolivia): one per dataset and a daily viewer.
+  // Card images: screenshots of the live apps (scripts/app_images.py)
+  {
+    id: 'ntl4bolivia-viirs-like-original', type: 'app', section: 'tools',
+    title: 'NTL4Bolivia: VIIRS-like lights, 1992–2024',
+    summary: 'Click any place in Bolivia to chart the mean night-time light within 1, 5 and 10 km of it, every year from 1992 to 2024, over the VIIRS-like images behind the ntl_viirs dataset.',
+    description: 'An Earth Engine app of NTL4Bolivia, the Subnational Nighttime Lights Atlas of Bolivia. It maps the VIIRS-like light of one year (2024 when it opens) or the brightest value of each pixel over 1992–2024 on the 343 municipalities and indigenous territories. Click a place and Earth Engine draws three rings around it, 1, 5 and 10 km, and computes the plain or the population-weighted mean of the light in each ring for every year, with the masks and weights of the dataset; the lines break at the 2011–2012 seam between the two satellite eras. The app names the unit that contains the point and exports the series as a CSV file. By Carlos Mendez (Nagoya University), after Jeff Howarth’s lights-change app; in English and Spanish.',
+    tags: ['Earth Engine', 'night-time lights', 'VIIRS', 'NTL4Bolivia'],
+    image: 'images/tools/ntl4bolivia-viirs-like-original.webp',
+    imageAlt: 'Screenshot of NTL4Bolivia’s VIIRS-like Earth Engine app: the night-time light of 2024 over La Paz, El Alto, Oruro and Cochabamba on a satellite basemap, and a chart of the mean light in rings of 1, 5 and 10 km around La Paz from 1992 to 2024, broken at the 2011–2012 seam',
+    date: '2026-12-08', pinned: true,
+    links: [
+      { label: 'Launch app', url: 'https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-viirs-like-original', kind: 'launch' },
+      { label: 'Source code', url: NTL4BOLIVIA_REPO + '/blob/main/gee-apps/viirs-like-original.js', kind: 'github' },
+    ],
+    related: ['municipalities343-ntl-viirs', 'ntl4bolivia', 'ntl4bolivia-viirs-like-reharmonized'],
+  },
+  {
+    id: 'ntl4bolivia-viirs-like-reharmonized', type: 'app', section: 'tools',
+    title: 'NTL4Bolivia: VIIRS-like lights, reharmonized',
+    summary: 'Chart the reharmonized VIIRS-like light around any place in Bolivia, every year from 1992 to 2024, on one scale through the seam between the satellite eras.',
+    description: 'An Earth Engine app of NTL4Bolivia, the Subnational Nighttime Lights Atlas of Bolivia. It maps the reharmonized VIIRS-like light behind the ntl_viirs_rh dataset: the years before 2012 rescaled, unit by unit, onto the VIIRS scale, with one image for the area statistics and one for the people statistics. Click a place and Earth Engine computes the plain or the population-weighted mean of the light within 1, 5 and 10 km of it for every year from 1992 to 2024; the series run through the 2011–2012 seam on one scale. The app names the unit that contains the point and exports the series as a CSV file. By Carlos Mendez (Nagoya University); in English and Spanish.',
+    tags: ['Earth Engine', 'night-time lights', 'harmonization', 'NTL4Bolivia'],
+    image: 'images/tools/ntl4bolivia-viirs-like-reharmonized.webp',
+    imageAlt: 'Screenshot of NTL4Bolivia’s reharmonized VIIRS-like Earth Engine app: the night-time light of 2024 over La Paz, El Alto, Oruro and Cochabamba on a satellite basemap, and a chart of the reharmonized mean light in rings of 1, 5 and 10 km around La Paz, unbroken from 1992 to 2024',
+    date: '2026-12-08', pinned: false,
+    links: [
+      { label: 'Launch app', url: 'https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-viirs-like-reharmonized', kind: 'launch' },
+      { label: 'Source code', url: NTL4BOLIVIA_REPO + '/blob/main/gee-apps/viirs-like-reharmonized.js', kind: 'github' },
+    ],
+    related: ['municipalities343-ntl-viirs-rh', 'ntl4bolivia', 'ntl4bolivia-viirs-like-original'],
+  },
+  {
+    id: 'ntl4bolivia-dmsp-like-original', type: 'app', section: 'tools',
+    title: 'NTL4Bolivia: DMSP-like lights, 1992–2024',
+    summary: 'Click any place in Bolivia to chart the DMSP-like night-time light within 1, 5 and 10 km of it, every year from 1992 to 2024, over the images behind the ntl_dmsp dataset.',
+    description: 'An Earth Engine app of NTL4Bolivia, the Subnational Nighttime Lights Atlas of Bolivia. It maps the DMSP-like light of Chiovelli et al. (2026), in digital numbers, for one year or the brightest value of each pixel over 1992–2024, on the 343 municipalities and indigenous territories. Click a place and Earth Engine computes the plain or the population-weighted mean of the light within 1, 5 and 10 km of it for every year, with the masks and weights of the dataset; the lines break at the 2013–2014 seam, where the series moves from the DMSP-OLS satellites to values derived from VIIRS. The app names the unit that contains the point and exports the series as a CSV file. By Carlos Mendez (Nagoya University); in English and Spanish.',
+    tags: ['Earth Engine', 'night-time lights', 'DMSP', 'NTL4Bolivia'],
+    image: 'images/tools/ntl4bolivia-dmsp-like-original.webp',
+    imageAlt: 'Screenshot of NTL4Bolivia’s DMSP-like Earth Engine app: the DMSP-like night-time light of 2024 over La Paz, El Alto, Oruro and Cochabamba on a satellite basemap, and a chart of the mean light in rings of 1, 5 and 10 km around La Paz from 1992 to 2024, broken at the 2013–2014 seam',
+    date: '2026-12-08', pinned: false,
+    links: [
+      { label: 'Launch app', url: 'https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-dmsp-like-original', kind: 'launch' },
+      { label: 'Source code', url: NTL4BOLIVIA_REPO + '/blob/main/gee-apps/dmsp-like-original.js', kind: 'github' },
+    ],
+    related: ['municipalities343-ntl-dmsp', 'ntl4bolivia', 'ntl4bolivia-dmsp-like-reharmonized'],
+  },
+  {
+    id: 'ntl4bolivia-dmsp-like-reharmonized', type: 'app', section: 'tools',
+    title: 'NTL4Bolivia: DMSP-like lights, reharmonized',
+    summary: 'Chart the reharmonized DMSP-like light around any place in Bolivia, every year from 1992 to 2024, on one scale through the 2013–2014 seam.',
+    description: 'An Earth Engine app of NTL4Bolivia, the Subnational Nighttime Lights Atlas of Bolivia. It maps the reharmonized DMSP-like light behind the ntl_dmsp_rh dataset: the DMSP-OLS years rescaled, unit by unit, onto the scale of the later era, with one image for the area statistics and one for the people statistics. Click a place and Earth Engine computes the plain or the population-weighted mean of the light within 1, 5 and 10 km of it for every year from 1992 to 2024, on one scale through the seam. The app names the unit that contains the point and exports the series as a CSV file. By Carlos Mendez (Nagoya University); in English and Spanish.',
+    tags: ['Earth Engine', 'night-time lights', 'harmonization', 'NTL4Bolivia'],
+    image: 'images/tools/ntl4bolivia-dmsp-like-reharmonized.webp',
+    imageAlt: 'Screenshot of NTL4Bolivia’s reharmonized DMSP-like Earth Engine app: the night-time light of 2024 over La Paz, El Alto, Oruro and Cochabamba on a satellite basemap, and a chart of the reharmonized mean light in rings of 1, 5 and 10 km around La Paz, unbroken from 1992 to 2024',
+    date: '2026-12-08', pinned: false,
+    links: [
+      { label: 'Launch app', url: 'https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-dmsp-like-reharmonized', kind: 'launch' },
+      { label: 'Source code', url: NTL4BOLIVIA_REPO + '/blob/main/gee-apps/dmsp-like-reharmonized.js', kind: 'github' },
+    ],
+    related: ['municipalities343-ntl-dmsp-rh', 'ntl4bolivia', 'ntl4bolivia-dmsp-like-original'],
+  },
+  {
+    id: 'ntl4bolivia-viirs-like-monthly-original', type: 'app', section: 'tools',
+    title: 'NTL4Bolivia: monthly VIIRS-like lights',
+    summary: 'Map the night-time light of any month since April 1992 and chart the twelve months of a year around any place in Bolivia, over the images behind the ntl_viirs_m dataset.',
+    description: 'An Earth Engine app of NTL4Bolivia, the Subnational Nighttime Lights Atlas of Bolivia. It maps the monthly VIIRS-like light of Cheng et al. (2026), 393 months from April 1992 to December 2024 (December 2024 when it opens), on the 343 municipalities and indigenous territories. Click a place and Earth Engine computes the plain or the population-weighted mean of the light within 1, 5 and 10 km of it for the twelve months of the chosen year. Its text explains what a month adds (the seasons, short shocks), the zeros of cloudy months, mostly December to March, the fires of August to October, and the seams in March–April 2012 and January 2017. The app exports the series as a CSV file. By Carlos Mendez (Nagoya University); in English and Spanish.',
+    tags: ['Earth Engine', 'night-time lights', 'monthly data', 'NTL4Bolivia'],
+    image: 'images/tools/ntl4bolivia-viirs-like-monthly-original.webp',
+    imageAlt: 'Screenshot of NTL4Bolivia’s monthly VIIRS-like Earth Engine app: the night-time light of December 2024 over La Paz, El Alto, Oruro and Cochabamba on a satellite basemap, and a chart of the twelve months of 2024 in rings of 1, 5 and 10 km around La Paz, with a dip in cloudy March',
+    date: '2026-12-08', pinned: false,
+    links: [
+      { label: 'Launch app', url: 'https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-viirs-like-monthly-original', kind: 'launch' },
+      { label: 'Source code', url: NTL4BOLIVIA_REPO + '/blob/main/gee-apps/viirs-like-monthly-original.js', kind: 'github' },
+    ],
+    related: ['municipalities343-ntl-viirs-m', 'ntl4bolivia', 'ntl4bolivia-viirs-like-monthly-reharmonized'],
+  },
+  {
+    id: 'ntl4bolivia-viirs-like-monthly-reharmonized', type: 'app', section: 'tools',
+    title: 'NTL4Bolivia: monthly lights, reharmonized',
+    summary: 'Map the reharmonized night-time light of any month since April 1992 and chart the twelve months of a year around any place in Bolivia, over the images behind ntl_viirs_m_rh.',
+    description: 'An Earth Engine app of NTL4Bolivia, the Subnational Nighttime Lights Atlas of Bolivia. It builds the reharmonized monthly VIIRS-like light behind the ntl_viirs_m_rh dataset on the fly: before April 2012 each unit’s light is rescaled by its links, and from January 2017 an offset is subtracted. Click a place and Earth Engine computes the plain or the population-weighted mean of the light within 1, 5 and 10 km of it for the twelve months of the chosen year. Its text explains the links, the downward seam they leave in the middle fifths of brightness, the offset that reduces but does not remove the 2017 step in dim units, and the links’ uncertainty. By Carlos Mendez (Nagoya University); in English and Spanish.',
+    tags: ['Earth Engine', 'night-time lights', 'monthly data', 'harmonization'],
+    image: 'images/tools/ntl4bolivia-viirs-like-monthly-reharmonized.webp',
+    imageAlt: 'Screenshot of NTL4Bolivia’s reharmonized monthly Earth Engine app: the reharmonized night-time light of December 2024 over La Paz, El Alto, Oruro and Cochabamba on a satellite basemap, and a chart of the twelve months of 2024 in rings of 1, 5 and 10 km around La Paz',
+    date: '2026-12-08', pinned: false,
+    links: [
+      { label: 'Launch app', url: 'https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-viirs-like-monthly-reharmonized', kind: 'launch' },
+      { label: 'Source code', url: NTL4BOLIVIA_REPO + '/blob/main/gee-apps/viirs-like-monthly-reharmonized.js', kind: 'github' },
+    ],
+    related: ['municipalities343-ntl-viirs-m-rh', 'ntl4bolivia', 'ntl4bolivia-viirs-like-monthly-original'],
+  },
+  {
+    id: 'ntl4bolivia-black-marble-daily', type: 'app', section: 'tools',
+    title: 'NTL4Bolivia: Black Marble, night by night',
+    summary: 'Chart NASA’s Black Marble night-time light around any place in Bolivia, night by night since January 2012, over a window of one to 24 months.',
+    description: 'An Earth Engine app of NTL4Bolivia, the Subnational Nighttime Lights Atlas of Bolivia, and its daily time scale. It reads NASA’s Black Marble nights (VNP46A2, Collection 2), one image per night since 19 January 2012, corrected for moonlight. Pick a window of 1, 3, 6, 12 or 24 months and click a place: Earth Engine charts, night by night, the mean light of the pixels within 1, 5 and 10 km of it, gap-filled or from good-quality nights only, and maps the median of a month or a single night. Its text explains why a night is noisy (clouds, fires, snow, haze, the angle of view) and that Black Marble is not one of the atlas’s datasets: its values do not match the VIIRS-like ones. By Carlos Mendez (Nagoya University); in English and Spanish.',
+    tags: ['Earth Engine', 'night-time lights', 'Black Marble', 'daily data'],
+    image: 'images/tools/ntl4bolivia-black-marble-daily.webp',
+    imageAlt: 'Screenshot of NTL4Bolivia’s Black Marble Earth Engine app: the median night-time light of October 2026 over La Paz, El Alto, Oruro and Cochabamba, and a chart of the light around La Paz night by night from June to November 2026 in rings of 1, 5 and 10 km',
+    date: '2026-12-08', pinned: true,
+    links: [
+      { label: 'Launch app', url: 'https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-black-marble-daily', kind: 'launch' },
+      { label: 'Source code', url: NTL4BOLIVIA_REPO + '/blob/main/gee-apps/black-marble-daily.js', kind: 'github' },
+    ],
+    related: ['ntl4bolivia', 'municipalities343-ntl-viirs-m', 'ntl4bolivia-viirs-like-monthly-original'],
   },
 
   // ---------------------------------------------------------------- Projects
@@ -2891,6 +3438,25 @@ theil.fig` },
     related: ['municipalities343-sdg', 'municipalities343-sdg01', 'sdg-dynamics', 'human-capital-paper'],
   },
   {
+    id: 'ntl4bolivia', type: 'project', section: 'projects',
+    title: 'NTL4Bolivia: The Subnational Nighttime Lights Atlas of Bolivia',
+    summary: 'Night-time light for every municipality and indigenous territory of Bolivia, every year since 1992 and every month since April 1992, with many statistics of its level and its inequality, two satellite series, each original and reharmonized, and a common evaluation of which to use for what.',
+    description: 'NTL4Bolivia is a set of six municipal night-light datasets for Bolivia’s 343 municipalities and indigenous territories, on SDSN Bolivia’s 2025 municipal map, the map of the SDG Atlas 2026. Four are annual, every year from 1992 to 2024, and two are monthly, every month from April 1992 to December 2024. It takes the two global night-light series available for this period as their authors built them, the VIIRS-like light of Cheng et al. (2026) and the DMSP-like light of Chiovelli et al. (2026), each joining two satellite eras at a seam, and reharmonizes each for Bolivia’s units, linking the older era to the newer one unit by unit, with a 95% interval. Each dataset carries many zonal statistics of the light for every municipality, department and the country: area statistics such as the plain mean, people statistics weighted by where people live in 2024, such as the population-weighted mean, and indicators of how unequal the light is inside each municipality. A common evaluation says which statistic to use for what, and Earth Engine apps chart the light around any place, year by year, month by month and, with NASA’s Black Marble, night by night. The observatory publishes the six datasets on map343 (ntl_viirs, ntl_viirs_rh, ntl_dmsp, ntl_dmsp_rh, ntl_viirs_m, ntl_viirs_m_rh), with NTL4Bolivia’s own department and national values, so geo4bolivia analyses them like every other indicator.',
+    team: 'Carlos Mendez (Nagoya University)',
+    status: '2.2 released; its six datasets are in the observatory',
+    citation: 'Mendez, C. (2026). NTL4Bolivia: The Subnational Nighttime Lights Atlas of Bolivia [Data set, version 2.2]. Nagoya University. https://doi.org/10.5281/zenodo.24919719',
+    tags: ['night-time lights', 'remote sensing', 'atlas', 'municipalities'],
+    image: 'images/projects/ntl4bolivia.webp',
+    imageAlt: 'The 343 municipalities and indigenous territories of Bolivia shaded by their mean night-time light in 2024, from rose (dim) to turquoise (bright), over an illustration of the lights of El Alto and La Paz on the Altiplano at night, seen from high above',
+    date: '2026-12-08', pinned: true,
+    links: [
+      { label: 'Visit the Atlas', url: 'https://quarcs-lab.github.io/ntl4bolivia/', kind: 'external' },
+    ],
+    related: ['municipalities343-ntl-viirs', 'municipalities343-ntl-viirs-rh', 'municipalities343-ntl-dmsp',
+              'municipalities343-ntl-dmsp-rh', 'municipalities343-ntl-viirs-m', 'municipalities343-ntl-viirs-m-rh',
+              'ntl-atlas', 'ntl4bolivia-viirs-like-original', 'ntl4bolivia-black-marble-daily'],
+  },
+  {
     id: 'regional-shocks-spillovers', type: 'project', section: 'projects',
     title: 'Regional shocks and spillover effects',
     summary: 'Synthetic control methods for regional shocks whose effects leak to neighbouring regions, with scspill, an open Python package that estimates both the direct effect and the spillovers.',
@@ -2905,7 +3471,7 @@ theil.fig` },
     links: [
       { label: 'Visit the project', url: 'https://quarcs-lab.github.io/scspill/', kind: 'external' },
     ],
-    related: ['geometrics-package', 'expdpy-package', 'municipalities339-ntl'],
+    related: ['geometrics-package', 'expdpy-package', 'municipalities343-ntl-viirs'],
   },
   {
     id: 'local-pollution-dynamics', type: 'project', section: 'projects',
@@ -2918,7 +3484,7 @@ theil.fig` },
     imageAlt: 'Illustration of the lowlands around Santa Cruz de la Sierra at dusk, with rose haze drifting over the city lights and a satellite scanning from above',
     date: '2026-11-17', pinned: true,
     links: [],
-    related: ['municipalities339-ntl', 'municipalities339-pop', 'municipalities343-sdg13'],
+    related: ['municipalities343-ntl-viirs', 'municipalities339-pop', 'municipalities343-sdg13'],
   },
 
   // ---------------------------------------------------------------- Insights

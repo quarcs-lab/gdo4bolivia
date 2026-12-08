@@ -24,7 +24,7 @@ It serves:
 - **Decision-makers**, who design, target and evaluate regional policies
 - **Citizens**, who want to understand development in their own municipality or department
 
-Its indicators build on the [Atlas de los ODS en Bolivia 2026](https://atlasods.sdsnbolivia.org/) of SDSN Bolivia (the Sustainable Development Index, its 15 goal indices and 81 indicators near 2012 and near 2024) and on [DS4Bolivia](https://github.com/quarcs-lab/ds4bolivia) (population, night-time lights and satellite embeddings).
+Its indicators build on the [Atlas de los ODS en Bolivia 2026](https://atlasods.sdsnbolivia.org/) of SDSN Bolivia (the Sustainable Development Index, its 15 goal indices and 81 indicators near 2012 and near 2024), on [NTL4Bolivia](https://quarcs-lab.github.io/ntl4bolivia/), the Subnational Nighttime Lights Atlas of Bolivia (night-time lights every year and every month since 1992), and on [DS4Bolivia](https://github.com/quarcs-lab/ds4bolivia) (population and satellite embeddings).
 
 ### Two repositories
 
@@ -72,27 +72,29 @@ res.fig                                            # the interactive cluster map
 
 ## 📊 GeoDevelopment Indicators
 
-All data share one spatial backbone. Every unit at every scale has a **geo ID** that nests by prefix (numbered as in GADM 4.1): municipality `BO-04-17-04` (Nuestra Señora de La Paz) lies in province `BO-04-17` (Murillo), which lies in department `BO-04` (La Paz), which lies in Bolivia `BO`. INE codes, DS4Bolivia's `asdf_id` and GADM codes are kept as columns of [`geo/units.csv`](geo/units.csv). The municipalities are the 343 municipalities and indigenous autonomies (GAIOC) of SDSN Bolivia's municipal map of 2025 (`map343`), the units of the SDG Atlas 2026; provinces, departments and the country are their exact unions. The 339 municipalities of the 2015 map (`map339`) keep the same geo IDs. Each dataset is a panel with one row per unit (`geo_id`) and year, published as CSV and Parquet in a folder of its own, `data/<dataset>/`, with its documentation and metadata.
+All data share one spatial backbone. Every unit at every scale has a **geo ID** that nests by prefix (numbered as in GADM 4.1): municipality `BO-04-17-04` (Nuestra Señora de La Paz) lies in province `BO-04-17` (Murillo), which lies in department `BO-04` (La Paz), which lies in Bolivia `BO`. INE codes (both the SDG Atlas's and the 2024 census's, which differ for seven municipalities), DS4Bolivia's `asdf_id` and GADM codes are kept as columns of [`geo/units.csv`](geo/units.csv). The municipalities are the 343 municipalities and indigenous autonomies (GAIOC) of SDSN Bolivia's municipal map of 2025 (`map343`), the units of the SDG Atlas 2026; provinces, departments and the country are their exact unions. The 339 municipalities of the 2015 map (`map339`) keep the same geo IDs. Each dataset is a panel with one row per unit (`geo_id`) and year (and month, for monthly data), published as CSV and Parquet in a folder of its own, `data/<dataset>/`, with its documentation and metadata.
 
 | Dataset | Title | Scale | Period | Files |
 | --- | --- | --- | --- | --- |
 | [`sdg`](data/sdg/) | SDG Atlas 2026: the Sustainable Development Index (IDS) and its ranking, with census population | 343 municipalities (map343) | ~2012, ~2024 | [`data/sdg/`](data/sdg/) |
 | [`sdg01`](data/sdg01/) … [`sdg17`](data/sdg17/) | SDG Atlas 2026, one dataset per goal: the goal index and its 81 indicators in all | 343 municipalities (map343) | ~2012, ~2024 | [`data/sdg01/`](data/sdg01/) … |
 | [`pop`](data/pop/) | Population (gridded estimates) | 339 municipalities (map339, 2015 map) | 2001–2020 | [`data/pop/`](data/pop/) |
-| [`ntl`](data/ntl/) | Night-time lights per capita (log) and its long-run trend | 339 municipalities (map339, 2015 map) | 2012–2020 | [`data/ntl/`](data/ntl/) |
+| [`ntl_viirs`](data/ntl_viirs/), [`ntl_viirs_rh`](data/ntl_viirs_rh/) | NTL4Bolivia: night-time lights, VIIRS-like, original and reharmonized (91 and 83 statistics) | 343 municipalities (map343), with the departments' and the country's own values | 1992–2024 | [`data/ntl_viirs/`](data/ntl_viirs/) … |
+| [`ntl_dmsp`](data/ntl_dmsp/), [`ntl_dmsp_rh`](data/ntl_dmsp_rh/) | NTL4Bolivia: night-time lights, DMSP-like, original and reharmonized (99 and 83 statistics) | 343 municipalities (map343), departments, country | 1992–2024 | [`data/ntl_dmsp/`](data/ntl_dmsp/) … |
+| [`ntl_viirs_m`](data/ntl_viirs_m/), [`ntl_viirs_m_rh`](data/ntl_viirs_m_rh/) | NTL4Bolivia: monthly night-time lights, VIIRS-like, original and reharmonized (39 and 32 statistics) | 343 municipalities (map343), departments, country | April 1992 – December 2024 | [`data/ntl_viirs_m/`](data/ntl_viirs_m/) … |
 | [`emb`](data/emb/) | Satellite embeddings, 64 dimensions, area-weighted (`A00`–`A63`) and population-weighted (`A00_pw`–`A63_pw`) | 339 municipalities (map339, 2015 map) | 2017 | [`data/emb/`](data/emb/) |
 | [`geo`](geo/) | Units, names, codes, boundaries and crosswalks for every scale and map | 805 units | — | [`geo/`](geo/) |
 
 Each dataset's folder, `data/<dataset>/`, holds:
 - `README.md`, generated: its variable dictionary, coverage, files, sources, license and how to cite it (GitHub shows it when you open the folder)
 - `datapackage.json`, its [Frictionless](https://datapackage.org/) metadata, the source of truth
-- one subfolder per map with the panel, e.g. `data/sdg01/map343/sdg01.csv` and `.parquet`
+- one subfolder per map with the panel, e.g. `data/sdg01/map343/sdg01.csv` and `.parquet`; the night-time lights also have `department/` and `country/`, with NTL4Bolivia's own values, and the monthly panels' CSV is compressed (`ntl_viirs_m.csv.gz`, which pandas reads as it is)
 - in the same subfolder, the data **wide and ready to map**: `sdg01_wide.gpkg` (GeoPackage, for QGIS, ArcGIS, R or Python, with a `variables` table describing every column) and `sdg01_wide.geojson` (lighter, for web maps), one row per municipality with its name, province and department, and a column per variable and year (`sdg1_2_mpi_2012`, `sdg1_2_mpi_2024`). Each indicator page has download buttons for them
 - in the same subfolder, the panel **for Stata**: `sdg01.dta` (Stata 14 and later), one row per municipality and year with its name, province and department (as text and as labelled codes), a numeric `unit_id` labelled with the municipality's name, a label for every variable and notes on how it was built (`notes`), and the data declared as a panel (`xtset unit_id year`). Each indicator page and the website's Database architecture table have download buttons for the CSV and the Stata file
 
 Every variable of every dataset is also listed in [`definitions_gdo-bolivia.csv`](definitions_gdo-bolivia.csv).
 
-The SDG Atlas 2026 measures each indicator twice, near the 2012 census and near the 2024 census; the panels store the two periods as 2012 and 2024, and each variable's actual reference years are in its metadata. New municipalities keep being created in Bolivia, so the municipal maps are named by their number of units: `map343` is SDSN Bolivia's map of 2025 (the units of the SDG Atlas 2026) and `map339` GeoBolivia's map of 2015. The 339 municipalities of 2015 kept their geo IDs (numbered as in GADM 4.1) in map343, and the four units created since were numbered after them. Population, night-time lights and satellite embeddings were computed on the 2015 polygons, so they are published on map339, for all 339 municipalities. Each dataset records its map, and the package's spatial functions use it (`map=` names it when a table you built mixes them) ([how maps change](CONTRIBUTING_DATA.md#add-a-municipal-map)).
+The SDG Atlas 2026 measures each indicator twice, near the 2012 census and near the 2024 census; the panels store the two periods as 2012 and 2024, and each variable's actual reference years are in its metadata. New municipalities keep being created in Bolivia, so the municipal maps are named by their number of units: `map343` is SDSN Bolivia's map of 2025 (the units of the SDG Atlas 2026) and `map339` GeoBolivia's map of 2015. The 339 municipalities of 2015 kept their geo IDs (numbered as in GADM 4.1) in map343, and the four units created since were numbered after them. Population and satellite embeddings were computed on the 2015 polygons, so they are published on map339, for all 339 municipalities; the night-time lights of NTL4Bolivia were computed on the 2025 map. Each dataset records its map, and the package's spatial functions use it (`map=` names it when a table you built mixes them) ([how maps change](CONTRIBUTING_DATA.md#add-a-municipal-map)).
 
 ### Load the data: two ways
 
@@ -110,8 +112,11 @@ geo.describe(mpi)                                  # labelled summary per period
 geo.change(mpi, "sdg1_2_mpi")                      # change and rank change per unit
 geo.aggregate(mpi, to=["department", "country"],
               dataset="sdg01")                     # census-population weighted
-geo.combine(["ntl", "pop"], scale="map339")  # two datasets, one panel
-geo.load("ntl", ref="v0.9.2")                      # a frozen release of the data
+geo.combine({"ntl_viirs": "ntl_sum", "sdg": "population"},
+            scale="map343")                        # two datasets, one panel
+geo.load("ntl_viirs_m", periods=["2013-12", "2024-12"])  # two months of lights
+geo.breaks("ntl_viirs")                            # where the lights change source
+geo.load("sdg01", ref="v0.9.2")                    # a frozen release of the data
 geo.map(mpi, "sdg1_2_mpi", year=2024)              # interactive map (Plotly)
 ```
 
@@ -194,7 +199,7 @@ The full guide is [`docs/data-infrastructure.md`](docs/data-infrastructure.md). 
 
 ### A note on DS4Bolivia's homonyms
 
-Three pairs of municipalities share a name across departments: San Javier (Beni, Santa Cruz), El Puente (Tarija, Santa Cruz) and Santa Rosa (Beni, Pando). In DS4Bolivia, the attribute rows of each pair (names, INE codes and the SDG Atlas 2020 indicators) are attached to the other polygon of the pair. Population, lights and embeddings, which DS4Bolivia computed from the polygons, follow the polygons; the SDG Atlas 2026 comes from SDSN Bolivia and is linked by INE code. Details and evidence: [`raw/README.md`](raw/README.md).
+Three pairs of municipalities share a name across departments: San Javier (Beni, Santa Cruz), El Puente (Tarija, Santa Cruz) and Santa Rosa (Beni, Pando). In DS4Bolivia, the attribute rows of each pair (names, INE codes and the SDG Atlas 2020 indicators) are attached to the other polygon of the pair. Population and embeddings, which DS4Bolivia computed from the polygons, follow the polygons; the SDG Atlas 2026 comes from SDSN Bolivia and is linked by INE code, and NTL4Bolivia's night-time lights, computed on the 2025 map, by geo ID. Details and evidence: [`raw/README.md`](raw/README.md).
 
 ---
 
@@ -224,10 +229,22 @@ geo4bolivia covers the fundamentals on its own; the two companions take over whe
 | [Extended EDA and ESDA](https://colab.research.google.com/github/quarcs-lab/gdo4bolivia/blob/main/notebooks/eda_esda.ipynb) | A full workflow on poverty, infrastructure and lights: statistics, correlations, clusters and bivariate maps |
 | [Predicting poverty from satellite embeddings](https://colab.research.google.com/github/quarcs-lab/gdo4bolivia/blob/main/notebooks/embeddings_mpi_ml.ipynb) | Random forest and XGBoost predict multidimensional poverty from 64 embedding dimensions, with random and spatial (leave-one-department-out) cross-validation and residual maps |
 | [Dynamics of sustainable development, 2012–2024](https://colab.research.google.com/github/quarcs-lab/gdo4bolivia/blob/main/notebooks/sdg_dynamics.ipynb) | Change in the Sustainable Development Index and its 15 goals, β-convergence, inequality, rank mobility and spatial clusters of progress |
+| [The nighttime lights atlas with geo4bolivia](https://colab.research.google.com/github/quarcs-lab/gdo4bolivia/blob/main/notebooks/ntl_atlas.ipynb) | NTL4Bolivia's lights within the VIIRS era, 2013–2024: levels, inequality and spatial clusters, the departments' published values, convergence, clubs and rank mobility, and the monthly series, with the breaks in the series in view |
 
 ### Web apps
 
 - [GeoExplorer v1.0 — Bolivia](https://carlos-mendez.projects.earthengine.app/view/geoexplorer1v100bolivia): space-time dynamics of population, night-time lights, land cover and GDP, 2013–2019 (source in [`apps/`](apps/))
+- NTL4Bolivia's Earth Engine apps: click a place to chart the light within 1, 5 and 10 km of it over the images behind each night-time light dataset ([source](https://github.com/quarcs-lab/ntl4bolivia/tree/main/gee-apps); add `#lang=es` to a link for Spanish):
+  - [VIIRS-like, 1992–2024](https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-viirs-like-original) (`ntl_viirs`) and [reharmonized](https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-viirs-like-reharmonized) (`ntl_viirs_rh`)
+  - [DMSP-like, 1992–2024](https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-dmsp-like-original) (`ntl_dmsp`) and [reharmonized](https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-dmsp-like-reharmonized) (`ntl_dmsp_rh`)
+  - [monthly VIIRS-like, April 1992 – December 2024](https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-viirs-like-monthly-original) (`ntl_viirs_m`) and [reharmonized](https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-viirs-like-monthly-reharmonized) (`ntl_viirs_m_rh`)
+  - [Black Marble, night by night](https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-black-marble-daily): NASA's daily light since January 2012
+- Dashboards by Favio Leiva:
+  - [Bolivia Population Panel, 1992–2024](https://geo4bolivialeiva2026.netlify.app/panel339/): four population censuses on a common map of 339 municipalities, with the panel to download
+  - [Bolivia Agricultural Census, 2013](https://geo4boliviaagricultureleiva2026.netlify.app/agro2013/): municipal indicators on crops, livestock, water, labour and equipment
+  - [Bolivia Satellite Observatory](https://geo4boliviasatellitesleiva2026.netlify.app/): climate, vegetation, night-time lights, burned area and fine particulate matter across 339 municipalities
+
+  See [`apps/README.md`](apps/README.md).
 
 ---
 
@@ -236,6 +253,7 @@ geo4bolivia covers the fundamentals on its own; the two companions take over whe
 | Project | What it does |
 | --- | --- |
 | [The subnational SDG Atlas of Bolivia](https://atlasods.sdsnbolivia.org/) | SDSN Bolivia's municipal indices of the Sustainable Development Goals, ~2012 and ~2024; its 2026 edition is the `sdg` and `sdg01`…`sdg17` datasets |
+| [NTL4Bolivia: The Subnational Nighttime Lights Atlas of Bolivia](https://quarcs-lab.github.io/ntl4bolivia/) | night-time light of every municipality and indigenous territory, every year from 1992 to 2024 and every month from April 1992, from two satellite series, each original and reharmonized; it is the `ntl_*` datasets |
 | [Regional shocks and spillover effects](https://quarcs-lab.github.io/scspill/) | `scspill`: synthetic control when a shock spills over to neighbouring regions |
 | Monitoring space-time dynamics of local pollution | satellite monitoring of local air pollution across municipalities (website coming soon) |
 
@@ -264,14 +282,15 @@ gdo4bolivia/
 ├── builders/                     # geo.py + one builder per dataset: raw/ -> geo/, data/
 ├── geo/                          # Spatial backbone: scales.yaml, units, boundaries/, crosswalks/
 ├── data/<dataset>/               # One folder per dataset: datapackage.json (the metadata, source of truth),
-│                                 #   README.md and <map>/<dataset>.csv + .parquet (generated); index.json
+│                                 #   README.md and <scale>/<dataset>.csv + .parquet (generated); index.json
 ├── docs/                         # data-infrastructure.md (the guide)
 ├── definitions_gdo-bolivia.csv   # All variables of all datasets (generated)
 ├── tests/                        # test_data.py (validation, builders) + test_project.py (Bolivia facts)
 ├── notebooks/                    # Colab notebooks (.ipynb) paired with MyST markdown (.md)
 ├── apps/                         # Earth Engine app source code
 ├── code/                         # Pointers to data-preparation code
-├── scripts/                      # web_boundaries.py, indicator maps, site images, new_project.py (template)
+├── scripts/                      # web_boundaries.py, indicator maps, site and app images, NTL4Bolivia's copy and
+│                                 #   metadata (copy_ntl4bolivia.py, ntl4bolivia_metadata.py), new_project.py
 ├── images/                       # Site assets
 ├── .github/workflows/            # pages.yml (builds and deploys the website)
 ├── CONTRIBUTING_DATA.md          # How to add a dataset, a scale or a municipal map
@@ -298,7 +317,7 @@ The `geo4bolivia` command comes from the package, which finds this checkout and 
 
 ### Releases
 
-The package is released on PyPI from its own repository ([`RELEASING.md`](https://github.com/quarcs-lab/geo4bolivia/blob/main/RELEASING.md)). At each release this repository gets the same `vX.Y.Z` tag, so `geo.load("ntl", ref="v0.9.2")`, or a raw URL with `v0.9.2` in place of `main`, returns the data as they were at that release.
+The package is released on PyPI from its own repository ([`RELEASING.md`](https://github.com/quarcs-lab/geo4bolivia/blob/main/RELEASING.md)). At each release this repository gets the same `vX.Y.Z` tag, so `geo.load("ntl", ref="v0.9.2")`, or a raw URL with `v0.9.2` in place of `main`, returns the data as they were at that release, including datasets retired since (`ntl`, DS4Bolivia's night-time lights, replaced by `ntl_viirs` in version 0.10.0).
 
 ### Part of a family of projects
 
@@ -342,4 +361,4 @@ When you use a dataset, cite its original sources first, then the observatory, w
 
 **Disclaimer.** The indicators, tools, projects and insights are the responsibility of the individual researchers and do not necessarily represent the views of their affiliated institutions or related organizations. Maps are for geo-statistical use only. They have a referential, informational character and do not represent an official definition of Bolivia's territorial boundaries.
 
-**License.** Code: [MIT](LICENSE). Data: [CC BY 4.0](LICENSE-DATA), except where an original source requires otherwise. The boundaries (`geo/boundaries/`) are SDSN Bolivia's municipal map of 2025 and the SDG data come from SDSN Bolivia's Atlas de los ODS en Bolivia 2026, both licensed by SDSN Bolivia under CC BY 4.0 (cite “SDSN Bolivia (2025). Límites Municipales Bolivia 2025 [Archivo shapefile]. https://sdsnbolivia.org/datos-espaciales/” and the Atlas). Each dataset's sources, their licenses and the credits they ask for are listed in its metadata and README (`data/<dataset>/`) and on its page on the website; cite its original sources first, then the observatory, then the other sources (`geo.cite("<dataset>")`). The indicator maps use Esri's World Dark Gray Canvas basemap (Esri, HERE, Garmin, © OpenStreetMap contributors). Section illustrations come from the geo4cambodia template (generated with OpenAI image generation via Codex); satellite imagery in the hero and the section backgrounds is Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0), except the Laguna Verde background from Sentinel-2 cloudless 2024 (CC BY-NC-SA 4.0), and NASA Blue Marble (public domain).
+**License.** Code: [MIT](LICENSE). Data: [CC BY 4.0](LICENSE-DATA), except where an original source requires otherwise. The boundaries (`geo/boundaries/`) are SDSN Bolivia's municipal map of 2025 and the SDG data come from SDSN Bolivia's Atlas de los ODS en Bolivia 2026, both licensed by SDSN Bolivia under CC BY 4.0 (cite “SDSN Bolivia (2025). Límites Municipales Bolivia 2025 [Archivo shapefile]. https://sdsnbolivia.org/datos-espaciales/” and the Atlas). The night-time lights come from NTL4Bolivia (Mendez 2026, CC BY 4.0), computed from the VIIRS-like light of Cheng et al. (2026) and the DMSP-like light of Chiovelli et al. (2026), both CC BY 4.0. Each dataset's sources, their licenses and the credits they ask for are listed in its metadata and README (`data/<dataset>/`) and on its page on the website; cite its original sources first, then the observatory, then the other sources (`geo.cite("<dataset>")`). The indicator maps use Esri's World Dark Gray Canvas basemap (Esri, HERE, Garmin, © OpenStreetMap contributors). Section illustrations come from the geo4cambodia template (generated with OpenAI image generation via Codex); satellite imagery in the hero and the section backgrounds is Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0), except the Laguna Verde background from Sentinel-2 cloudless 2024 (CC BY-NC-SA 4.0), and NASA Blue Marble (public domain).

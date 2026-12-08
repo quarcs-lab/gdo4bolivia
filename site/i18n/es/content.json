@@ -101,7 +101,7 @@
     },
     {
      "title": "Pobreza y luces nocturnas",
-     "text": "Vincula la pobreza multidimensional hacia 2012 con la tendencia de las luces nocturnas per cápita en 2012 del conjunto de datos ntl del observatorio (los 339 municipios del mapa de 2015, que conservan sus geo IDs en el mapa de 343 unidades)."
+     "text": "Relaciona la pobreza multidimensional de ambos periodos con la luz nocturna media de NTL4Bolivia (conjunto ntl_viirs, en las mismas 343 unidades) en 2013 y 2024, ambos años de VIIRS; 2013 representa ~2012, porque las luces de 2012 cubren nueve meses y están en la costura entre dos eras satelitales. Las unidades sin luz no tienen logaritmo y quedan fuera."
     }
    ],
    "scope": "343 municipios · 4 indicadores y el índice del ODS 1 · ~2012 y ~2024"
@@ -669,12 +669,13 @@
    ],
    "scope": "343 municipios · 2 indicadores y el índice del ODS 17 · ~2012 y ~2024"
   },
-  "municipalities339-ntl": {
-   "title": "Luces nocturnas per cápita",
-   "summary": "Nueve años de luces nocturnas VIIRS por persona para 339 municipios, con una tendencia de largo plazo: un indicador satelital aproximado de la actividad económica local.",
-   "description": "Luces nocturnas anuales per cápita para los 339 municipios de Bolivia del mapa de 2015, de 2012 a 2020: la radiancia sumada de las luces nocturnas anuales VIIRS del Earth Observation Group (versión 2, con el fondo enmascarado) sobre cada municipio, dividida por su población de WorldPop, en logaritmos naturales. Una tendencia de Hodrick–Prescott (λ = 400) de la misma serie separa la trayectoria de largo plazo del ruido de un año a otro; está completa para todos los municipios, mientras que el logaritmo sin filtrar falta donde un municipio no tenía luz medible. Las luces nocturnas siguen la electrificación y la actividad económica donde las estadísticas locales oficiales son escasas. Los valores se calcularon sobre los polígonos de DS4Bolivia del mapa municipal de 2015, por lo que se publican en ese mapa, map339, para sus 339 municipios, que conservan sus geo IDs en el mapa de 343 unidades de 2025. Seis de ellos (Colquechaca, Mizque, Porco, Tomave, San Ignacio y Santa Ana) han perdido desde entonces territorio a favor de cuatro nuevas unidades, que no tienen datos; sus valores describen su territorio de 2015.",
-   "geography": "Municipio (map339, mapa de 2015)",
-   "period": "2012–2020",
+  "municipalities343-ntl-viirs": {
+   "title": "Luces nocturnas, tipo VIIRS",
+   "scope": "343 municipios · 1992–2024 · 91 estadísticos",
+   "summary": "Treinta y tres años de luz nocturna para cada municipio, de NTL4Bolivia: la media simple, la media ponderada por población y otros 89 estadísticos de la luz tipo VIIRS, tal como la da su fuente.",
+   "description": "Luces nocturnas anuales para los 343 municipios y territorios indígenas de Bolivia de 1992 a 2024, de NTL4Bolivia, el Atlas Subnacional de Luces Nocturnas de Bolivia (versión 2.2). NTL4Bolivia calcula 91 estadísticos zonales de la luz tipo VIIRS de Cheng et al. (2026), que reconstruye 1992–2011 a partir de los satélites DMSP-OLS y usa VIIRS desde 2012 (radiancia en nW/cm²/sr, píxeles de 15″, unos 464 m). Los estadísticos de área describen la tierra de cada unidad (la media simple, su principal, el total, los percentiles, la parte iluminada), los de población ponderan cada píxel por las personas que viven en él en 2024 (WorldPop; la media ponderada por población es su principal) y los de desigualdad dicen cuán desigual es la luz dentro de la unidad. Es la serie original, tal como la da la fuente: sus dos eras satelitales se unen en una costura entre 2011 y 2012. La evaluación de NTL4Bolivia recomienda la media simple de este conjunto para niveles (un año entre unidades) y para el crecimiento dentro de una era, y ninguna serie para el crecimiento a través de la costura. Los departamentos y Bolivia tienen sus propios valores exactos, calculados sobre todos sus píxeles, que devuelve geo.aggregate(). NTL4Bolivia usa el mapa municipal de 2025 de SDSN Bolivia, el mapa del Atlas de los ODS 2026, de modo que las luces se unen por geo_id con todos los conjuntos de map343.",
+   "geography": "Municipio",
+   "period": "1992–2024",
    "frequency": "Anual",
    "categories": [
     "Economía"
@@ -682,12 +683,195 @@
    "tags": [
     "luces nocturnas",
     "VIIRS",
+    "NTL4Bolivia",
     "teledetección",
     "datos de panel"
    ],
-   "imageAlt": "Mapa del logaritmo de las luces nocturnas per cápita en 2020 en los 339 municipios de Bolivia del mapa de 2015, en tres clases de cortes naturales: más altas en Santa Cruz, el Chaco y el altiplano sur, más bajas en el norte de La Paz, partes de Pando y grupos en los valles de Potosí y Chuquisaca",
-   "mapAlt": "Mapa del logaritmo de las luces nocturnas per cápita en 2020 en los 339 municipios de Bolivia del mapa de 2015, en tres clases de cortes naturales: más altas en Santa Cruz, el Chaco y el altiplano sur, más bajas en el norte de La Paz, partes de Pando y grupos en los valles de Potosí y Chuquisaca. Leyenda: Alto 14.5 a 17.9 (108 municipios), Medio 13.0 a 14.5 (143), Bajo 10.5 a 13.0 (77), sin datos 15.",
-   "scope": "339 municipios (mapa de 2015) · 2012–2020"
+   "imageAlt": "Mapa de la luz nocturna media sobre tierra en 2024 en los 343 municipios y territorios indígenas de Bolivia, en tres clases de cortes naturales en escala logarítmica: Alto 0.15 – 32 nW/cm²/sr (76 unidades), Medio 0.0085 – 0.15 (202), Bajo 0 – 0.0085 (65), las oscuras en Pando, Beni y las tierras bajas del este. Más brillantes: El Alto, Colcapirhua y Cochabamba.",
+   "mapAlt": "Dos mapas de la luz nocturna media sobre tierra en 2013 y 2024 en los 343 municipios y territorios indígenas de Bolivia, en tres clases de cortes naturales en escala logarítmica comunes a ambos años. Leyenda: Alto 0.15 – 32 nW/cm²/sr (48 unidades en 2013, 76 en 2024); Medio 0.0085 – 0.15 (122 y 202); Bajo 0 – 0.0085 (173 y 65). Más brillantes en 2024: El Alto, Colcapirhua y Cochabamba.",
+   "notice": "Compare periodos dentro de una misma era: 1992–2011 está reconstruido a partir de DMSP y 2012–2024 es VIIRS, y las dos no coinciden. Dentro de la era VIIRS, el insumo de la fuente cambió en enero de 2017, lo que eleva sobre todo a las unidades tenues, y 1992 y 2012 cubren solo nueve meses. geo.breaks(\"ntl_viirs\") enumera estos quiebres, y geo4bolivia advierte cuando una comparación cruza uno. La media simple es 0 en el 3.7 % de las unidades-año, donde falta su logaritmo. Los mapas comparan 2013 y 2024.",
+   "examples": [
+    {
+     "title": "Mapear el crecimiento de la luz dentro de la era VIIRS",
+     "text": "El cambio del logaritmo de la luz media de 2013 a 2024, ambos años en la era VIIRS. geo4bolivia advierte que el insumo de la fuente cambió en enero de 2017, lo que eleva sobre todo a las unidades tenues; para una comparación sin quiebres, comience en 2017. Las unidades sin luz en alguno de los dos años no tienen logaritmo y quedan en gris."
+    },
+    {
+     "title": "Luz y pobreza, 2024",
+     "text": "Une las luces con la pobreza multidimensional del Atlas de los ODS 2026 (conjunto sdg01), que está en el mismo mapa, y ajusta una recta a los municipios."
+    },
+    {
+     "title": "Desigualdad de la luz dentro de cada departamento",
+     "text": "Agregar el panel municipal devuelve los valores departamentales propios de NTL4Bolivia, calculados sobre todos los píxeles: los totales suman, y también están los estadísticos que ninguna regla puede agregar, como el índice de Gini de la luz."
+    }
+   ]
+  },
+  "municipalities343-ntl-viirs-rh": {
+   "title": "Luces nocturnas, tipo VIIRS rearmonizadas",
+   "scope": "343 municipios · 1992–2024 · 83 estadísticos",
+   "summary": "Las luces nocturnas tipo VIIRS de NTL4Bolivia con la era anterior reescalada, unidad por unidad, a la escala de VIIRS, de modo que una serie atraviesa la costura de 2011–2012, con un intervalo del 95 % para el reescalamiento.",
+   "description": "La versión rearmonizada de las luces nocturnas tipo VIIRS de NTL4Bolivia para los 343 municipios y territorios indígenas de Bolivia, 1992 a 2024 (NTL4Bolivia, el Atlas Subnacional de Luces Nocturnas de Bolivia, versión 2.2). La fuente, Cheng et al. (2026), reconstruye 1992–2011 a partir de los satélites DMSP-OLS y usa VIIRS desde 2012. NTL4Bolivia estima, para cada unidad, un enlace entre las dos eras donde se encuentran, uno para los estadísticos de área y otro para los de población, y reescala la era 1 con él, con un intervalo del 95 % para la media simple y la media ponderada por población; en la era VIIRS corrige el salto de enero de 2017 con un desfase por píxel, que reduce el salto en las unidades tenues sin eliminarlo, y lleva a 0 los valores bajo un umbral. Sus 83 estadísticos son los de área, población y desigualdad que un enlace puede reescalar (los conteos y las proporciones solo están en el conjunto original). La evaluación de NTL4Bolivia encuentra que la media simple rearmonizada pasa su prueba de continuidad en la costura, pero que la prueba no tiene la potencia que exigen los criterios, por lo que no recomienda ninguna serie para el crecimiento a través de la costura; la media ponderada por población conserva una costura en el quinto más oscuro de las unidades. Los departamentos y Bolivia tienen sus propios valores exactos.",
+   "geography": "Municipio",
+   "period": "1992–2024",
+   "frequency": "Anual",
+   "categories": [
+    "Economía"
+   ],
+   "tags": [
+    "luces nocturnas",
+    "VIIRS",
+    "NTL4Bolivia",
+    "armonización",
+    "datos de panel"
+   ],
+   "imageAlt": "Mapa de la luz nocturna media sobre tierra rearmonizada en 2024 en los 343 municipios y territorios indígenas de Bolivia, en tres clases de cortes naturales en escala logarítmica: Alto 0.14 – 32 nW/cm²/sr (77 unidades), Medio 0.0072 – 0.14 (201), Bajo 0 – 0.0072 (65). Más brillantes: El Alto, Colcapirhua y Cochabamba.",
+   "mapAlt": "Dos mapas de la luz nocturna media sobre tierra rearmonizada en 2013 y 2024 en los 343 municipios y territorios indígenas de Bolivia, en tres clases de cortes naturales en escala logarítmica comunes a ambos años. Leyenda: Alto 0.14 – 32 nW/cm²/sr (50 unidades en 2013, 77 en 2024); Medio 0.0072 – 0.14 (119 y 201); Bajo 0 – 0.0072 (174 y 65). Más brillantes en 2024: El Alto, Colcapirhua y Cochabamba.",
+   "notice": "El reescalamiento de 1992–2011 es una estimación: lea los valores de la era 1 con su intervalo (ntl_mean_rh_lo y _hi, ntl_pw_rh_lo y _hi). La costura está ajustada para los estadísticos reescalados, por lo que geo4bolivia solo la anota, pero la media ponderada por población conserva parte de ella en las unidades más oscuras. La corrección del salto de enero de 2017 lo reduce en las unidades tenues sin eliminarlo, por lo que geo4bolivia advierte cuando una comparación lo cruza. 1992 y 2012 cubren solo nueve meses. La media simple es 0 en el 3.7 % de las unidades-año, donde falta su logaritmo. Los mapas comparan 2013 y 2024.",
+   "examples": [
+    {
+     "title": "Un municipio con su intervalo",
+     "text": "La luz media rearmonizada de El Alto con el intervalo del 95 % de su enlace: antes de 2012 los valores son estimaciones reescaladas, y el intervalo dice cuánto podrían alejarse."
+    },
+    {
+     "title": "Crecimiento a través de la costura, de 2005 a 2024",
+     "text": "El cambio del logaritmo de la luz media rearmonizada de 2005 a 2024. La costura está ajustada, por lo que geo4bolivia solo la anota, pero advierte sobre el salto de enero de 2017, que la corrección reduce sin eliminar; la evaluación de NTL4Bolivia no recomienda ninguna serie para el crecimiento a través de la costura, porque su prueba carece de potencia."
+    }
+   ]
+  },
+  "municipalities343-ntl-dmsp": {
+   "title": "Luces nocturnas, tipo DMSP",
+   "scope": "343 municipios · 1992–2024 · 99 estadísticos",
+   "summary": "Treinta y tres años de luz nocturna para cada municipio en la escala de DMSP, de NTL4Bolivia: la media simple, la media ponderada por población y otros 97 estadísticos de la luz tipo DMSP, tal como la da su fuente.",
+   "description": "Luces nocturnas anuales para los 343 municipios y territorios indígenas de Bolivia de 1992 a 2024, de NTL4Bolivia, el Atlas Subnacional de Luces Nocturnas de Bolivia (versión 2.2). NTL4Bolivia calcula 99 estadísticos zonales de la luz tipo DMSP de Chiovelli et al. (2026), que usa los satélites DMSP-OLS hasta 2013 y deriva valores tipo DMSP de VIIRS desde 2014 (números digitales, DN, corregidos por desborde (blooming), de modo que los píxeles brillantes pueden superar el 63 del sensor; píxeles de 30″, unos 928 m). Los estadísticos de área describen la tierra de cada unidad (la media simple, su principal, el total, los percentiles, la parte iluminada), los de población ponderan cada píxel por las personas que viven en él en 2024 (WorldPop; la media ponderada por población es su principal) y los de desigualdad dicen cuán desigual es la luz dentro de la unidad. Es la serie original, tal como la da la fuente: sus dos eras satelitales se unen en una costura entre 2013 y 2014. DMSP-OLS detecta poca luz tenue, por lo que muchas unidades rurales aparecen oscuras en su era. La evaluación de NTL4Bolivia recomienda la media simple de cada serie para el crecimiento dentro de una era, y ninguna serie para el crecimiento a través de la costura. Los departamentos y Bolivia tienen sus propios valores exactos, calculados sobre todos sus píxeles.",
+   "geography": "Municipio",
+   "period": "1992–2024",
+   "frequency": "Anual",
+   "categories": [
+    "Economía"
+   ],
+   "tags": [
+    "luces nocturnas",
+    "DMSP",
+    "NTL4Bolivia",
+    "teledetección",
+    "datos de panel"
+   ],
+   "imageAlt": "Mapa de la luz nocturna media sobre tierra tipo DMSP en 2024 en los 343 municipios y territorios indígenas de Bolivia, en tres clases de cortes naturales en escala logarítmica: Alto 0.56 – 108 (67 unidades), Medio 0.021 – 0.56 (133), Bajo 0 – 0.021 (143). Más brillantes: El Alto, Colcapirhua y Cochabamba.",
+   "mapAlt": "Dos mapas de la luz nocturna media sobre tierra tipo DMSP en 2014 y 2024 en los 343 municipios y territorios indígenas de Bolivia, en tres clases de cortes naturales en escala logarítmica comunes a ambos años. Leyenda: Alto 0.56 – 108 (43 unidades en 2014, 67 en 2024); Medio 0.021 – 0.56 (94 y 133); Bajo 0 – 0.021 (206 y 143). Más brillantes en 2024: El Alto, Colcapirhua y Cochabamba.",
+   "notice": "Compare periodos dentro de una misma era: 1992–2013 es DMSP-OLS y 2014–2024 se deriva de VIIRS, y las dos no coinciden. geo.breaks(\"ntl_dmsp\") enumera los quiebres, y geo4bolivia advierte cuando una comparación cruza uno. DMSP-OLS ve poca luz tenue: la media simple es 0 en el 44 % de las unidades-año, donde falta su logaritmo, así que indique cuántas unidades usa una comparación. Los valores son números digitales (DN), no radiancia; la corrección del desborde (blooming) permite que los píxeles brillantes superen el 63 del sensor. Los mapas comparan 2014 y 2024.",
+   "examples": [
+    {
+     "title": "Cuántos municipios ven los satélites",
+     "text": "La proporción de municipios con alguna luz, año por año. DMSP-OLS no capta la luz tenue: la proporción sube de cerca de un cuarto en 1992 a menos de dos tercios en 2013, y sigue subiendo en la era derivada de VIIRS, hasta más de cuatro quintos en 2024."
+    },
+    {
+     "title": "Mapear el crecimiento de la luz dentro de la era derivada de VIIRS",
+     "text": "El cambio del logaritmo de la luz media de 2014 a 2024, ambos años en la segunda era. geo4bolivia advierte que el insumo VIIRS cambió en enero de 2017. Las unidades sin luz en alguno de los dos años no tienen logaritmo y quedan en gris."
+    },
+    {
+     "title": "Luz tipo DMSP y tipo VIIRS, 2024",
+     "text": "Las dos series miden la luz en escalas y grillas distintas; entre municipios, sus logaritmos se alinean estrechamente."
+    }
+   ]
+  },
+  "municipalities343-ntl-dmsp-rh": {
+   "title": "Luces nocturnas, tipo DMSP rearmonizadas",
+   "scope": "343 municipios · 1992–2024 · 83 estadísticos",
+   "summary": "Las luces nocturnas tipo DMSP de NTL4Bolivia con la era DMSP-OLS reescalada, unidad por unidad, a la escala de la era posterior, de modo que una serie atraviesa la costura de 2013–2014, con un intervalo del 95 % para el reescalamiento.",
+   "description": "La versión rearmonizada de las luces nocturnas tipo DMSP de NTL4Bolivia para los 343 municipios y territorios indígenas de Bolivia, 1992 a 2024 (NTL4Bolivia, el Atlas Subnacional de Luces Nocturnas de Bolivia, versión 2.2). La fuente, Chiovelli et al. (2026), usa los satélites DMSP-OLS hasta 2013 y deriva valores tipo DMSP de VIIRS desde 2014. NTL4Bolivia estima, para cada unidad, un enlace entre las dos eras donde se encuentran, uno para los estadísticos de área y otro para los de población, y reescala la era 1 con él, con un intervalo del 95 % para la media simple y la media ponderada por población. Sus 83 estadísticos son los que un enlace puede reescalar (los conteos y las proporciones solo están en el conjunto original). La evaluación de NTL4Bolivia no pudo determinar si las series tipo DMSP son continuas en la costura, porque pocas unidades tenues están iluminadas en DMSP-OLS, y no recomienda ninguna serie para el crecimiento a través de la costura. Los departamentos y Bolivia tienen sus propios valores exactos.",
+   "geography": "Municipio",
+   "period": "1992–2024",
+   "frequency": "Anual",
+   "categories": [
+    "Economía"
+   ],
+   "tags": [
+    "luces nocturnas",
+    "DMSP",
+    "NTL4Bolivia",
+    "armonización",
+    "datos de panel"
+   ],
+   "imageAlt": "Mapa de la luz nocturna media sobre tierra tipo DMSP rearmonizada en 2024 en los 343 municipios y territorios indígenas de Bolivia, en tres clases de cortes naturales en escala logarítmica: Alto 0.56 – 108 (63 unidades), Medio 0.020 – 0.56 (130), Bajo 0 – 0.020 (150). Más brillantes: El Alto, Colcapirhua y Cochabamba.",
+   "mapAlt": "Dos mapas de la luz nocturna media sobre tierra tipo DMSP rearmonizada en 2014 y 2024 en los 343 municipios y territorios indígenas de Bolivia, en tres clases de cortes naturales en escala logarítmica comunes a ambos años. Leyenda: Alto 0.56 – 108 (43 unidades en 2014, 63 en 2024); Medio 0.020 – 0.56 (95 y 130); Bajo 0 – 0.020 (205 y 150). Más brillantes en 2024: El Alto, Colcapirhua y Cochabamba.",
+   "notice": "El reescalamiento de 1992–2013 es una estimación: lea los valores de la era 1 con su intervalo (ntl_mean_rh_lo y _hi, ntl_pw_rh_lo y _hi). La costura está ajustada para los estadísticos reescalados, por lo que geo4bolivia solo la anota; la corrección del salto de enero de 2017 lo reduce en las unidades tenues sin eliminarlo, por lo que geo4bolivia advierte cuando una comparación lo cruza. La media simple es 0 en el 44 % de las unidades-año, donde falta su logaritmo. Los valores están en la escala de DMSP (números digitales), no en radiancia. Los mapas comparan 2014 y 2024.",
+   "examples": [
+    {
+     "title": "Una ciudad con su intervalo",
+     "text": "La luz media rearmonizada de Santa Cruz de la Sierra con el intervalo del 95 % de su enlace: antes de 2014 los valores son estimaciones reescaladas, y el intervalo dice cuánto podrían alejarse."
+    },
+    {
+     "title": "Crecimiento a través de la costura, de 2000 a 2024",
+     "text": "El cambio del logaritmo de la luz media rearmonizada de 2000 a 2024. La costura está ajustada, por lo que geo4bolivia solo la anota, pero advierte sobre el salto de enero de 2017, que la corrección reduce sin eliminar; la evaluación de NTL4Bolivia no recomienda ninguna serie para el crecimiento a través de la costura."
+    }
+   ]
+  },
+  "municipalities343-ntl-viirs-m": {
+   "title": "Luces nocturnas mensuales, tipo VIIRS",
+   "scope": "343 municipios · abril de 1992 – diciembre de 2024 · mensual · 39 estadísticos",
+   "summary": "Cada mes de luz nocturna para cada municipio desde abril de 1992, de NTL4Bolivia: la media simple, la media ponderada por población y otros 37 estadísticos de la luz mensual tipo VIIRS, con indicadores de nubes e incendios.",
+   "description": "Luces nocturnas mensuales para los 343 municipios y territorios indígenas de Bolivia de abril de 1992 a diciembre de 2024, 393 meses, de NTL4Bolivia, el Atlas Subnacional de Luces Nocturnas de Bolivia (versión 2.2). NTL4Bolivia calcula 39 estadísticos zonales de las imágenes mensuales tipo VIIRS de Cheng et al. (2026), con las mismas unidades, grilla, máscaras y ponderaciones que el conjunto anual: la era 1 (hasta marzo de 2012) está reconstruida a partir de DMSP y la era 2 (desde abril de 2012) es VIIRS. Unos indicadores marcan los meses sin una observación VIIRS libre de nubes (sobre todo de diciembre a marzo), la luz de píxeles con incendios (sobre todo de agosto a octubre), los meses reconstruidos repetidos y los primeros meses de VIIRS de 2012, de valores bajos. Use los meses para las estaciones y los choques breves, y los conjuntos anuales para los años: los meses no promedian exactamente los valores anuales. Los departamentos y Bolivia tienen sus propios valores exactos, mes a mes. El CSV municipal está comprimido con gzip y el archivo de Stata con zip.",
+   "geography": "Municipio",
+   "period": "abr. 1992 – dic. 2024",
+   "frequency": "Mensual",
+   "categories": [
+    "Economía"
+   ],
+   "tags": [
+    "luces nocturnas",
+    "VIIRS",
+    "NTL4Bolivia",
+    "datos mensuales",
+    "estacionalidad"
+   ],
+   "imageAlt": "Mapa de la luz nocturna media sobre tierra en diciembre de 2024 en los 343 municipios y territorios indígenas de Bolivia, en tres clases de cortes naturales en escala logarítmica: Alto 0.13 – 32 nW/cm²/sr (79 unidades), Medio 0.0069 – 0.13 (203), Bajo 0 – 0.0069 (61). Más brillantes: El Alto, Colcapirhua y Cochabamba.",
+   "mapAlt": "Dos mapas de la luz nocturna media sobre tierra en diciembre de 2013 y diciembre de 2024 en los 343 municipios y territorios indígenas de Bolivia, en tres clases de cortes naturales en escala logarítmica comunes a ambos meses. Leyenda: Alto 0.13 – 32 nW/cm²/sr (51 unidades en diciembre de 2013, 79 en diciembre de 2024); Medio 0.0069 – 0.13 (124 y 203); Bajo 0 – 0.0069 (168 y 61). Más brillantes en diciembre de 2024: El Alto, Colcapirhua y Cochabamba.",
+   "notice": "La luz tiene un ciclo estacional: compare un mes con el mismo mes de otro año (geo.change lo hace por defecto) o promedie los meses en años con geo.annual(). Las eras satelitales se unen entre marzo y abril de 2012, y el insumo de la fuente cambió en enero de 2017; geo4bolivia advierte cuando una comparación cruza alguno de ellos. Los meses nublados marcan 0 (flag_obs_gap) y los incendios añaden luz (flag_fire). Los mapas comparan diciembre de 2013 y diciembre de 2024.",
+   "examples": [
+    {
+     "title": "De diciembre a diciembre, de 2013 a 2024",
+     "text": "El cambio del logaritmo de la luz media entre el mismo mes de dos años, ambos en la era VIIRS. geo4bolivia advierte que el insumo de la fuente cambió en enero de 2017."
+    },
+    {
+     "title": "Las estaciones",
+     "text": "La luz media de Bolivia en cada mes del calendario, una línea por año de la era VIIRS: la luz baja en los meses nublados de la época de lluvias y crece en la época de quemas."
+    },
+    {
+     "title": "Nubes e incendios",
+     "text": "La proporción de municipios marcados en cada mes del calendario, de 2013 a 2024: meses sin una observación libre de nubes (flag_obs_gap) y meses con luz de incendios (flag_fire)."
+    }
+   ]
+  },
+  "municipalities343-ntl-viirs-m-rh": {
+   "title": "Luces nocturnas mensuales, tipo VIIRS rearmonizadas",
+   "scope": "343 municipios · abril de 1992 – diciembre de 2024 · mensual · 32 estadísticos",
+   "summary": "Las luces nocturnas mensuales tipo VIIRS de NTL4Bolivia con la era anterior reescalada, unidad por unidad, a la escala de VIIRS, con un intervalo del 95 % para el reescalamiento y el salto de enero de 2017 reducido.",
+   "description": "La versión rearmonizada de las luces nocturnas mensuales tipo VIIRS de NTL4Bolivia para los 343 municipios y territorios indígenas de Bolivia, de abril de 1992 a diciembre de 2024 (NTL4Bolivia, el Atlas Subnacional de Luces Nocturnas de Bolivia, versión 2.2). Una verificación congelada encontró una costura entre marzo y abril de 2012 en la fuente mensual de Cheng et al. (2026), por lo que NTL4Bolivia vuelve a ajustar los enlaces de cada unidad entre las eras sobre las medias anuales de los meses y reescala la era 1 con ellos, con un intervalo del 95 % para la media simple y la media ponderada por población; en la era VIIRS resta el desfase de enero de 2017 y lleva a 0 los valores bajo un umbral. Esto elimina la mayor parte de la costura entre las unidades más oscuras pero deja una hacia abajo en los quintos segundo a cuarto de brillo, y el desfase reduce, sin eliminarlo, el salto de 2017 en las unidades tenues. Sus 32 estadísticos son los que un enlace puede reescalar. NTL4Bolivia no recomienda medir el crecimiento a través de marzo–abril de 2012 con ninguno de los dos conjuntos mensuales. Los departamentos y Bolivia tienen sus propios valores exactos, mes a mes. El CSV municipal está comprimido con gzip y el archivo de Stata con zip.",
+   "geography": "Municipio",
+   "period": "abr. 1992 – dic. 2024",
+   "frequency": "Mensual",
+   "categories": [
+    "Economía"
+   ],
+   "tags": [
+    "luces nocturnas",
+    "VIIRS",
+    "NTL4Bolivia",
+    "datos mensuales",
+    "armonización"
+   ],
+   "imageAlt": "Mapa de la luz nocturna media sobre tierra rearmonizada en diciembre de 2024 en los 343 municipios y territorios indígenas de Bolivia, en tres clases de cortes naturales en escala logarítmica: Alto 0.11 – 32 nW/cm²/sr (79 unidades), Medio 0.0057 – 0.11 (197), Bajo 0 – 0.0057 (67). Más brillantes: El Alto, Colcapirhua y Cochabamba.",
+   "mapAlt": "Dos mapas de la luz nocturna media sobre tierra rearmonizada en diciembre de 2013 y diciembre de 2024 en los 343 municipios y territorios indígenas de Bolivia, en tres clases de cortes naturales en escala logarítmica comunes a ambos meses. Leyenda: Alto 0.11 – 32 nW/cm²/sr (57 unidades en diciembre de 2013, 79 en diciembre de 2024); Medio 0.0057 – 0.11 (124 y 197); Bajo 0 – 0.0057 (162 y 67). Más brillantes en diciembre de 2024: El Alto, Colcapirhua y Cochabamba.",
+   "notice": "La costura entre marzo y abril de 2012 y el salto de enero de 2017 están reducidos, no eliminados, por lo que geo4bolivia sigue advirtiendo cuando una comparación los cruza; compare meses dentro de una misma era, y el mismo mes del calendario de dos años. Lea los valores de la era 1 con su intervalo (ntl_mean_rh_lo y _hi). Los meses nublados marcan 0 (flag_obs_gap) y los incendios añaden luz (flag_fire). Los mapas comparan diciembre de 2013 y diciembre de 2024.",
+   "examples": [
+    {
+     "title": "De meses a años",
+     "text": "Promedia los meses rearmonizados de cada año con geo.annual() y compara el resultado nacional con el conjunto anual rearmonizado: cercanos, pero no iguales, porque la serie anual se construye a partir de imágenes anuales."
+    },
+    {
+     "title": "De diciembre a diciembre, de 2017 a 2024",
+     "text": "El cambio del logaritmo de la luz media rearmonizada entre diciembre de 2017 y diciembre de 2024, después de todos los quiebres de la serie."
+    }
+   ]
   },
   "municipalities339-pop": {
    "title": "Población",
@@ -801,7 +985,7 @@
   "expdpy-package": {
    "title": "expdpy: explorar y modelar datos de panel",
    "summary": "Un paquete complementario para métodos especializados de datos de panel, más allá de los análisis incorporados en geo4bolivia: la división de la variación entre y dentro de unidades, efectos aleatorios correlacionados, variables instrumentales, estudios de eventos e inferencia robusta, cada uno con una lectura en lenguaje sencillo. geo4bolivia le entrega paneles bolivianos en una línea.",
-   "description": "geo4bolivia ejecuta por sí mismo los análisis de panel fundamentales: tendencias, regresiones y modelos agrupados (pooled), between, de efectos fijos y de efectos aleatorios con prueba de Hausman. expdpy (una adaptación a Python de ExPanDaR) es su complemento para ir más allá con paneles. Sus funciones de exploración describen la estructura de un panel, descomponen la variación en componentes entre y dentro de unidades (xtsum) y grafican trayectorias, distribuciones, transiciones, valores faltantes y correlaciones. Sus funciones de análisis añaden efectos aleatorios correlacionados, pruebas conjuntas, regresiones al estilo de fixest con efectos fijos y errores estándar agrupados (clustered) o de Driscoll–Kraay, inferencia por wild bootstrap, variables instrumentales y estudios de eventos. Sus funciones de aprendizaje simulan cada concepto a partir de una verdad conocida. Cada resultado tiene una figura o tabla interactiva y un método interpret(). Los conjuntos de datos del observatorio son exactamente los paneles largos que expdpy espera: geo.for_expdpy() se los entrega, etiquetados y con el departamento de cada municipio, en una línea. El Atlas de los ODS ofrece dos periodos (~2012 y ~2024) para 343 unidades; las luces nocturnas ofrecen un panel de nueve años (2012–2020) para los 339 municipios del mapa de 2015.",
+   "description": "geo4bolivia ejecuta por sí mismo los análisis de panel fundamentales: tendencias, regresiones y modelos agrupados (pooled), between, de efectos fijos y de efectos aleatorios con prueba de Hausman. expdpy (una adaptación a Python de ExPanDaR) es su complemento para ir más allá con paneles. Sus funciones de exploración describen la estructura de un panel, descomponen la variación en componentes entre y dentro de unidades (xtsum) y grafican trayectorias, distribuciones, transiciones, valores faltantes y correlaciones. Sus funciones de análisis añaden efectos aleatorios correlacionados, pruebas conjuntas, regresiones al estilo de fixest con efectos fijos y errores estándar agrupados (clustered) o de Driscoll–Kraay, inferencia por wild bootstrap, variables instrumentales y estudios de eventos. Sus funciones de aprendizaje simulan cada concepto a partir de una verdad conocida. Cada resultado tiene una figura o tabla interactiva y un método interpret(). Los conjuntos de datos del observatorio son exactamente los paneles largos que expdpy espera: geo.for_expdpy() se los entrega, etiquetados y con el departamento de cada municipio, en una línea. El Atlas de los ODS ofrece dos periodos (~2012 y ~2024) para 343 unidades; las luces nocturnas de NTL4Bolivia ofrecen 33 años (1992–2024), y 393 meses, para las mismas unidades.",
    "tags": [
     "Python",
     "datos de panel",
@@ -809,7 +993,7 @@
     "efectos fijos",
     "ExPanDaR"
    ],
-   "imageAlt": "Trayectorias de las luces nocturnas per cápita de 339 municipios bolivianos, 2012–2020, con las medias departamentales y la división de su variación entre y dentro de unidades",
+   "imageAlt": "Trayectorias del logaritmo de la luz nocturna media de 343 municipios bolivianos, 2013–2024, con las medias departamentales y la división de su variación entre y dentro de unidades",
    "features": [
     {
      "title": "Explorar",
@@ -846,8 +1030,8 @@
      "text": "xtsum divide la variación de cada variable en diferencias entre municipios y cambios dentro de ellos; la matriz de transición muestra cómo se movieron las unidades entre quintiles de ~2012 a ~2024."
     },
     {
-     "title": "Un panel más largo: luces nocturnas, 2012–2020",
-     "text": "Nueve años de luces per cápita para 339 municipios: una línea por municipio y la media por departamento."
+     "title": "Un panel más largo: luces nocturnas, 2013–2024",
+     "text": "Doce años del logaritmo de la luz nocturna media para 343 municipios, de NTL4Bolivia (ntl_viirs), todos en la era VIIRS: una línea por municipio y la media por departamento. Las unidades sin luz en un año no tienen logaritmo ese año."
     },
     {
      "title": "Agrupado, between, efectos fijos y aleatorios",
@@ -942,7 +1126,7 @@
   "geo4bolivia-quickstart": {
    "title": "Encontrar, cargar y comprender los datos subnacionales de Bolivia con geo4bolivia",
    "summary": "Un recorrido por el paquete geo4bolivia en un notebook de Colab: descubrir los conjuntos de datos y su documentación, cargar paneles con y sin el paquete, describir y mapear una variable, comparar ~2012 con ~2024, trasladar datos entre escalas, vincular una tabla propia, construir un indicador a partir de un ráster y dar un primer vistazo a los análisis incorporados.",
-   "description": "Este notebook de Colab (un cuaderno de Jupyter) presenta el paquete geo4bolivia paso a paso con los datos de los 343 municipios y autonomías indígenas de Bolivia. Busca en el catálogo, lee la documentación de un conjunto de datos, sus años de referencia efectivos y su cita, y carga los mismos archivos como URL directas y con el paquete, con nombres y departamentos. Describe la educación por periodo y por departamento y la mapea de forma interactiva. Compara los dos periodos del Índice de Desarrollo Sostenible: el índice subió en 342 de las 343 unidades, 10 puntos en promedio, y subió más donde partía más bajo (correlación −0.43). Agregada con pesos de población censal, la pobreza multidimensional nacional bajó de 0.133 a 0.033, y la de cada departamento cayó a entre el 18% y el 32% de su valor de 2012; las luces nocturnas cubren los 339 municipios del mapa de 2015 (map339), y la columna de cobertura muestra los pocos que no tienen un valor original en 2020. Luego el notebook vincula tablas por nombres de departamento en cualquier grafía y por códigos del INE, muestra cómo se informan los nombres compartidos y las erratas, construye un indicador de acceso a mercados a partir de un ráster con estadísticas zonales, distribuye la población del censo de 2024 en una grilla de 25 km y guarda el resultado en el formato del observatorio. Su última parte presenta los análisis incorporados del paquete, cada uno con una sola llamada, una figura interactiva y una lectura del resultado en palabras, y remite al sitio de documentación del paquete para lo demás.",
+   "description": "Este notebook de Colab (un cuaderno de Jupyter) presenta el paquete geo4bolivia paso a paso con los datos de los 343 municipios y autonomías indígenas de Bolivia. Busca en el catálogo, lee la documentación de un conjunto de datos, sus años de referencia efectivos y su cita, y carga los mismos archivos como URL directas y con el paquete, con nombres y departamentos. Describe la educación por periodo y por departamento y la mapea de forma interactiva. Compara los dos periodos del Índice de Desarrollo Sostenible: el índice subió en 342 de las 343 unidades, 10 puntos en promedio, y subió más donde partía más bajo (correlación −0.43). Agregada con pesos de población censal, la pobreza multidimensional nacional bajó de 0.133 a 0.033, y la de cada departamento cayó a entre el 18% y el 32% de su valor de 2012; para las luces nocturnas de NTL4Bolivia, agregar a departamentos devuelve los valores publicados por el propio atlas (la luz media sobre la tierra de Cochabamba es 0.336 nW/cm²/sr en 2024, frente a un promedio simple de 1.829 en sus 48 municipios), y agregar a provincias aplica las reglas de los metadatos. Luego el notebook vincula tablas por nombres de departamento en cualquier grafía y por códigos del INE, muestra cómo se informan los nombres compartidos y las erratas, construye un indicador de acceso a mercados a partir de un ráster con estadísticas zonales, distribuye la población del censo de 2024 en una grilla de 25 km y guarda el resultado en el formato del observatorio. Su última parte presenta los análisis incorporados del paquete, cada uno con una sola llamada, una figura interactiva y una lectura del resultado en palabras, y remite al sitio de documentación del paquete para lo demás.",
    "tags": [
     "geo4bolivia",
     "inicio rápido",
@@ -965,14 +1149,14 @@
   "mpi-eda": {
    "title": "Análisis exploratorio de datos de la pobreza multidimensional",
    "summary": "Cómo varía la pobreza multidimensional entre 343 municipios y 9 departamentos, cómo cambió entre los censos de 2012 y 2024, y cómo se relaciona con la población y las luces nocturnas.",
-   "description": "Este notebook de Colab explora el Índice de Pobreza Multidimensional de los censos de 2012 y 2024, del Atlas de los ODS en Bolivia 2026, en los 343 municipios y autonomías indígenas de Bolivia. La pobreza bajó en todas las unidades: la media municipal cayó de 0.234 a 0.063 y la media ponderada por población de 0.133 a 0.033. Chuquisaca y Potosí tienen los municipios más pobres en ambos periodos y Tarija los menos pobres, pero la pobreza varía mucho más dentro de los departamentos que entre ellos (los departamentos explican alrededor de una quinta parte de la varianza). Los lugares más pobres fueron los que más redujeron su pobreza en términos absolutos, y el ordenamiento se mantuvo (correlación 0.86). En las 339 unidades del mapa de 2015, que cuentan con datos satelitales, los municipios más iluminados son menos pobres (correlación −0.54 en 2012), y la relación es negativa en los nueve departamentos.",
+   "description": "Este notebook de Colab explora el Índice de Pobreza Multidimensional de los censos de 2012 y 2024, del Atlas de los ODS en Bolivia 2026, en los 343 municipios y autonomías indígenas de Bolivia. La pobreza bajó en todas las unidades: la media municipal cayó de 0.234 a 0.063 y la media ponderada por población de 0.133 a 0.033. Chuquisaca y Potosí tienen los municipios más pobres en ambos periodos y Tarija los menos pobres, pero la pobreza varía mucho más dentro de los departamentos que entre ellos (los departamentos explican alrededor de una quinta parte de la varianza). Los lugares más pobres fueron los que más redujeron su pobreza en términos absolutos, y el ordenamiento se mantuvo (correlación 0.86). En las 329 unidades con algo de luz en 2013 (las luces nocturnas de NTL4Bolivia, que representan ~2012), los municipios más iluminados son menos pobres (correlación −0.60), y la relación es negativa en los nueve departamentos.",
    "tags": [
     "AED",
     "pobreza",
     "luces nocturnas",
     "Python"
    ],
-   "imageAlt": "Diagrama de dispersión de la pobreza multidimensional frente al logaritmo de las luces nocturnas per cápita para 339 municipios bolivianos en 2012, con una recta ajustada negativa (r = −0.54)",
+   "imageAlt": "Diagrama de dispersión de la pobreza multidimensional hacia 2012 frente al logaritmo de la luz nocturna media de 2013 para 329 municipios bolivianos, con una recta ajustada negativa (r = −0.60)",
    "links": [
     {
      "label": "Abrir en Colab"
@@ -1025,7 +1209,7 @@
   "mpi-esda-inequality": {
    "title": "Desigualdad espacial de la pobreza y de las luces nocturnas",
    "summary": "Gini, Theil entre y dentro de departamentos, y el Gini espacial de la pobreza multidimensional en 2012 y 2024, y de las luces nocturnas.",
-   "description": "Este notebook de Colab mide la desigualdad del Índice de Pobreza Multidimensional en los 343 municipios y autonomías indígenas de Bolivia en 2012 y 2024, y la del logaritmo de las luces nocturnas per cápita en 2012 en las 339 unidades del mapa de 2015. A medida que la pobreza bajó, su desigualdad relativa aumentó: el Gini pasó de 0.25 a 0.37 y el índice de Theil de 0.10 a 0.22, mientras la dispersión absoluta se redujo. Alrededor del 79% de la desigualdad de la pobreza se da dentro de los departamentos en ambos periodos (83% en el caso de las luces). Las pruebas del Gini espacial (p = 0.001) muestran que los municipios vecinos se parecen más entre sí que pares aleatorios, y una tabla departamental compara la pobreza simple y la ponderada por población censal (0.133 a nivel nacional en 2012 y 0.033 en 2024).",
+   "description": "Este notebook de Colab mide la desigualdad del Índice de Pobreza Multidimensional en los 343 municipios y autonomías indígenas de Bolivia en 2012 y 2024, y la de la luz nocturna en cada año de 2013 a 2024 (la luz media sobre la tierra de NTL4Bolivia, en niveles, para las 328 unidades con luz en todos los años). A medida que la pobreza bajó, su desigualdad relativa aumentó: el Gini pasó de 0.25 a 0.37 y el índice de Theil de 0.10 a 0.22, mientras la dispersión absoluta se redujo. Alrededor del 79% de la desigualdad de la pobreza se da dentro de los departamentos en ambos periodos (84% en el caso de las luces, cuyo Gini bajó de 0.93 a 0.91). Las pruebas del Gini espacial (p = 0.001) muestran que los municipios vecinos se parecen más entre sí que pares aleatorios, y una tabla departamental compara la pobreza simple y la ponderada por población censal (0.133 a nivel nacional en 2012 y 0.033 en 2024).",
    "tags": [
     "desigualdad",
     "Theil",
@@ -1044,15 +1228,15 @@
   },
   "mpi-esda-heterogeneity": {
    "title": "¿Dónde predicen las luces la pobreza? GWR multiescala",
-   "summary": "¿Se vincula la luz nocturna con la pobreza de la misma manera en todas partes? Una regresión nacional y una regresión geográficamente ponderada multiescala (MGWR) de la pobreza municipal sobre las luces per cápita, para 2012 y 2024.",
-   "description": "Este notebook de Colab regresa el índice de pobreza multidimensional del Atlas de los ODS en Bolivia 2026 sobre el logaritmo de las luces nocturnas per cápita para los 339 municipios con datos de luces (el mapa de 2015), primero en 2012 y luego con la pobreza de 2024 sobre las luces de 2020. Una sola pendiente nacional explica el 29% de la variación en 2012. Una regresión geográficamente ponderada multiescala (MGWR, con geo.mgwr de geo4bolivia), que permite que el intercepto y la pendiente varíen en el espacio, cada uno a su propia escala, con anchos de banda de 44 vecinos para el intercepto y 65 para la pendiente, eleva el R² a 0.65. Todas las pendientes locales son negativas, pero el vínculo es unas cuatro veces más fuerte en Cochabamba que en Beni. Para 2024 el vínculo es algo más débil (R² nacional de 0.25) y el ancho de banda de la pendiente se amplía a 101 vecinos.",
+   "summary": "¿Se vincula la luz nocturna con la pobreza de la misma manera en todas partes? Una regresión nacional, un modelo de error espacial y una regresión geográficamente ponderada multiescala (MGWR) de la pobreza municipal sobre las luces nocturnas, hacia 2012 y en 2024.",
+   "description": "Este notebook de Colab regresa el índice de pobreza multidimensional del Atlas de los ODS en Bolivia 2026 sobre el logaritmo de la luz nocturna media de NTL4Bolivia, para los municipios con algo de luz: 329 hacia 2012 (con las luces de 2013) y 339 en 2024. Una sola pendiente nacional explica el 35% de la variación hacia 2012 y deja residuos agrupados (I de Moran 0.46). Una regresión geográficamente ponderada multiescala (MGWR, con geo.mgwr de geo4bolivia), que permite que el intercepto y la pendiente varíen en el espacio, cada uno a su propia escala, con anchos de banda de 44 vecinos para el intercepto y 72 para la pendiente, eleva el R² a 0.72 y se ajusta mejor que un modelo de error espacial. Todas las pendientes locales son negativas, pero el vínculo es unas siete veces más fuerte en el norte de Potosí y el oeste de Chuquisaca que en partes del Beni. En 2024 el vínculo nacional es más débil (R² 0.19), mientras que la MGWR aún alcanza 0.59 con casi los mismos anchos de banda (44 y 71).",
    "tags": [
     "MGWR",
     "heterogeneidad espacial",
     "luces nocturnas",
     "geo4bolivia"
    ],
-   "imageAlt": "Mapa de las pendientes locales significativas de una GWR multiescala de la pobreza sobre las luces nocturnas en 2012 en 339 municipios bolivianos (ancho de banda 65), más pronunciadas en Cochabamba, Chuquisaca y Potosí",
+   "imageAlt": "Mapa de las pendientes locales significativas de una GWR multiescala de la pobreza hacia 2012 sobre la luz nocturna de 2013 en 329 municipios bolivianos (ancho de banda 72), más pronunciadas en Chuquisaca, Potosí, Tarija y Cochabamba",
    "links": [
     {
      "label": "Abrir en Colab"
@@ -1065,14 +1249,14 @@
   "mpi-eda-esda": {
    "title": "La pobreza en Bolivia: un AED y AEDE ampliado",
    "summary": "Análisis exploratorio y espacial de la pobreza multidimensional en 343 municipios, 2012 y 2024: correlatos, conglomerados, LISA bivariado con luces nocturnas, desigualdad y una GWR multiescala.",
-   "description": "Este notebook de Colab usa el Atlas de los ODS en Bolivia 2026 para explorar la pobreza multidimensional en 343 municipios y autonomías indígenas en torno a los censos de 2012 y 2024. El índice municipal bajó de un promedio de 0.234 a 0.063, en todas las unidades, pero el ordenamiento apenas cambió (correlación de rangos 0.86). La pobreza se mueve más estrechamente con la cobertura eléctrica y los teléfonos (Spearman de alrededor de −0.9) y está fuertemente concentrada (I de Moran de 0.45 en 2012 y 0.39 en 2024), con puntos calientes en los valles de Chuquisaca, Potosí y Cochabamba. Un LISA bivariado en las 339 unidades con luces (el mapa de 2015) muestra que los municipios pobres tienden a tener vecinos oscuros (I de Moran bivariada −0.27). La desigualdad relativa aumentó a medida que la pobreza bajó (Gini de 0.25 a 0.37), y una regresión geográficamente ponderada multiescala (MGWR) muestra que el vínculo entre luces y pobreza es negativo en todas partes, pero más fuerte en los valles del centro-sur.",
+   "description": "Este notebook de Colab usa el Atlas de los ODS en Bolivia 2026 para explorar la pobreza multidimensional en 343 municipios y autonomías indígenas en torno a los censos de 2012 y 2024. El índice municipal bajó de un promedio de 0.234 a 0.063, en todas las unidades, pero el ordenamiento apenas cambió (correlación de rangos 0.86). La pobreza se mueve más estrechamente con la cobertura eléctrica y los teléfonos (Spearman de alrededor de −0.9) y está fuertemente concentrada (I de Moran de 0.45 en 2012 y 0.39 en 2024), con puntos calientes en los valles de Chuquisaca, Potosí y Cochabamba. Un LISA bivariado en las 329 unidades con luz en ambos periodos (las luces de NTL4Bolivia de 2013 en lugar de ~2012) muestra que los municipios pobres tienden a tener vecinos oscuros (I de Moran bivariada −0.28). La desigualdad relativa aumentó a medida que la pobreza bajó (Gini de 0.25 a 0.37), y una regresión geográficamente ponderada multiescala (MGWR) muestra que el vínculo entre luces y pobreza es negativo en todas partes, pero más fuerte en los valles del centro-sur.",
    "tags": [
     "AED",
     "AEDE",
     "LISA bivariado",
     "infraestructura"
    ],
-   "imageAlt": "Mapa LISA bivariado de 339 municipios bolivianos que relaciona la pobreza de cada uno en 2012 con las luces nocturnas de sus vecinos",
+   "imageAlt": "Mapa LISA bivariado de 329 municipios bolivianos que relaciona la pobreza de cada uno hacia 2012 con la luz nocturna de sus vecinos en 2013",
    "links": [
     {
      "label": "Abrir en Colab"
@@ -1123,17 +1307,38 @@
     }
    ]
   },
+  "ntl-atlas": {
+   "title": "El atlas de luces nocturnas con geo4bolivia",
+   "summary": "Dónde se ilumina Bolivia, cuán desigual y concentrada en el espacio está su luz y cómo cambió de 2013 a 2024, año por año y mes a mes: las luces nocturnas de NTL4Bolivia analizadas con geo4bolivia, sin perder de vista los quiebres de la serie.",
+   "description": "Este notebook de Colab analiza NTL4Bolivia, el Atlas Subnacional de Luces Nocturnas de Bolivia, con geo4bolivia, en los 343 municipios y autonomías indígenas y dentro de la era VIIRS. Niveles: entre 2013 y 2024 la luz subió en 330 de las 343 unidades y las unidades sin luz alguna bajaron de 14 a 4; unas pocas ciudades concentran la mayor parte de la luz (Gini de 0.907 en 2024), y la luz se agrupa en el espacio (I de Moran 0.583), con puntos calientes en Cochabamba, La Paz y Santa Cruz. Los valores publicados de los departamentos los ordenan de forma distinta según la luz sobre su tierra (Cochabamba primero) y la luz donde vive la gente (Oruro y La Paz primero). Dinámica: las unidades tenues crecieron más rápido (convergencia β con una vida media de unos 33 años, 42 dentro de 2017–2024), la dispersión de los logaritmos se redujo, las unidades forman 8 clubes de convergencia y el ordenamiento apenas se movió (Spearman 0.929). Mensual: la tendencia de cada departamento, el cambio de diciembre a diciembre, los datos mensuales hechos anuales con geo.annual() y las marcas de nubes (de enero a marzo) e incendios. El salto de enero de 2017, cuando cambió la entrada VIIRS de la fuente, elevó la luz media de Bolivia en 0.15 puntos logarítmicos en un mes, frente a 0.55 de diciembre de 2013 a diciembre de 2024; geo4bolivia advierte cuando una comparación lo cruza, y el notebook explica cómo leer la advertencia.",
+   "tags": [
+    "luces nocturnas",
+    "NTL4Bolivia",
+    "convergencia",
+    "datos mensuales",
+    "geo4bolivia"
+   ],
+   "imageAlt": "Gráfico de líneas de la luz nocturna media sobre la tierra de Bolivia cada mes de abril de 2012 a diciembre de 2024, que sube de unos 0.04 a 0.09 nW/cm²/sr con caídas estacionales, con los diciembres marcados y una línea discontinua en el salto de enero de 2017; de diciembre de 2013 a diciembre de 2024 la luz subió 0.55 puntos logarítmicos",
+   "links": [
+    {
+     "label": "Abrir en Colab"
+    },
+    {
+     "label": "Ver en GitHub"
+    }
+   ]
+  },
   "embeddings-mpi-ml": {
    "title": "Predecir la pobreza con embeddings satelitales",
    "summary": "Modelos de aprendizaje automático predicen la pobreza multidimensional municipal de 2012 y 2024 a partir de embeddings satelitales de 2017 y luces nocturnas, con validación cruzada aleatoria y espacial.",
-   "description": "Este notebook de Colab entrena bosques aleatorios y XGBoost para predecir el Índice de Pobreza Multidimensional del Atlas de los ODS en Bolivia 2026 para los censos de 2012 y 2024 a partir de las 64 dimensiones de los embeddings satelitales de Google de 2017, y los compara con una línea base de luces nocturnas y población. Usa los 339 municipios del mapa de 2015 sobre los que se calcularon las variables. Con validación cruzada aleatoria de 5 particiones, los embeddings ponderados por población más las luces explican el 64% de la varianza de la pobreza de 2012 y el 52% de la de 2024, frente a un máximo de 38% con luces y población solamente. Cuando se deja fuera un departamento entero, el mejor R² cae a 0.32 y 0.20, y los errores se agrupan por departamento; los mapas de los residuos fuera de la partición muestran dónde fallan los modelos, por ejemplo en Pando en 2012.",
+   "description": "Este notebook de Colab entrena bosques aleatorios y XGBoost para predecir el Índice de Pobreza Multidimensional del Atlas de los ODS en Bolivia 2026 para los censos de 2012 y 2024 a partir de las 64 dimensiones de los embeddings satelitales de Google de 2017, y los compara con una línea base de luces nocturnas y población. Usa los 339 municipios del mapa de 2015 sobre los que se calcularon los embeddings, con las luces nocturnas de NTL4Bolivia de 2013 y 2024. Con validación cruzada aleatoria de 5 particiones, los embeddings ponderados por población más las luces explican el 65% de la varianza de la pobreza de 2012 y el 53% de la de 2024, frente a un máximo de 36% y 13% con luces y población solamente. Cuando se deja fuera un departamento entero, el mejor R² cae a 0.43 y 0.25, y los errores se agrupan por departamento; los mapas de los residuos fuera de la partición muestran dónde fallan los modelos, por ejemplo en Pando en 2012.",
    "tags": [
     "aprendizaje automático",
     "embeddings satelitales",
     "pobreza",
     "validación cruzada espacial"
    ],
-   "imageAlt": "Diagrama de dispersión de la pobreza multidimensional predicha fuera de la partición frente a la observada en 2012 para 339 municipios, con XGBoost sobre embeddings satelitales, luces y población, validación cruzada aleatoria de 5 particiones, R² 0.62",
+   "imageAlt": "Diagrama de dispersión de la pobreza multidimensional predicha fuera de la partición frente a la observada en 2012 para 339 municipios, con XGBoost sobre embeddings satelitales, luces y población, validación cruzada aleatoria de 5 particiones, R² 0.65",
    "links": [
     {
      "label": "Abrir en Colab"
@@ -1217,6 +1422,146 @@
     }
    ]
   },
+  "ntl4bolivia-viirs-like-original": {
+   "title": "NTL4Bolivia: luces tipo VIIRS, 1992–2024",
+   "summary": "Haga clic en cualquier lugar de Bolivia para graficar la luz nocturna media a 1, 5 y 10 km de él, cada año de 1992 a 2024, sobre las imágenes tipo VIIRS del conjunto ntl_viirs.",
+   "description": "Una aplicación de Earth Engine de NTL4Bolivia, el Atlas Subnacional de Luces Nocturnas de Bolivia. Mapea la luz tipo VIIRS de un año (2024 al abrirse) o el valor más brillante de cada píxel en 1992–2024 sobre los 343 municipios y territorios indígenas. Haga clic en un lugar y Earth Engine dibuja tres anillos a su alrededor, de 1, 5 y 10 km, y calcula la media simple o la media ponderada por población de la luz en cada anillo para cada año, con las máscaras y ponderaciones del conjunto; las líneas se cortan en la costura de 2011–2012 entre las dos eras satelitales. La aplicación nombra la unidad que contiene el punto y exporta la serie como archivo CSV. De Carlos Mendez (Universidad de Nagoya), a partir de la aplicación de cambio de luces de Jeff Howarth; en inglés y español.",
+   "tags": [
+    "Earth Engine",
+    "luces nocturnas",
+    "VIIRS",
+    "NTL4Bolivia"
+   ],
+   "imageAlt": "Captura de la aplicación de Earth Engine de NTL4Bolivia con luces tipo VIIRS: la luz nocturna de 2024 sobre La Paz, El Alto, Oruro y Cochabamba en un mapa satelital, y un gráfico de la luz media en anillos de 1, 5 y 10 km alrededor de La Paz de 1992 a 2024, cortado en la costura de 2011–2012",
+   "links": [
+    {
+     "label": "Abrir la aplicación"
+    },
+    {
+     "label": "Código fuente"
+    }
+   ]
+  },
+  "ntl4bolivia-viirs-like-reharmonized": {
+   "title": "NTL4Bolivia: luces tipo VIIRS, rearmonizadas",
+   "summary": "Grafique la luz tipo VIIRS rearmonizada alrededor de cualquier lugar de Bolivia, cada año de 1992 a 2024, en una sola escala a través de la costura entre las eras satelitales.",
+   "description": "Una aplicación de Earth Engine de NTL4Bolivia, el Atlas Subnacional de Luces Nocturnas de Bolivia. Mapea la luz tipo VIIRS rearmonizada del conjunto ntl_viirs_rh: los años anteriores a 2012 reescalados, unidad por unidad, a la escala de VIIRS, con una imagen para los estadísticos de área y otra para los de población. Haga clic en un lugar y Earth Engine calcula la media simple o la media ponderada por población de la luz a 1, 5 y 10 km de él para cada año de 1992 a 2024; las series atraviesan la costura de 2011–2012 en una sola escala. La aplicación nombra la unidad que contiene el punto y exporta la serie como archivo CSV. De Carlos Mendez (Universidad de Nagoya); en inglés y español.",
+   "tags": [
+    "Earth Engine",
+    "luces nocturnas",
+    "armonización",
+    "NTL4Bolivia"
+   ],
+   "imageAlt": "Captura de la aplicación de Earth Engine de NTL4Bolivia con luces tipo VIIRS rearmonizadas: la luz nocturna de 2024 sobre La Paz, El Alto, Oruro y Cochabamba en un mapa satelital, y un gráfico de la luz media rearmonizada en anillos de 1, 5 y 10 km alrededor de La Paz, continuo de 1992 a 2024",
+   "links": [
+    {
+     "label": "Abrir la aplicación"
+    },
+    {
+     "label": "Código fuente"
+    }
+   ]
+  },
+  "ntl4bolivia-dmsp-like-original": {
+   "title": "NTL4Bolivia: luces tipo DMSP, 1992–2024",
+   "summary": "Haga clic en cualquier lugar de Bolivia para graficar la luz nocturna tipo DMSP a 1, 5 y 10 km de él, cada año de 1992 a 2024, sobre las imágenes del conjunto ntl_dmsp.",
+   "description": "Una aplicación de Earth Engine de NTL4Bolivia, el Atlas Subnacional de Luces Nocturnas de Bolivia. Mapea la luz tipo DMSP de Chiovelli et al. (2026), en números digitales, de un año o el valor más brillante de cada píxel en 1992–2024, sobre los 343 municipios y territorios indígenas. Haga clic en un lugar y Earth Engine calcula la media simple o la media ponderada por población de la luz a 1, 5 y 10 km de él para cada año, con las máscaras y ponderaciones del conjunto; las líneas se cortan en la costura de 2013–2014, donde la serie pasa de los satélites DMSP-OLS a valores derivados de VIIRS. La aplicación nombra la unidad que contiene el punto y exporta la serie como archivo CSV. De Carlos Mendez (Universidad de Nagoya); en inglés y español.",
+   "tags": [
+    "Earth Engine",
+    "luces nocturnas",
+    "DMSP",
+    "NTL4Bolivia"
+   ],
+   "imageAlt": "Captura de la aplicación de Earth Engine de NTL4Bolivia con luces tipo DMSP: la luz nocturna tipo DMSP de 2024 sobre La Paz, El Alto, Oruro y Cochabamba en un mapa satelital, y un gráfico de la luz media en anillos de 1, 5 y 10 km alrededor de La Paz de 1992 a 2024, cortado en la costura de 2013–2014",
+   "links": [
+    {
+     "label": "Abrir la aplicación"
+    },
+    {
+     "label": "Código fuente"
+    }
+   ]
+  },
+  "ntl4bolivia-dmsp-like-reharmonized": {
+   "title": "NTL4Bolivia: luces tipo DMSP, rearmonizadas",
+   "summary": "Grafique la luz tipo DMSP rearmonizada alrededor de cualquier lugar de Bolivia, cada año de 1992 a 2024, en una sola escala a través de la costura de 2013–2014.",
+   "description": "Una aplicación de Earth Engine de NTL4Bolivia, el Atlas Subnacional de Luces Nocturnas de Bolivia. Mapea la luz tipo DMSP rearmonizada del conjunto ntl_dmsp_rh: los años de DMSP-OLS reescalados, unidad por unidad, a la escala de la era posterior, con una imagen para los estadísticos de área y otra para los de población. Haga clic en un lugar y Earth Engine calcula la media simple o la media ponderada por población de la luz a 1, 5 y 10 km de él para cada año de 1992 a 2024, en una sola escala a través de la costura. La aplicación nombra la unidad que contiene el punto y exporta la serie como archivo CSV. De Carlos Mendez (Universidad de Nagoya); en inglés y español.",
+   "tags": [
+    "Earth Engine",
+    "luces nocturnas",
+    "armonización",
+    "NTL4Bolivia"
+   ],
+   "imageAlt": "Captura de la aplicación de Earth Engine de NTL4Bolivia con luces tipo DMSP rearmonizadas: la luz nocturna de 2024 sobre La Paz, El Alto, Oruro y Cochabamba en un mapa satelital, y un gráfico de la luz media rearmonizada en anillos de 1, 5 y 10 km alrededor de La Paz, continuo de 1992 a 2024",
+   "links": [
+    {
+     "label": "Abrir la aplicación"
+    },
+    {
+     "label": "Código fuente"
+    }
+   ]
+  },
+  "ntl4bolivia-viirs-like-monthly-original": {
+   "title": "NTL4Bolivia: luces mensuales tipo VIIRS",
+   "summary": "Mapee la luz nocturna de cualquier mes desde abril de 1992 y grafique los doce meses de un año alrededor de cualquier lugar de Bolivia, sobre las imágenes del conjunto ntl_viirs_m.",
+   "description": "Una aplicación de Earth Engine de NTL4Bolivia, el Atlas Subnacional de Luces Nocturnas de Bolivia. Mapea la luz mensual tipo VIIRS de Cheng et al. (2026), 393 meses de abril de 1992 a diciembre de 2024 (diciembre de 2024 al abrirse), sobre los 343 municipios y territorios indígenas. Haga clic en un lugar y Earth Engine calcula la media simple o la media ponderada por población de la luz a 1, 5 y 10 km de él para los doce meses del año elegido. Su texto explica lo que aporta un mes (las estaciones, los choques breves), los ceros de los meses nublados, sobre todo de diciembre a marzo, los incendios de agosto a octubre y las costuras de marzo–abril de 2012 y enero de 2017. La aplicación exporta la serie como archivo CSV. De Carlos Mendez (Universidad de Nagoya); en inglés y español.",
+   "tags": [
+    "Earth Engine",
+    "luces nocturnas",
+    "datos mensuales",
+    "NTL4Bolivia"
+   ],
+   "imageAlt": "Captura de la aplicación de Earth Engine de NTL4Bolivia con luces mensuales tipo VIIRS: la luz nocturna de diciembre de 2024 sobre La Paz, El Alto, Oruro y Cochabamba en un mapa satelital, y un gráfico de los doce meses de 2024 en anillos de 1, 5 y 10 km alrededor de La Paz, con una caída en marzo, un mes nublado",
+   "links": [
+    {
+     "label": "Abrir la aplicación"
+    },
+    {
+     "label": "Código fuente"
+    }
+   ]
+  },
+  "ntl4bolivia-viirs-like-monthly-reharmonized": {
+   "title": "NTL4Bolivia: luces mensuales, rearmonizadas",
+   "summary": "Mapee la luz nocturna rearmonizada de cualquier mes desde abril de 1992 y grafique los doce meses de un año alrededor de cualquier lugar de Bolivia, sobre las imágenes de ntl_viirs_m_rh.",
+   "description": "Una aplicación de Earth Engine de NTL4Bolivia, el Atlas Subnacional de Luces Nocturnas de Bolivia. Construye al vuelo la luz mensual tipo VIIRS rearmonizada del conjunto ntl_viirs_m_rh: antes de abril de 2012 la luz de cada unidad se reescala con sus enlaces, y desde enero de 2017 se resta un desfase. Haga clic en un lugar y Earth Engine calcula la media simple o la media ponderada por población de la luz a 1, 5 y 10 km de él para los doce meses del año elegido. Su texto explica los enlaces, la costura hacia abajo que dejan en los quintos medios de brillo, el desfase que reduce sin eliminar el salto de 2017 en las unidades tenues y la incertidumbre de los enlaces. De Carlos Mendez (Universidad de Nagoya); en inglés y español.",
+   "tags": [
+    "Earth Engine",
+    "luces nocturnas",
+    "datos mensuales",
+    "armonización"
+   ],
+   "imageAlt": "Captura de la aplicación de Earth Engine de NTL4Bolivia con luces mensuales rearmonizadas: la luz nocturna rearmonizada de diciembre de 2024 sobre La Paz, El Alto, Oruro y Cochabamba en un mapa satelital, y un gráfico de los doce meses de 2024 en anillos de 1, 5 y 10 km alrededor de La Paz",
+   "links": [
+    {
+     "label": "Abrir la aplicación"
+    },
+    {
+     "label": "Código fuente"
+    }
+   ]
+  },
+  "ntl4bolivia-black-marble-daily": {
+   "title": "NTL4Bolivia: Black Marble, noche a noche",
+   "summary": "Grafique la luz nocturna de Black Marble de la NASA alrededor de cualquier lugar de Bolivia, noche a noche desde enero de 2012, en una ventana de uno a 24 meses.",
+   "description": "Una aplicación de Earth Engine de NTL4Bolivia, el Atlas Subnacional de Luces Nocturnas de Bolivia, y su escala temporal diaria. Lee las noches de Black Marble de la NASA (VNP46A2, Colección 2), una imagen por noche desde el 19 de enero de 2012, corregidas por la luz de la luna. Elija una ventana de 1, 3, 6, 12 o 24 meses y haga clic en un lugar: Earth Engine grafica, noche a noche, la luz media de los píxeles a 1, 5 y 10 km de él, con relleno de vacíos o solo de noches de buena calidad, y mapea la mediana de un mes o una sola noche. Su texto explica por qué una noche es ruidosa (nubes, incendios, nieve, bruma, el ángulo de visión) y que Black Marble no es uno de los conjuntos del atlas: sus valores no coinciden con los tipo VIIRS. De Carlos Mendez (Universidad de Nagoya); en inglés y español.",
+   "tags": [
+    "Earth Engine",
+    "luces nocturnas",
+    "Black Marble",
+    "datos diarios"
+   ],
+   "imageAlt": "Captura de la aplicación de Earth Engine de NTL4Bolivia con Black Marble: la mediana de la luz nocturna de octubre de 2026 sobre La Paz, El Alto, Oruro y Cochabamba, y un gráfico de la luz alrededor de La Paz noche a noche de junio a noviembre de 2026 en anillos de 1, 5 y 10 km",
+   "links": [
+    {
+     "label": "Abrir la aplicación"
+    },
+    {
+     "label": "Código fuente"
+    }
+   ]
+  },
   "sdg-atlas-bolivia": {
    "title": "El Atlas subnacional de los ODS en Bolivia",
    "summary": "El Atlas de los Objetivos de Desarrollo Sostenible en Bolivia mide cuánto ha avanzado cada municipio y autonomía indígena hacia los objetivos entre los censos de 2012 y 2024, con un índice para cada objetivo, un índice general y los indicadores que los componen.",
@@ -1230,6 +1575,25 @@
    "imageAlt": "Los 343 municipios y autonomías indígenas de Bolivia sombreados según el Índice de Desarrollo Sostenible hacia 2024, del rosa (bajo) al turquesa (alto), sobre una ilustración del Salar de Uyuni de noche",
    "team": "SDSN Bolivia (Universidad Privada Boliviana): Lykke E. Andersen, Fabiana Argandoña y el equipo técnico de SDSN Bolivia",
    "status": "Atlas 2026 (2012–2024) publicado; sus datos municipales están en el observatorio",
+   "links": [
+    {
+     "label": "Visitar el Atlas"
+    }
+   ]
+  },
+  "ntl4bolivia": {
+   "title": "NTL4Bolivia: el Atlas Subnacional de Luces Nocturnas de Bolivia",
+   "summary": "La luz nocturna de cada municipio y territorio indígena de Bolivia, cada año desde 1992 y cada mes desde abril de 1992, con muchos estadísticos de su nivel y de su desigualdad, dos series satelitales, cada una original y rearmonizada, y una evaluación común de cuál usar para qué.",
+   "description": "NTL4Bolivia es un conjunto de seis bases de datos municipales de luces nocturnas para los 343 municipios y territorios indígenas de Bolivia, sobre el mapa municipal de 2025 de SDSN Bolivia, el mapa del Atlas de los ODS 2026. Cuatro son anuales, cada año de 1992 a 2024, y dos mensuales, cada mes de abril de 1992 a diciembre de 2024. Toma las dos series mundiales de luces nocturnas disponibles para este periodo tal como las construyeron sus autores, la luz tipo VIIRS de Cheng et al. (2026) y la luz tipo DMSP de Chiovelli et al. (2026), cada una de las cuales une dos eras satelitales en una costura, y rearmoniza cada una para las unidades de Bolivia, enlazando la era anterior con la nueva unidad por unidad, con un intervalo del 95 %. Cada conjunto incluye muchos estadísticos zonales de la luz para cada municipio, departamento y el país: estadísticos de área como la media simple, estadísticos de población ponderados por dónde vive la gente en 2024, como la media ponderada por población, e indicadores de cuán desigual es la luz dentro de cada municipio. Una evaluación común dice qué estadístico usar para qué, y aplicaciones de Earth Engine grafican la luz alrededor de cualquier lugar, año por año, mes a mes y, con Black Marble de la NASA, noche a noche. El observatorio publica los seis conjuntos en map343 (ntl_viirs, ntl_viirs_rh, ntl_dmsp, ntl_dmsp_rh, ntl_viirs_m, ntl_viirs_m_rh), con los valores departamentales y nacionales propios de NTL4Bolivia, de modo que geo4bolivia los analiza como cualquier otro indicador.",
+   "tags": [
+    "luces nocturnas",
+    "teledetección",
+    "atlas",
+    "municipios"
+   ],
+   "imageAlt": "Los 343 municipios y territorios indígenas de Bolivia sombreados por su luz nocturna media en 2024, de rosa (tenue) a turquesa (brillante), sobre una ilustración de las luces de El Alto y La Paz en el Altiplano de noche, vistas desde lo alto",
+   "team": "Carlos Mendez (Universidad de Nagoya)",
+   "status": "Versión 2.2 publicada; sus seis conjuntos de datos están en el observatorio",
    "links": [
     {
      "label": "Visitar el Atlas"

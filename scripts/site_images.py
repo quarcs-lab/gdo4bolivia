@@ -475,24 +475,24 @@ def geometrics_card(geo, plt):
 
 
 def expdpy_card(geo, plt):
-    ntl = geo.load("ntl")
-    u = geo.units("map339")[["geo_id", "department_id"]]
+    ntl = geo.load("ntl_viirs", variables="ln_ntl_mean", years=range(2013, 2025))   # the VIIRS era
+    u = geo.units("map343")[["geo_id", "department_id"]]
     deps = geo.units("department").set_index("geo_id")["name"]
     d = ntl.merge(u, on="geo_id")
     fig = plt.figure(figsize=(16, 9))
     ax = fig.add_axes([0.06, 0.12, 0.56, 0.7])
     for _, s in d.groupby("geo_id"):
-        ax.plot(s["year"], s["ln_t400NTLpc"], color="#5fb7a6", alpha=0.12, lw=1)
-    means = d.groupby(["department_id", "year"])["ln_t400NTLpc"].mean().unstack(0)
+        ax.plot(s["year"], s["ln_ntl_mean"], color="#5fb7a6", alpha=0.12, lw=1)
+    means = d.groupby(["department_id", "year"])["ln_ntl_mean"].mean().unstack(0)
     cm = site_cmap()                                         # skip the darkest teals, unreadable on the background
     for k, col in enumerate(means.columns):
         ax.plot(means.index, means[col], color=cm(0.25 + 0.75 * k / 8), lw=3, label=deps[col])
     ax.legend(ncol=3, fontsize=10, frameon=False, labelcolor=TEXT, loc="lower right")
-    ax.set_xlabel("Year"); ax.set_ylabel("Log lights per capita (trend)")
-    ax.set_title(f"{d['geo_id'].nunique()} municipal trajectories and department means, 2012–2020", fontsize=16, color=TEXT)
+    ax.set_xlabel("Year"); ax.set_ylabel("Log mean light over land")
+    ax.set_title(f"{d['geo_id'].nunique()} municipal trajectories and department means, 2013–2024", fontsize=16, color=TEXT)
     for s in ax.spines.values(): s.set_color(EDGE)
-    x = d["ln_t400NTLpc"]
-    between = d.groupby("geo_id")["ln_t400NTLpc"].transform("mean")
+    x = d["ln_ntl_mean"]
+    between = d.groupby("geo_id")["ln_ntl_mean"].transform("mean")
     sd_b, sd_w = between.std(), (x - between).std()
     ax2 = fig.add_axes([0.7, 0.12, 0.26, 0.5])
     ax2.bar(["between", "within"], [sd_b, sd_w], color=[ROSE, TURQUOISE], width=0.6)
@@ -577,15 +577,13 @@ def notebook_cards(geo, plt) -> None:
                 .merge(units[["geo_id", "department_id"]], on="geo_id").to_crs(crs))
     W24 = weights.KNN.from_dataframe(all24, k=6)
     W24.transform = "r"
-    # the units with night-time lights (the 339 of the 2015 map, drawn on it), poverty in 2012, for the
-    # notebooks that use lights
+    # the units with some night-time light in 2013 (NTL4Bolivia, map343), standing for ~2012 as in the
+    # notebooks that use lights, and poverty of ~2012
     mpi = geo.load("sdg01", variables="sdg1_2_mpi", years=2012)
-    ntl = geo.load("ntl", variables="ln_t400NTLpc", years=2012)
-    gdf = (geo.boundaries("map339")[["geo_id", "geometry"]]
-              .merge(mpi, on="geo_id").merge(ntl[["geo_id", "ln_t400NTLpc"]], on="geo_id")
-              .merge(geo.units("map339")[["geo_id", "department_id"]], on="geo_id").to_crs(crs).reset_index(drop=True))
-    W = weights.KNN.from_dataframe(gdf, k=6)
-    W.transform = "r"
+    ntl = geo.load("ntl_viirs", variables="ln_ntl_mean", years=2013).dropna(subset=["ln_ntl_mean"])
+    gdf = (geo.boundaries("map343")[["geo_id", "geometry"]]
+              .merge(mpi, on="geo_id").merge(ntl[["geo_id", "ln_ntl_mean"]], on="geo_id")
+              .merge(units[["geo_id", "department_id"]], on="geo_id").to_crs(crs).reset_index(drop=True))
     quad = {1: "High-high", 2: "Low-high", 3: "Low-low", 4: "High-low"}
     tools = IMG / "tools"
     n_all, n_ntl = len(all24), len(gdf)
@@ -610,14 +608,14 @@ def notebook_cards(geo, plt) -> None:
     save_fig(fig, tools / "geo4bolivia-quickstart.webp")
 
     # eda: lights and poverty
-    x, y = gdf["ln_t400NTLpc"].to_numpy(), gdf["sdg1_2_mpi"].to_numpy()
+    x, y = gdf["ln_ntl_mean"].to_numpy(), gdf["sdg1_2_mpi"].to_numpy()
     fig = plt.figure(figsize=(16, 9)); ax = scatter_axes(fig, (0.08, 0.13, 0.5, 0.72))
     ax.scatter(x, y, s=46, color=TURQUOISE, alpha=0.6, edgecolor="none")
     b, a = np.polyfit(x, y, 1); xs = np.linspace(x.min(), x.max(), 50)
     ax.plot(xs, a + b * xs, color=FLAMINGO, linewidth=3)
-    ax.set_xlabel("Log night-time lights per capita (trend)", fontsize=16)
-    ax.set_ylabel("Multidimensional Poverty Index", fontsize=16)
-    card_text(fig, "Lights and poverty, 2012", f"Brighter municipalities are less poor:\n{n_ntl} municipalities, r = {np.corrcoef(x, y)[0, 1]:.2f}",
+    ax.set_xlabel("Log mean night-time light over land, 2013", fontsize=16)
+    ax.set_ylabel("Multidimensional Poverty Index, ~2012", fontsize=16)
+    card_text(fig, "Lights and poverty, ~2012", f"Brighter municipalities are less poor:\n{n_ntl} municipalities, r = {np.corrcoef(x, y)[0, 1]:.2f}",
               x=0.64)
     save_fig(fig, tools / "eda.webp")
 
@@ -653,28 +651,31 @@ def notebook_cards(geo, plt) -> None:
     save_fig(fig, tools / "esda-inequality.webp")
 
     # esda_heterogeneity: significant local slopes of the package's multiscale GWR (standardized variables)
-    mg = geo.mgwr(pd.DataFrame(gdf.drop(columns="geometry")), "sdg1_2_mpi", "ln_t400NTLpc", map="map339")
+    mg = geo.mgwr(pd.DataFrame(gdf.drop(columns="geometry")), "sdg1_2_mpi", "ln_ntl_mean", year=2012)
     local = mg.df.set_index("geo_id")
-    gdf["slope"] = gdf["geo_id"].map(local["ln_t400NTLpc_coef"])
-    sig = gdf["geo_id"].map(local["ln_t400NTLpc_significant"]).fillna(False).to_numpy(dtype=bool)
-    bw = mg.bw["ln_t400NTLpc"]
+    gdf["slope"] = gdf["geo_id"].map(local["ln_ntl_mean_coef"])
+    sig = gdf["geo_id"].map(local["ln_ntl_mean_significant"]).fillna(False).to_numpy(dtype=bool)
+    bw = mg.bw["ln_ntl_mean"]
     fj = mapclassify.FisherJenks(gdf.loc[sig, "slope"], k=5)
     cm = site_cmap(5).reversed()
     fig = plt.figure(figsize=(16, 9)); ax = map_axes(fig)
     gdf[~sig].plot(ax=ax, color=EDGE, edgecolor=BG, linewidth=0.25)
     gdf[sig].assign(_c=fj.yb).plot(column="_c", cmap=cm, ax=ax, edgecolor=BG, linewidth=0.25)
     deps.boundary.plot(ax=ax, color=SALT, linewidth=0.8, alpha=0.7); ax.set_axis_off()
-    card_text(fig, "Where lights track poverty", f"Local MGWR slope of poverty on night-time\nlights, 2012 (standardized, bandwidth {int(bw)},\nsignificant at 5%)")
+    card_text(fig, "Where lights track poverty", f"Local MGWR slope of poverty on night-time\nlights, ~2012 (standardized, bandwidth {int(bw)},\nsignificant at 5%)")
     lo = [gdf.loc[sig, "slope"].min(), *fj.bins[:-1]]
     swatches(fig, [(f"{a:.2f} to {b:.2f}", c) for a, b, c in zip(lo, fj.bins, cm.colors)] + [("Not significant", EDGE)], y=0.4)
     save_fig(fig, tools / "esda-heterogeneity.webp")
 
     # eda_esda: bivariate LISA, own poverty vs neighbours' lights (p < 0.10)
-    bv = Moran_Local_BV(gdf["sdg1_2_mpi"].values, gdf["ln_t400NTLpc"].values, W, permutations=999, seed=12345)
-    gdf["lisa_bv"] = np.where(bv.p_sim < 0.10, pd.Series(bv.q).map(quad), "Not significant")
+    w_lit = geo.weights(pd.DataFrame(gdf[["geo_id"]]), method="knn", k=6)   # the notebook's weights
+    d = gdf.set_index("geo_id").loc[w_lit.id_order]
+    bv = Moran_Local_BV(d["sdg1_2_mpi"].values, d["ln_ntl_mean"].values, w_lit, permutations=999, seed=12345)
+    gdf["lisa_bv"] = gdf["geo_id"].map(pd.Series(np.where(bv.p_sim < 0.10, pd.Series(bv.q).map(quad), "Not significant"),
+                                                  index=w_lit.id_order))
     fig = plt.figure(figsize=(16, 9)); ax = map_axes(fig)
     lisa_map(ax, gdf, "lisa_bv", deps)
-    card_text(fig, "Poverty and the lights\nnext door", "Bivariate LISA: own poverty against\nneighbours' night-time lights, p < 0.10")
+    card_text(fig, "Poverty and the lights\nnext door", "Bivariate LISA: own poverty against\nneighbours' lights, ~2012, p < 0.10")
     swatches(fig, [(f"{k} ({(gdf['lisa_bv'] == k).sum()})", c) for k, c in LISA_COLORS.items()])
     save_fig(fig, tools / "eda-esda.webp")
 
@@ -682,11 +683,14 @@ def notebook_cards(geo, plt) -> None:
     from sklearn.metrics import r2_score
     from sklearn.model_selection import KFold, cross_val_predict
     from xgboost import XGBRegressor
-    df = (gdf[["geo_id", "sdg1_2_mpi", "ln_t400NTLpc"]]
-          .merge(geo.load("pop", years=2012)[["geo_id", "pop"]], on="geo_id"))
+    # the notebook's sample: the 339 units of the 2015 map (embeddings, population), lights in levels of 2013
     emb = geo.load("emb", years=2017).set_index("geo_id")
+    df = (mpi[["geo_id", "sdg1_2_mpi"]]
+          .merge(geo.load("ntl_viirs", variables="ntl_mean", years=2013)[["geo_id", "ntl_mean"]], on="geo_id")
+          .merge(geo.load("pop", years=2012)[["geo_id", "pop"]], on="geo_id"))
+    df = df[df["geo_id"].isin(emb.index)].sort_values("geo_id").reset_index(drop=True)
     dims = [f"A{i:02d}_pw" for i in range(64)]   # the population-weighted dimensions
-    X = np.column_stack([emb.loc[df["geo_id"], dims].to_numpy(), df["ln_t400NTLpc"], np.log(df["pop"])])
+    X = np.column_stack([emb.loc[df["geo_id"], dims].to_numpy(), df["ntl_mean"], np.log(df["pop"])])
     yv = df["sdg1_2_mpi"].to_numpy()
     model = XGBRegressor(n_estimators=400, learning_rate=0.03, max_depth=4, min_child_weight=3, subsample=0.8,
                          colsample_bytree=0.8, reg_lambda=1.0, random_state=42, n_jobs=4, verbosity=0)
@@ -714,6 +718,24 @@ def notebook_cards(geo, plt) -> None:
     card_text(fig, "Catching up, 2012–2024", f"Units that started lower gained more:\n{len(ids)} municipalities, r = {np.corrcoef(x, y)[0, 1]:.2f};\n"
               f"the index rose in {(y > 0).sum()} of them", 'geo.load("sdg")', x=0.64)
     save_fig(fig, tools / "sdg-dynamics.webp")
+
+    # ntl_atlas: Bolivia's published mean light every month of the VIIRS era, with the step of January 2017
+    bol = geo.load("ntl_viirs_m", scale="country", variables="ntl_mean", periods=("2012-04", "2024-12"))
+    bol["date"] = pd.to_datetime(bol[["year", "month"]].assign(day=1))
+    fig = plt.figure(figsize=(16, 9)); ax = scatter_axes(fig, (0.08, 0.13, 0.5, 0.72))
+    first = bol["year"].eq(2012)                             # the source's first VIIRS months (flag_viirs_2012)
+    ax.plot(bol["date"], bol["ntl_mean"], color=TURQUOISE, linewidth=2.2)
+    ax.plot(bol.loc[first, "date"], bol.loc[first, "ntl_mean"], color=MUTED, linewidth=2.2)
+    dec = bol[bol["month"].eq(12)]
+    ax.scatter(dec["date"], dec["ntl_mean"], s=70, color=FLAMINGO, zorder=3, edgecolor="none")
+    ax.axvline(pd.Timestamp("2017-01-01"), color=SAND, linestyle="--", linewidth=1.5)
+    ax.annotate("input changed,\nJanuary 2017", (pd.Timestamp("2017-03-01"), bol["ntl_mean"].min()),
+                color=SAND, fontsize=13, va="bottom")
+    ax.set_xlabel("Month", fontsize=16); ax.set_ylabel("Mean light over land (nW/cm²/sr)", fontsize=16)
+    change = np.log(bol.set_index("date")["ntl_mean"]).loc[["2013-12-01", "2024-12-01"]].diff().iloc[-1]
+    card_text(fig, "Bolivia, month by month", f"Mean night-time light over land, April 2012\nto December 2024; Decembers in rose:\n"
+              f"+{change:.2f} log points, Dec 2013 to Dec 2024", 'geo.load("ntl_viirs_m")', x=0.64)
+    save_fig(fig, tools / "ntl-atlas.webp")
 
 
 # --- pillars -------------------------------------------------------------------------------
@@ -743,7 +765,8 @@ def pillars() -> None:
     mun = geo.boundaries("map343")
     outline_geom = country()
     mpi = mun.merge(geo.load("sdg01", variables="sdg1_2_mpi", years=2024), on="geo_id")
-    ntl = mun.merge(geo.load("ntl", years=2020), on="geo_id")
+    ntl = mun.merge(geo.load("ntl_viirs", variables="ln_ntl_mean", years=2024), on="geo_id")
+    ntl["ln_ntl_mean"] = ntl["ln_ntl_mean"].fillna(ntl["ln_ntl_mean"].min())   # unlit units: the dimmest
 
     # Indicators: three stacked layers (imagery, a choropleth, night lights)
     fig = plt.figure(figsize=(12, 8)); backdrop(fig)
@@ -759,7 +782,7 @@ def pillars() -> None:
     cls = mapclassify.Quantiles(mpi["sdg1_2_mpi"], k=8).yb
     cm = site_cmap(8)
     pts = ntl.geometry.representative_point()
-    v = ntl["ln_t400NTLpc"].to_numpy(); s = np.clip((v - np.percentile(v, 5)) / (np.ptp(v) + 1e-9), 0.02, 1)
+    v = ntl["ln_ntl_mean"].to_numpy(); s = np.clip((v - np.percentile(v, 5)) / (np.ptp(v) + 1e-9), 0.02, 1)
     layers = [("lights", -2 * GAP), ("choropleth", -GAP), ("imagery", 0.0)]
     for layer, dy in layers:
         edge = skew(outline_geom, dy)
@@ -803,8 +826,8 @@ def pillars() -> None:
     import mapclassify
     mpi.assign(_c=mapclassify.Quantiles(mpi["sdg1_2_mpi"], k=8).yb).plot(column="_c", cmap=site_cmap(8).reversed(),
                                                                        ax=ax, edgecolor=SURFACE, linewidth=0.2)
-    d = geo.load("ntl").merge(geo.units("map339")[["geo_id", "department_id"]], on="geo_id")
-    series = d.groupby(["year"])["ln_t400NTLpc"].quantile([0.25, 0.5, 0.75]).unstack()
+    d = geo.load("ntl_viirs", variables="ln_ntl_mean", years=range(2013, 2025))
+    series = d.groupby(["year"])["ln_ntl_mean"].quantile([0.25, 0.5, 0.75]).unstack()
     for k, (y0, title) in enumerate([(0.66, "lines"), (0.43, "bars"), (0.2, "density")]):
         a = fig.add_axes([0.62, y0, 0.28, 0.18]); a.set_facecolor(RAISED)
         for s in a.spines.values(): s.set_color(EDGE)
@@ -834,7 +857,7 @@ def pillars() -> None:
         for j in nbrs:
             if i < j:
                 ax.plot(*zip(coords[i], coords[j]), color="#2f8f86", lw=0.6, alpha=0.5, zorder=2)
-    v = ntl["ln_t400NTLpc"].to_numpy(); s = (v - v.min()) / np.ptp(v)
+    v = ntl["ln_ntl_mean"].to_numpy(); s = (v - v.min()) / np.ptp(v)
     for k, a in [(500, 0.04), (160, 0.12), (24, 0.9)]:
         ax.scatter(coords[:, 0], coords[:, 1], s=k * s ** 3 + 4, color="#f4d08a", alpha=a, lw=0, zorder=3)
     ax.set_aspect(1 / math.cos(math.radians(16.5)))

@@ -2,7 +2,10 @@
 // (assets/data/<dataset>.json, written by site/build.mjs from data/) on the units of its scale
 // (assets/data/<scale>.geojson, written by scripts/web_boundaries.py), in five Fisher-Jenks classes
 // over the keyless basemap of project.yaml's `site` block. When a variable has two or more years,
-// "Change" maps its difference between the first and the last, in classes split at zero.
+// "Change" maps its difference between the first and the last (or the two periods of geo:map `panels`,
+// which never straddle a break in the series), in classes split at zero. Monthly data ("2024-12") get a
+// Year and a Month select. Very skewed variables that are never negative (or geo:map `classify: "log"`)
+// are classified on logs, zeros in the lowest class.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import { MAP_VIEW } from './content.js';
@@ -114,6 +117,10 @@ const useMapData = (dataset, lang) => {
   return state;
 };
 
+// A monthly period, "2024-12", as "Dec 2024" in the page's language
+const monthName = (m, lang) => new Date(Date.UTC(2000, Number(m) - 1, 1)).toLocaleDateString(lang, { month: 'short', timeZone: 'UTC' });
+const periodText = (p, lang) => (/^\d{4}-\d{2}$/.test(String(p)) ? `${monthName(p.slice(5), lang)} ${p.slice(0, 4)}` : String(p));
+
 const Select = ({ id, label, value, onChange, options, disabled }) => (
   <label htmlFor={id} className="flex flex-col gap-1 text-xs font-semibold uppercase tracking-wider text-salt-400 min-w-0">
     {label}
@@ -138,13 +145,27 @@ export default function IndicatorMap({ datasets, id = 'map' }) {
   const variable = data && (data.variables.find((v) => v.name === choice.variable)
     || data.variables.find((v) => v.name === data.default?.variable) || data.variables[0]);
   const years = variable ? Object.keys(variable.years).sort() : [];
-  const first = years[0], last = years[years.length - 1];
-  const changeLabel = t('Change {first}→{last}', { first, last });
+  const monthly = data?.freq === 'monthly';
+  // "Change" compares the dataset's two panels when the variable has both (they stay within one era of a
+  // series with breaks), else its first and last period
+  const panels = (data?.default?.panels || []).map(String);
+  const [first, last] = panels.length === 2 && panels.every((p) => years.includes(p)) ? panels : [years[0], years[years.length - 1]];
+  const changeLabel = t('Change {first}→{last}', { first: periodText(first, lang), last: periodText(last, lang) });
   const year = choice.year === CHANGE && years.length > 1 ? CHANGE
     : years.includes(String(choice.year)) ? String(choice.year)
-      : years.includes(String(data?.default?.year)) && variable?.name === data?.default?.variable ? String(data.default.year) : last;
+      : years.includes(String(data?.default?.year)) && variable?.name === data?.default?.variable ? String(data.default.year) : years[years.length - 1];
   const isChange = year === CHANGE;
-  const yearText = isChange ? t('between {first} and {last}', { first, last }) : year;
+  const yearText = isChange ? t('between {first} and {last}', { first: periodText(first, lang), last: periodText(last, lang) }) : periodText(year, lang);
+  // Monthly data: a Year select (with "Change") and a Month select of the year's months
+  const calendarYears = monthly ? [...new Set(years.map((p) => p.slice(0, 4)))] : [];
+  const monthsOf = (y) => years.filter((p) => p.startsWith(`${y}-`));
+  const pickYear = (y) => {
+    if (y === CHANGE) return setChoice((c) => ({ ...c, year: CHANGE }));
+    const inYear = monthsOf(y);
+    const month = !isChange && year ? year.slice(5) : null;
+    return setChoice((c) => ({ ...c, year: inYear.find((p) => p.slice(5) === month) || inYear[inYear.length - 1] }));
+  };
+  const logClasses = data?.default?.classify === 'log' && variable?.name === data?.default?.variable;
 
   // Values by geo_id, classes and legend for the chosen variable and year (or change)
   const view = useMemo(() => {
@@ -166,18 +187,22 @@ export default function IndicatorMap({ datasets, id = 'map' }) {
         missing: data.units.length - present.length, skewed: false, change: true,
         rises: present.filter((v) => v > 0).length, falls: present.filter((v) => v < 0).length };
     }
-    const positive = present.every((v) => v > 0);
     const sorted = [...present].sort((a, b) => a - b);
-    const skewed = positive && sorted[sorted.length - 1] / sorted[Math.floor(sorted.length / 2)] > 20;
-    const scale = skewed ? Math.log : (v) => v;   // classify very skewed positive values (e.g. density) on logs
-    const breaks = jenks(present.map(scale), Math.min(N_CLASSES, new Set(present).size)).map((b) => (skewed ? Math.exp(b) : b));
+    // classify very skewed values that are never negative (e.g. density, light) on logs: the classes are
+    // natural breaks of the logs of the positive values, and zeros fall in the lowest class
+    const positives = sorted.filter((v) => v > 0);
+    const skewed = sorted[0] >= 0 && positives.length > N_CLASSES
+      && (logClasses || positives[positives.length - 1] / positives[Math.floor(positives.length / 2)] > 20);
+    const breaks = skewed
+      ? jenks(positives.map(Math.log), Math.min(N_CLASSES, new Set(positives).size)).map(Math.exp)
+      : jenks(present, Math.min(N_CLASSES, new Set(present).size));
     const classOf = (v) => (v === null ? -1 : breaks.findIndex((b) => v <= b + Math.abs(b) * 1e-9 + 1e-12));
     const counts = breaks.map((_, i) => present.filter((v) => classOf(v) === i).length);
     const ranked = data.units.filter((u) => values[u] !== null).sort((a, b) => values[b] - values[a]);
     const colors = breaks.length === N_CLASSES ? PALETTE : ramp(COLORS.ramp || COLORS.classes, Math.max(breaks.length, 2));
     const lows = breaks.map((_, i) => (i === 0 ? sorted[0] : breaks[i - 1]));
     return { values, breaks, lows, counts, classOf, colors, ranked, min: sorted[0], max: sorted[sorted.length - 1], missing: data.units.length - present.length, skewed };
-  }, [data, variable, year, isChange, first, last]);
+  }, [data, variable, year, isChange, first, last, logClasses]);
   current.current = { view, variable, year, yearText };
 
   // Create the map once the boundaries are in
@@ -228,15 +253,22 @@ export default function IndicatorMap({ datasets, id = 'map' }) {
 
   return (
     <div>
-      <div className={`grid grid-cols-1 gap-3 mb-4 ${datasets.length > 1 ? 'sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_8rem]' : 'sm:grid-cols-[minmax(0,1fr)_8rem]'}`}>
+      <div className={`grid grid-cols-1 gap-3 mb-4 ${datasets.length > 1 ? `sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_8rem${monthly ? '_8rem' : ''}]` : monthly ? 'sm:grid-cols-[minmax(0,1fr)_8rem_8rem]' : 'sm:grid-cols-[minmax(0,1fr)_8rem]'}`}>
         {datasets.length > 1 && <Select id={`${id}-dataset`} label={t('Dataset')} value={dataset} onChange={(d) => { setDataset(d); setChoice({ variable: null, year: null }); }} options={datasets.map((d) => [d, d])} />}
         <Select id={`${id}-variable`} label={t('Variable')} value={variable?.name || ''} onChange={(v) => setChoice({ variable: v, year: null })}
                 options={(data?.variables || []).map((v) => [v.name, `${v.title} (${v.name})`])} disabled={!data} />
-        <Select id={`${id}-year`} label={t('Year')} value={year || ''} onChange={pick('year')}
-                options={[...years.map((y) => [y, y]), ...(years.length > 1 ? [[CHANGE, changeLabel]] : [])]} disabled={years.length < 2} />
+        {monthly ? <>
+          <Select id={`${id}-year`} label={t('Year')} value={isChange ? CHANGE : (year || '').slice(0, 4)} onChange={pickYear}
+                  options={[...calendarYears.map((y) => [y, y]), ...(years.length > 1 ? [[CHANGE, changeLabel]] : [])]} disabled={years.length < 2} />
+          <Select id={`${id}-month`} label={t('Month')} value={isChange ? '' : year || ''} onChange={pick('year')}
+                  options={isChange ? [['', '–']] : monthsOf((year || '').slice(0, 4)).map((p) => [p, monthName(p.slice(5), lang)])} disabled={isChange} />
+        </> : (
+          <Select id={`${id}-year`} label={t('Year')} value={year || ''} onChange={pick('year')}
+                  options={[...years.map((y) => [y, y]), ...(years.length > 1 ? [[CHANGE, changeLabel]] : [])]} disabled={years.length < 2} />
+        )}
       </div>
       <div className="relative rounded-xl overflow-hidden border border-white/10 bg-lagoon-900">
-        <div ref={el} role="region" aria-label={variable ? (isChange ? t('Interactive map of the change in {v} {when} by municipality', { v: variable.title, when: yearText }) : t('Interactive map of {v} in {year} by municipality', { v: variable.title, year })) : t('Interactive map')}
+        <div ref={el} role="region" aria-label={variable ? (isChange ? t('Interactive map of the change in {v} {when} by municipality', { v: variable.title, when: yearText }) : t('Interactive map of {v} in {year} by municipality', { v: variable.title, year: yearText })) : t('Interactive map')}
              aria-describedby={`${id}-summary`} className="h-[420px] sm:h-[520px] w-full" />
         {state.status !== 'ready' && (
           <p className="absolute inset-0 flex items-center justify-center text-sm text-salt-400 p-6 text-center" role={state.status === 'error' ? 'alert' : 'status'}>
@@ -250,7 +282,7 @@ export default function IndicatorMap({ datasets, id = 'map' }) {
             <p id={`${id}-summary`} className="text-salt-300 mb-3">
               {view.change
                 ? t('Change in {v} {when}: {min} to {max} across {n} municipalities; it rose in {rises} and fell in {falls}', { v: `${variable.title}${unit}`, when: yearText, min: signed(view.min), max: signed(view.max), n: data.units.length - view.missing, rises: view.rises, falls: view.falls })
-                : t('{v}, {year}: {min} to {max} across {n} municipalities', { v: `${variable.title}${unit}`, year, min: fmt(view.min), max: fmt(view.max), n: data.units.length - view.missing })}
+                : t('{v}, {year}: {min} to {max} across {n} municipalities', { v: `${variable.title}${unit}`, year: yearText, min: fmt(view.min), max: fmt(view.max), n: data.units.length - view.missing })}
               {view.missing > 0 && t(', {n} without data', { n: view.missing })}. {t('Hover over or tap a municipality for its value.')}
             </p>
             <ul className="space-y-1.5" aria-label={t('Legend')}>
@@ -266,7 +298,7 @@ export default function IndicatorMap({ datasets, id = 'map' }) {
                 </li>
               )}
             </ul>
-            <p className="text-xs text-salt-400 mt-3">{view.change ? t("Final minus initial value; Fisher–Jenks natural breaks within the falls (green) and within the rises (rose), so the classes split at zero. Whether a rise is progress depends on the variable.") : `${t('Fisher–Jenks natural breaks')}${view.skewed ? t(', computed on logs because the values are very skewed') : ''}.`} {t('Holes are salt flats and lakes outside any municipality.')}</p>
+            <p className="text-xs text-salt-400 mt-3">{view.change ? t("Final minus initial value; Fisher–Jenks natural breaks within the falls (green) and within the rises (rose), so the classes split at zero. Whether a rise is progress depends on the variable.") : `${t('Fisher–Jenks natural breaks')}${view.skewed ? (view.min === 0 ? t(', computed on the logs of the positive values because they are very skewed; zeros are in the lowest class') : t(', computed on logs because the values are very skewed')) : ''}.`} {t('Holes are salt flats and lakes outside any municipality.')}</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
             {[[t('Highest'), view.ranked.slice(0, 5)], [t('Lowest'), view.ranked.slice(-5).reverse()]].map(([label, list]) => (

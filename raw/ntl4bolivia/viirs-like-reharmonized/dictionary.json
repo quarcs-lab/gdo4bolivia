@@ -1,0 +1,4614 @@
+{
+ "dataset": "viirs-like-reharmonized",
+ "freq": "annual",
+ "panel": [
+  {
+   "v": "geo_id",
+   "g": "id",
+   "en": {
+    "name": "Unit key",
+    "plain": "The key of the municipality or indigenous territory (TIOC), BO-dd-pp-mm. Merge maps and other data on it.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Clave de la unidad",
+    "plain": "La clave del municipio o territorio indígena (TIOC), BO-dd-pp-mm. Una mapas y otros datos con ella.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "year",
+   "g": "id",
+   "en": {
+    "name": "Year",
+    "plain": "The calendar year of the light image.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Año",
+    "plain": "El año calendario de la imagen de luz.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "era",
+   "g": "id",
+   "en": {
+    "name": "Satellite era",
+    "plain": "Which of the two satellite eras the value comes from. The eras come from different satellites: a change across the seam mixes growth with the change of source.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Era satelital",
+    "plain": "De cuál de las dos eras satelitales viene el valor. Las eras vienen de satélites distintos: un cambio a través de la costura mezcla crecimiento con el cambio de fuente.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "viirs_phase",
+   "g": "id",
+   "en": {
+    "name": "Input phase",
+    "plain": "Which input the VIIRS-like series used: 0 the reconstruction, 1 VIIRS 2012–2016, 2 VIIRS from 2017, when the source changed its input (a step in January 2017).",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Fase del insumo",
+    "plain": "Qué insumo usó la serie VIIRS-like: 0 la reconstrucción, 1 VIIRS 2012–2016, 2 VIIRS desde 2017, cuando la fuente cambió su insumo (un salto en enero de 2017).",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "partial_year",
+   "g": "id",
+   "en": {
+    "name": "Partial year",
+    "plain": "1 in 1992 and 2012, whose images cover April to December only. Do not start or end a growth rate there.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Año parcial",
+    "plain": "1 en 1992 y 2012, cuyas imágenes cubren solo de abril a diciembre. No empiece ni termine una tasa de crecimiento ahí.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "n_px",
+   "g": "size",
+   "role": "value",
+   "stat": "n_px",
+   "en": {
+    "name": "Land pixels",
+    "plain": "The number of the unit's land pixels in the year: its pixels whose centre is in the unit, less permanent water of the year and salt flats. The weight of the plain mean in every aggregate.",
+    "caveat": "It changes when lakes grow or shrink (the water mask is of each year)."
+   },
+   "es": {
+    "name": "Píxeles de tierra",
+    "plain": "El número de píxeles de tierra de la unidad en el año: sus píxeles cuyo centro está en la unidad, menos el agua permanente del año y los salares. El peso de la media simple en todo agregado.",
+    "caveat": "Cambia cuando los lagos crecen o se reducen (la máscara de agua es la de cada año)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "size",
+    "scale": "log",
+    "unit": "count"
+   }
+  },
+  {
+   "v": "n_px_all",
+   "g": "size",
+   "role": "value",
+   "stat": "n_px_all",
+   "en": {
+    "name": "All pixels",
+    "plain": "The number of the unit's pixels, water and salt flats included: the pixels the population statistics weight.",
+    "caveat": "Small units have few pixels: their statistics move with a handful of pixels."
+   },
+   "es": {
+    "name": "Todos los píxeles",
+    "plain": "El número de píxeles de la unidad, con agua y salares: los píxeles que ponderan los estadísticos de población.",
+    "caveat": "Las unidades pequeñas tienen pocos píxeles: sus estadísticos se mueven con un puñado de píxeles."
+   },
+   "x": {
+    "family": "people",
+    "kind": "size",
+    "scale": "log",
+    "unit": "count"
+   }
+  },
+  {
+   "v": "pop_wp_2024",
+   "g": "size",
+   "role": "value",
+   "stat": "pop_wp_2024",
+   "en": {
+    "name": "People (WorldPop 2024)",
+    "plain": "The people WorldPop places in the unit's pixels in 2024, the same in every year: the weight of the population statistics.",
+    "caveat": "A modelled count, fixed at 2024: not the census."
+   },
+   "es": {
+    "name": "Personas (WorldPop 2024)",
+    "plain": "Las personas que WorldPop ubica en los píxeles de la unidad en 2024, las mismas en todos los años: el peso de los estadísticos de población.",
+    "caveat": "Un conteo modelado, fijo en 2024: no es el censo."
+   },
+   "x": {
+    "family": "people",
+    "kind": "size",
+    "scale": "log",
+    "unit": "persons"
+   }
+  },
+  {
+   "v": "ntl_mean_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_mean",
+   "en": {
+    "name": "Mean light over land",
+    "plain": "The plain mean of the light over the unit's land pixels: each pixel whose centre is in the unit counts once, a dark pixel as 0; permanent water of the year and salt flats are left out.",
+    "caveat": "The two satellite eras do not match: read change within one era only."
+   },
+   "es": {
+    "name": "Luz media sobre tierra",
+    "plain": "La media simple de la luz sobre los píxeles de tierra de la unidad: cada píxel cuyo centro está en la unidad cuenta una vez, un píxel oscuro como 0; se excluyen el agua permanente del año y los salares.",
+    "caveat": "Las dos eras satelitales no coinciden: lea el cambio solo dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_sum_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_sum",
+   "en": {
+    "name": "Total light",
+    "plain": "All the light of the unit's land pixels, summed (the plain mean × the land pixels). It adds up across units to departments and the country.",
+    "caveat": "Includes light from gas flares, mines and roads: lights are a proxy for activity, not GDP. Read change within one era only."
+   },
+   "es": {
+    "name": "Luz total",
+    "plain": "Toda la luz de los píxeles de tierra de la unidad, sumada (la media simple × los píxeles de tierra). Se suma entre unidades para obtener departamentos y el país.",
+    "caveat": "Incluye la luz de quemas de gas, minas y carreteras: las luces aproximan la actividad, no son el PIB. Lea el cambio solo dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "sum"
+   }
+  },
+  {
+   "v": "ntl_min_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_min",
+   "en": {
+    "name": "Darkest land pixel (minimum)",
+    "plain": "The light of the unit's darkest land pixel (a dark pixel is 0).",
+    "caveat": "Most land pixels are dark, so it is 0 in most units: it says little."
+   },
+   "es": {
+    "name": "Píxel de tierra más oscuro (mínimo)",
+    "plain": "La luz del píxel de tierra más oscuro de la unidad (un píxel oscuro es 0).",
+    "caveat": "La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_p10_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_p10",
+   "en": {
+    "name": "10th percentile of land pixels",
+    "plain": "The 10th percentile of the light of the unit's land pixels: 10 % of its land pixels are at or below it (an observed pixel value; dark pixels count as 0).",
+    "caveat": "Most land pixels are dark, so it is 0 in most units: it says little."
+   },
+   "es": {
+    "name": "Percentil 10 de los píxeles de tierra",
+    "plain": "El percentil 10 de la luz de los píxeles de tierra de la unidad: el 10 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0).",
+    "caveat": "La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_p25_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_p25",
+   "en": {
+    "name": "25th percentile of land pixels",
+    "plain": "The 25th percentile of the light of the unit's land pixels: 25 % of its land pixels are at or below it (an observed pixel value; dark pixels count as 0).",
+    "caveat": "Most land pixels are dark, so it is 0 in most units: it says little."
+   },
+   "es": {
+    "name": "Percentil 25 de los píxeles de tierra",
+    "plain": "El percentil 25 de la luz de los píxeles de tierra de la unidad: el 25 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0).",
+    "caveat": "La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_p50_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_p50",
+   "en": {
+    "name": "Median land pixel",
+    "plain": "The 50th percentile of the light of the unit's land pixels: 50 % of its land pixels are at or below it (an observed pixel value; dark pixels count as 0).",
+    "caveat": "Most land pixels are dark, so it is 0 in most units: it says little."
+   },
+   "es": {
+    "name": "Píxel de tierra mediano",
+    "plain": "El percentil 50 de la luz de los píxeles de tierra de la unidad: el 50 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0).",
+    "caveat": "La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_p75_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_p75",
+   "en": {
+    "name": "75th percentile of land pixels",
+    "plain": "The 75th percentile of the light of the unit's land pixels: 75 % of its land pixels are at or below it (an observed pixel value; dark pixels count as 0).",
+    "caveat": "Most land pixels are dark, so it is 0 in most units: it says little."
+   },
+   "es": {
+    "name": "Percentil 75 de los píxeles de tierra",
+    "plain": "El percentil 75 de la luz de los píxeles de tierra de la unidad: el 75 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0).",
+    "caveat": "La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_p90_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_p90",
+   "en": {
+    "name": "90th percentile of land pixels",
+    "plain": "The 90th percentile of the light of the unit's land pixels: 90 % of its land pixels are at or below it (an observed pixel value; dark pixels count as 0).",
+    "caveat": "Most land pixels are dark, so it is 0 in most units: it says little."
+   },
+   "es": {
+    "name": "Percentil 90 de los píxeles de tierra",
+    "plain": "El percentil 90 de la luz de los píxeles de tierra de la unidad: el 90 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0).",
+    "caveat": "La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_p99_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_p99",
+   "en": {
+    "name": "99th percentile of land pixels",
+    "plain": "The 99th percentile of the light of the unit's land pixels: 99 % of its land pixels are at or below it (an observed pixel value; dark pixels count as 0).",
+    "caveat": "Its upper tail jumps at the seam, in the reharmonized datasets too (DATA_GUIDE §8.8). Read change within one era only."
+   },
+   "es": {
+    "name": "Percentil 99 de los píxeles de tierra",
+    "plain": "El percentil 99 de la luz de los píxeles de tierra de la unidad: el 99 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0).",
+    "caveat": "Su cola superior salta en la costura, también en los conjuntos rearmonizados (DATA_GUIDE §8.8). Lea el cambio solo dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_max_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_max",
+   "en": {
+    "name": "Brightest land pixel (maximum)",
+    "plain": "The light of the unit's brightest land pixel: its brightest place, often a town centre, a mine or a gas flare.",
+    "caveat": "Its upper tail jumps at the seam, in the reharmonized datasets too (DATA_GUIDE §8.8). Read change within one era only."
+   },
+   "es": {
+    "name": "Píxel de tierra más brillante (máximo)",
+    "plain": "La luz del píxel de tierra más brillante de la unidad: su lugar más brillante, a menudo el centro de un pueblo, una mina o una quema de gas.",
+    "caveat": "Su cola superior salta en la costura, también en los conjuntos rearmonizados (DATA_GUIDE §8.8). Lea el cambio solo dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_pc_census_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_pc_census",
+   "en": {
+    "name": "Light per person (census)",
+    "plain": "Total light divided by the census population of the year (interpolated between the 1992, 2001, 2012 and 2024 censuses).",
+    "caveat": "Not a brightness: light per person. Gas fields and mines can make it extreme."
+   },
+   "es": {
+    "name": "Luz por persona (censo)",
+    "plain": "Luz total dividida por la población censal del año (interpolada entre los censos de 1992, 2001, 2012 y 2024).",
+    "caveat": "No es un brillo: es luz por persona. Los campos de gas y las minas pueden volverla extrema."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "pc"
+   }
+  },
+  {
+   "v": "ntl_sd_rh",
+   "g": "spread",
+   "role": "value",
+   "stat": "ntl_sd",
+   "en": {
+    "name": "Spread of land pixels (SD)",
+    "plain": "The standard deviation of the light of the unit's land pixels: how unequal the light is across its land.",
+    "caveat": "It grows with the level: compare it with the mean, or use the CV. Its upper tail jumps at the seam (DATA_GUIDE §8.8)."
+   },
+   "es": {
+    "name": "Dispersión de los píxeles (DE)",
+    "plain": "La desviación estándar de la luz de los píxeles de tierra de la unidad: qué tan desigual es la luz en su territorio.",
+    "caveat": "Crece con el nivel: compárela con la media, o use el CV. Su cola superior salta en la costura (DATA_GUIDE §8.8)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "spread",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_cv_rh",
+   "g": "spread",
+   "role": "value",
+   "stat": "ntl_cv",
+   "en": {
+    "name": "Coefficient of variation",
+    "plain": "The coefficient of variation: the standard deviation over the mean of the land pixels. Unitless; blank where the unit is all dark.",
+    "caveat": "A link rescales light, not shape: in a reharmonized dataset it is computed on the dataset's own image, and equals the original's where the link is one factor per unit. A change of satellite changes it: compare it within one era, in the reharmonized datasets too."
+   },
+   "es": {
+    "name": "Coeficiente de variación",
+    "plain": "El coeficiente de variación: la desviación estándar sobre la media de los píxeles de tierra. Sin unidades; en blanco donde la unidad es toda oscura.",
+    "caveat": "Un enlace reescala la luz, no la forma: en un conjunto rearmonizado se calcula sobre la imagen del propio conjunto, e iguala al original donde el enlace es un factor por unidad. Un cambio de satélite sí lo cambia: compárelo dentro de una era, también en los conjuntos rearmonizados."
+   },
+   "x": {
+    "family": "area",
+    "kind": "spread",
+    "scale": "log",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_gini_rh",
+   "g": "spread",
+   "role": "value",
+   "stat": "ntl_gini",
+   "en": {
+    "name": "Concentration of light (Gini)",
+    "plain": "The Gini coefficient of the light of the unit's land pixels, dark ones included: 0 when every pixel is equally lit, near 1 when one pixel has all the light.",
+    "caveat": "Near 1 in most rural units, where a few lit pixels sit among dark land. A link does not change it, but a change of satellite does: compare it within one era, in the reharmonized datasets too."
+   },
+   "es": {
+    "name": "Concentración de la luz (Gini)",
+    "plain": "El coeficiente de Gini de la luz de los píxeles de tierra de la unidad, con los oscuros: 0 si todos los píxeles tienen la misma luz, cerca de 1 si un solo píxel tiene toda la luz.",
+    "caveat": "Cerca de 1 en la mayoría de las unidades rurales, donde unos pocos píxeles iluminados están entre tierra oscura. Un enlace no lo cambia, pero un cambio de satélite sí: compárelo dentro de una era, también en los conjuntos rearmonizados."
+   },
+   "x": {
+    "family": "area",
+    "kind": "spread",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_pw_rh",
+   "g": "people",
+   "role": "value",
+   "stat": "ntl_pw",
+   "en": {
+    "name": "Brightness where people live (PW mean)",
+    "plain": "The population-weighted mean of light: each pixel is weighted by the people WorldPop places in it in 2024, so it is the brightness at the average resident's home.",
+    "caveat": "The weight is where people lived in 2024, in every year: it cannot see migration. Read change within one era only."
+   },
+   "es": {
+    "name": "Brillo donde vive la gente (media PP)",
+    "plain": "La media de la luz ponderada por población: cada píxel pesa según las personas que WorldPop ubica en él en 2024, así que es el brillo en el hogar del residente promedio.",
+    "caveat": "La ponderación es dónde vivía la gente en 2024, en todos los años: no ve la migración. Lea el cambio solo dentro de una era."
+   },
+   "x": {
+    "family": "people",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_pw_p10_rh",
+   "g": "people",
+   "role": "value",
+   "stat": "ntl_pw_p10",
+   "en": {
+    "name": "Light of the 10th-percentile person",
+    "plain": "The light at the home of the unit's 10th-percentile resident: 10 % of its people (WorldPop 2024) live in pixels at or below it.",
+    "caveat": "Most people of rural units live in dark pixels, so it is often 0."
+   },
+   "es": {
+    "name": "Luz de la persona del percentil 10",
+    "plain": "La luz en el hogar del residente del percentil 10 de la unidad: el 10 % de su gente (WorldPop 2024) vive en píxeles con esa luz o menos.",
+    "caveat": "La mayoría de la gente de las unidades rurales vive en píxeles oscuros, así que a menudo vale 0."
+   },
+   "x": {
+    "family": "people",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_pw_p50_rh",
+   "g": "people",
+   "role": "value",
+   "stat": "ntl_pw_p50",
+   "en": {
+    "name": "Light of the median person",
+    "plain": "The light at the home of the unit's median resident: 50 % of its people (WorldPop 2024) live in pixels at or below it.",
+    "caveat": "Most people of rural units live in dark pixels, so it is often 0."
+   },
+   "es": {
+    "name": "Luz de la persona mediana",
+    "plain": "La luz en el hogar del residente mediana de la unidad: el 50 % de su gente (WorldPop 2024) vive en píxeles con esa luz o menos.",
+    "caveat": "La mayoría de la gente de las unidades rurales vive en píxeles oscuros, así que a menudo vale 0."
+   },
+   "x": {
+    "family": "people",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_pw_p90_rh",
+   "g": "people",
+   "role": "value",
+   "stat": "ntl_pw_p90",
+   "en": {
+    "name": "Light of the 90th-percentile person",
+    "plain": "The light at the home of the unit's 90th-percentile resident: 90 % of its people (WorldPop 2024) live in pixels at or below it.",
+    "caveat": "The weight is where people lived in 2024, in every year. Read change within one era only."
+   },
+   "es": {
+    "name": "Luz de la persona del percentil 90",
+    "plain": "La luz en el hogar del residente del percentil 90 de la unidad: el 90 % de su gente (WorldPop 2024) vive en píxeles con esa luz o menos.",
+    "caveat": "La ponderación es dónde vivía la gente en 2024, en todos los años. Lea el cambio solo dentro de una era."
+   },
+   "x": {
+    "family": "people",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_pw_sd_rh",
+   "g": "people",
+   "role": "value",
+   "stat": "ntl_pw_sd",
+   "en": {
+    "name": "Spread of light among people (PW SD)",
+    "plain": "The population-weighted standard deviation of light: how unequal the light is among the unit's people.",
+    "caveat": "It grows with the level: compare it with the PW mean."
+   },
+   "es": {
+    "name": "Dispersión de la luz entre la gente (DE PP)",
+    "plain": "La desviación estándar de la luz ponderada por población: qué tan desigual es la luz entre la gente de la unidad.",
+    "caveat": "Crece con el nivel: compárela con la media ponderada."
+   },
+   "x": {
+    "family": "people",
+    "kind": "spread",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_theil_rh",
+   "g": "ineq_land",
+   "role": "value",
+   "stat": "ntl_theil",
+   "en": {
+    "name": "Theil T of land light",
+    "plain": "The Theil T index of land light: 0 = equal; it adds up across units (within + between).",
+    "caveat": "Most land is dark, so it is high almost everywhere; compare units and years within one era."
+   },
+   "es": {
+    "name": "Theil T de la luz de la tierra",
+    "plain": "El índice de Theil T de la luz de la tierra: 0 = igual; se suma entre unidades (dentro + entre).",
+    "caveat": "Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_atk05_rh",
+   "g": "ineq_land",
+   "role": "value",
+   "stat": "ntl_atk05",
+   "en": {
+    "name": "Atkinson (0.5) of land light",
+    "plain": "The Atkinson index (aversion 0.5) of land light: the share of the mean an equal split could give up.",
+    "caveat": "Most land is dark, so it is high almost everywhere; compare units and years within one era."
+   },
+   "es": {
+    "name": "Atkinson (0,5) de la luz de la tierra",
+    "plain": "El índice de Atkinson (aversión 0,5) de la luz de la tierra: la parte de la media a la que un reparto igual podría renunciar.",
+    "caveat": "Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_hoover_rh",
+   "g": "ineq_land",
+   "role": "value",
+   "stat": "ntl_hoover",
+   "en": {
+    "name": "Hoover of land light",
+    "plain": "The Hoover (Robin Hood) index of land light: the share of light that would have to move for equality.",
+    "caveat": "Most land is dark, so it is high almost everywhere; compare units and years within one era."
+   },
+   "es": {
+    "name": "Hoover de la luz de la tierra",
+    "plain": "El índice de Hoover (Robin Hood) de la luz de la tierra: la parte de la luz que habría que mover para igualarla.",
+    "caveat": "Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_top1_rh",
+   "g": "ineq_land",
+   "role": "value",
+   "stat": "ntl_top1",
+   "en": {
+    "name": "Top 1 % share of land light",
+    "plain": "The share of the unit's light held by its brightest hundredth of land pixels.",
+    "caveat": "Most land is dark, so it is high almost everywhere; compare units and years within one era."
+   },
+   "es": {
+    "name": "Parte del 1 % superior de la luz de la tierra",
+    "plain": "La parte de la luz de la unidad en su 1 % de píxeles de tierra más brillantes.",
+    "caveat": "Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_gini_lit_rh",
+   "g": "ineq_land",
+   "role": "value",
+   "stat": "ntl_gini_lit",
+   "en": {
+    "name": "Gini of land light, lit only",
+    "plain": "The Gini coefficient of land light, lit observations only: inequality where there is light.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Gini de la luz de la tierra, solo iluminados",
+    "plain": "El coeficiente de Gini de la luz de la tierra, solo los iluminados: la desigualdad donde hay luz.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_theil_lit_rh",
+   "g": "ineq_land",
+   "role": "value",
+   "stat": "ntl_theil_lit",
+   "en": {
+    "name": "Theil T of land light, lit only",
+    "plain": "The Theil T index of land light, lit observations only.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Theil T de la luz de la tierra, solo iluminados",
+    "plain": "El índice de Theil T de la luz de la tierra, solo los iluminados.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_mld_lit_rh",
+   "g": "ineq_land",
+   "role": "value",
+   "stat": "ntl_mld_lit",
+   "en": {
+    "name": "MLD of land light, lit only",
+    "plain": "The mean log deviation of land light, lit observations only: sensitive to the dimmest.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "DLM de la luz de la tierra, solo iluminados",
+    "plain": "La desviación logarítmica media de la luz de la tierra, solo los iluminados: sensible a los más oscuros.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_pw_gini_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_gini",
+   "en": {
+    "name": "Gini of light among people",
+    "plain": "The Gini coefficient of light among people. 0 = equal; near 1 = all in one place.",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "Gini de la luz entre la gente",
+    "plain": "El coeficiente de Gini de la luz entre la gente. 0 = igual; cerca de 1 = todo en un lugar.",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_cv_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_cv",
+   "en": {
+    "name": "CV of light among people",
+    "plain": "The coefficient of variation of light among people: the spread over the mean.",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "CV de la luz entre la gente",
+    "plain": "El coeficiente de variación de la luz entre la gente: la dispersión sobre la media.",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_theil_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_theil",
+   "en": {
+    "name": "Theil T of light among people",
+    "plain": "The Theil T index of light among people: 0 = equal; it adds up across units (within + between).",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "Theil T de la luz entre la gente",
+    "plain": "El índice de Theil T de la luz entre la gente: 0 = igual; se suma entre unidades (dentro + entre).",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_atk05_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_atk05",
+   "en": {
+    "name": "Atkinson (0.5) of light among people",
+    "plain": "The Atkinson index (aversion 0.5) of light among people: the share of the mean an equal split could give up.",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "Atkinson (0,5) de la luz entre la gente",
+    "plain": "El índice de Atkinson (aversión 0,5) de la luz entre la gente: la parte de la media a la que un reparto igual podría renunciar.",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_hoover_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_hoover",
+   "en": {
+    "name": "Hoover of light among people",
+    "plain": "The Hoover (Robin Hood) index of light among people: the share of light that would have to move for equality.",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "Hoover de la luz entre la gente",
+    "plain": "El índice de Hoover (Robin Hood) de la luz entre la gente: la parte de la luz que habría que mover para igualarla.",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_top10_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_top10",
+   "en": {
+    "name": "Top 10 % share of light among people",
+    "plain": "The share of the person-weighted light (people times light) held by the best-lit tenth of the people.",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "Parte del 10 % superior de la luz entre la gente",
+    "plain": "La parte de la luz ponderada por personas que tiene el 10 % mejor iluminado de la gente.",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_top1_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_top1",
+   "en": {
+    "name": "Top 1 % share of light among people",
+    "plain": "The share of the person-weighted light (people times light) held by the best-lit hundredth of the people.",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "Parte del 1 % superior de la luz entre la gente",
+    "plain": "La parte de la luz ponderada por personas que tiene el 1 % mejor iluminado de la gente.",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_gini_lit_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_gini_lit",
+   "en": {
+    "name": "Gini of light among people, lit only",
+    "plain": "The Gini coefficient of light among people, lit observations only: inequality where there is light.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Gini de la luz entre la gente, solo iluminados",
+    "plain": "El coeficiente de Gini de la luz entre la gente, solo los iluminados: la desigualdad donde hay luz.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_theil_lit_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_theil_lit",
+   "en": {
+    "name": "Theil T of light among people, lit only",
+    "plain": "The Theil T index of light among people, lit observations only.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Theil T de la luz entre la gente, solo iluminados",
+    "plain": "El índice de Theil T de la luz entre la gente, solo los iluminados.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_mld_lit_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_mld_lit",
+   "en": {
+    "name": "MLD of light among people, lit only",
+    "plain": "The mean log deviation of light among people, lit observations only: sensitive to the dimmest.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "DLM de la luz entre la gente, solo iluminados",
+    "plain": "La desviación logarítmica media de la luz entre la gente, solo los iluminados: sensible a los más oscuros.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_lpp_gini_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_gini",
+   "en": {
+    "name": "Gini of light per person",
+    "plain": "The Gini coefficient of light per person. 0 = equal; near 1 = all in one place.",
+    "caveat": "Pixels with a fraction of a person get a high light per person; it mostly measures electrification where many live in the dark."
+   },
+   "es": {
+    "name": "Gini de la luz por persona",
+    "plain": "El coeficiente de Gini de la luz por persona. 0 = igual; cerca de 1 = todo en un lugar.",
+    "caveat": "Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_theil_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_theil",
+   "en": {
+    "name": "Theil T of light per person",
+    "plain": "The Theil T index of light per person: 0 = equal; it adds up across units (within + between).",
+    "caveat": "Pixels with a fraction of a person get a high light per person; it mostly measures electrification where many live in the dark."
+   },
+   "es": {
+    "name": "Theil T de la luz por persona",
+    "plain": "El índice de Theil T de la luz por persona: 0 = igual; se suma entre unidades (dentro + entre).",
+    "caveat": "Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_atk05_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_atk05",
+   "en": {
+    "name": "Atkinson (0.5) of light per person",
+    "plain": "The Atkinson index (aversion 0.5) of light per person: the share of the mean an equal split could give up.",
+    "caveat": "Pixels with a fraction of a person get a high light per person; it mostly measures electrification where many live in the dark."
+   },
+   "es": {
+    "name": "Atkinson (0,5) de la luz por persona",
+    "plain": "El índice de Atkinson (aversión 0,5) de la luz por persona: la parte de la media a la que un reparto igual podría renunciar.",
+    "caveat": "Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_hoover_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_hoover",
+   "en": {
+    "name": "Hoover of light per person",
+    "plain": "The Hoover (Robin Hood) index of light per person: the share of light that would have to move for equality.",
+    "caveat": "Pixels with a fraction of a person get a high light per person; it mostly measures electrification where many live in the dark."
+   },
+   "es": {
+    "name": "Hoover de la luz por persona",
+    "plain": "El índice de Hoover (Robin Hood) de la luz por persona: la parte de la luz que habría que mover para igualarla.",
+    "caveat": "Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_top10_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_top10",
+   "en": {
+    "name": "Top 10 % share of light per person",
+    "plain": "The share of the light held by the tenth of the people with the most light per person.",
+    "caveat": "Pixels with a fraction of a person get a high light per person; it mostly measures electrification where many live in the dark."
+   },
+   "es": {
+    "name": "Parte del 10 % superior de la luz por persona",
+    "plain": "La parte de la luz que tiene el 10 % de la gente con más luz por persona.",
+    "caveat": "Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_top1_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_top1",
+   "en": {
+    "name": "Top 1 % share of light per person",
+    "plain": "The share of the light held by the hundredth of the people with the most light per person.",
+    "caveat": "Pixels with a fraction of a person get a high light per person; it mostly measures electrification where many live in the dark."
+   },
+   "es": {
+    "name": "Parte del 1 % superior de la luz por persona",
+    "plain": "La parte de la luz que tiene el 1 % de la gente con más luz por persona.",
+    "caveat": "Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_gini_lit_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_gini_lit",
+   "en": {
+    "name": "Gini of light per person, lit only",
+    "plain": "The Gini coefficient of light per person, lit observations only: inequality where there is light.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Gini de la luz por persona, solo iluminados",
+    "plain": "El coeficiente de Gini de la luz por persona, solo los iluminados: la desigualdad donde hay luz.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_theil_lit_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_theil_lit",
+   "en": {
+    "name": "Theil T of light per person, lit only",
+    "plain": "The Theil T index of light per person, lit observations only.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Theil T de la luz por persona, solo iluminados",
+    "plain": "El índice de Theil T de la luz por persona, solo los iluminados.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_mld_lit_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_mld_lit",
+   "en": {
+    "name": "MLD of light per person, lit only",
+    "plain": "The mean log deviation of light per person, lit observations only: sensitive to the dimmest.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "DLM de la luz por persona, solo iluminados",
+    "plain": "La desviación logarítmica media de la luz por persona, solo los iluminados: sensible a los más oscuros.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_nldi_rh",
+   "g": "ineq_nldi",
+   "role": "value",
+   "stat": "ntl_nldi",
+   "en": {
+    "name": "Night Light Development Index (NLDI)",
+    "plain": "The Night Light Development Index (Elvidge et al. 2012): how unevenly light is spread over the unit's people.",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "Índice de Desarrollo de Luz Nocturna (NLDI)",
+    "plain": "El Índice de Desarrollo de Luz Nocturna (Elvidge et al. 2012): qué tan desigual se reparte la luz entre la gente de la unidad.",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "nldi"
+   }
+  },
+  {
+   "v": "n_clusters_lit_rh",
+   "g": "ineq_spatial",
+   "role": "value",
+   "stat": "n_clusters_lit",
+   "en": {
+    "name": "Clusters of lit land",
+    "plain": "The number of separate lit areas in the unit: settlements as the sensor sees them.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Grupos de tierra iluminada",
+    "plain": "El número de áreas iluminadas separadas en la unidad: los asentamientos como los ve el sensor.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "clusters",
+    "view": "spatial"
+   }
+  },
+  {
+   "v": "primacy_light_rh",
+   "g": "ineq_spatial",
+   "role": "value",
+   "stat": "primacy_light",
+   "en": {
+    "name": "Light in the brightest cluster",
+    "plain": "The share of the unit's lit light in its brightest lit place: 1 = one centre.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Luz en el grupo más brillante",
+    "plain": "La parte de la luz iluminada de la unidad en su lugar más brillante: 1 = un solo centro.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "spatial"
+   }
+  },
+  {
+   "v": "primacy_pop_rh",
+   "g": "ineq_spatial",
+   "role": "value",
+   "stat": "primacy_pop",
+   "en": {
+    "name": "People in the brightest cluster",
+    "plain": "The share of the unit's people living in its brightest lit place.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Gente en el grupo más brillante",
+    "plain": "La parte de la gente de la unidad que vive en su lugar iluminado más brillante.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "spatial"
+   }
+  },
+  {
+   "v": "moran_i_rh",
+   "g": "ineq_spatial",
+   "role": "value",
+   "stat": "moran_i",
+   "en": {
+    "name": "Spatial clustering of light (Moran's I)",
+    "plain": "Moran's I of the unit's light: near 1 = bright pixels sit together; near 0 = scattered.",
+    "caveat": "Most land is dark, so it is high almost everywhere; compare units and years within one era."
+   },
+   "es": {
+    "name": "Agrupamiento espacial de la luz (I de Moran)",
+    "plain": "El I de Moran de la luz de la unidad: cerca de 1 = los píxeles brillantes están juntos; cerca de 0 = dispersos.",
+    "caveat": "Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "spatial"
+   }
+  },
+  {
+   "v": "share_light_nopop_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "share_light_nopop",
+   "en": {
+    "name": "Light where no one lives",
+    "plain": "The share of the unit's light on pixels where no one lives (roads, mines, industry).",
+    "caveat": "It depends on WorldPop's settlement map, which is fixed at 2024."
+   },
+   "es": {
+    "name": "Luz donde no vive nadie",
+    "plain": "La parte de la luz de la unidad en píxeles donde no vive nadie (caminos, minas, industria).",
+    "caveat": "Depende del mapa de asentamientos de WorldPop, fijo en 2024."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "lpp"
+   }
+  },
+  {
+   "v": "sett_gini_rh",
+   "g": "ineq_settle",
+   "role": "value",
+   "stat": "sett_gini",
+   "en": {
+    "name": "Inequality between settlements (Gini of their light)",
+    "plain": "How unequal the unit's lit settlements are in light (each once): 0 = all alike; near 1 = one dominates.",
+    "caveat": "A settlement is a cluster of lit pixels: the sensor's pixel size and lit threshold decide how many there are, so compare within one era; missing where the unit has fewer than two."
+   },
+   "es": {
+    "name": "Desigualdad entre asentamientos (Gini de su luz)",
+    "plain": "Qué tan desiguales son en luz los asentamientos iluminados de la unidad (cada uno una vez): 0 = todos iguales; cerca de 1 = uno domina.",
+    "caveat": "Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "settle"
+   }
+  },
+  {
+   "v": "sett_theil_rh",
+   "g": "ineq_settle",
+   "role": "value",
+   "stat": "sett_theil",
+   "en": {
+    "name": "Inequality between settlements (Theil T of their light)",
+    "plain": "The Theil T index of the light of the unit's lit settlements (each once): 0 = all alike.",
+    "caveat": "A settlement is a cluster of lit pixels: the sensor's pixel size and lit threshold decide how many there are, so compare within one era; missing where the unit has fewer than two."
+   },
+   "es": {
+    "name": "Desigualdad entre asentamientos (Theil T de su luz)",
+    "plain": "El índice de Theil T de la luz de los asentamientos iluminados de la unidad (cada uno una vez): 0 = todos iguales.",
+    "caveat": "Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "settle"
+   }
+  },
+  {
+   "v": "sett_pw_gini_rh",
+   "g": "ineq_settle",
+   "role": "value",
+   "stat": "sett_pw_gini",
+   "en": {
+    "name": "Light per person between settlements (Gini)",
+    "plain": "How unequal the unit's lit settlements are in light per resident (weighted by their people).",
+    "caveat": "A settlement is a cluster of lit pixels: the sensor's pixel size and lit threshold decide how many there are, so compare within one era; missing where the unit has fewer than two."
+   },
+   "es": {
+    "name": "Luz por persona entre asentamientos (Gini)",
+    "plain": "Qué tan desiguales son los asentamientos iluminados de la unidad en luz por habitante (ponderados por su gente).",
+    "caveat": "Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "settle"
+   }
+  },
+  {
+   "v": "sett_pw_theil_rh",
+   "g": "ineq_settle",
+   "role": "value",
+   "stat": "sett_pw_theil",
+   "en": {
+    "name": "Light per person between settlements (Theil T)",
+    "plain": "The Theil T index of light per resident across the unit's lit settlements (weighted by their people).",
+    "caveat": "A settlement is a cluster of lit pixels: the sensor's pixel size and lit threshold decide how many there are, so compare within one era; missing where the unit has fewer than two."
+   },
+   "es": {
+    "name": "Luz por persona entre asentamientos (Theil T)",
+    "plain": "El índice de Theil T de la luz por habitante entre los asentamientos iluminados de la unidad (ponderados por su gente).",
+    "caveat": "Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "settle"
+   }
+  },
+  {
+   "v": "sett_zipf_rh",
+   "g": "ineq_settle",
+   "role": "value",
+   "stat": "sett_zipf",
+   "en": {
+    "name": "Zipf exponent of the settlements' light",
+    "plain": "The Zipf exponent of the unit's settlements by light: 1 = Zipf's law; below 1 = a dominant centre.",
+    "caveat": "A settlement is a cluster of lit pixels: the sensor's pixel size and lit threshold decide how many there are, so compare within one era; missing where the unit has fewer than two. Needs five or more settlements; noisy with few."
+   },
+   "es": {
+    "name": "Exponente de Zipf de la luz de los asentamientos",
+    "plain": "El exponente de Zipf de los asentamientos de la unidad por su luz: 1 = ley de Zipf; menos de 1 = un centro dominante.",
+    "caveat": "Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos. Necesita cinco o más asentamientos; es ruidoso con pocos."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "settle"
+   }
+  },
+  {
+   "v": "ntl_pw_gini_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_gini_tv",
+   "en": {
+    "name": "Gini of light among people, yearly people",
+    "plain": "The Gini coefficient of light among people. 0 = equal; near 1 = all in one place. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Gini de la luz entre la gente, población anual",
+    "plain": "El coeficiente de Gini de la luz entre la gente. 0 = igual; cerca de 1 = todo en un lugar. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_cv_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_cv_tv",
+   "en": {
+    "name": "CV of light among people, yearly people",
+    "plain": "The coefficient of variation of light among people: the spread over the mean. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "CV de la luz entre la gente, población anual",
+    "plain": "El coeficiente de variación de la luz entre la gente: la dispersión sobre la media. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_theil_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_theil_tv",
+   "en": {
+    "name": "Theil T of light among people, yearly people",
+    "plain": "The Theil T index of light among people: 0 = equal; it adds up across units (within + between). With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Theil T de la luz entre la gente, población anual",
+    "plain": "El índice de Theil T de la luz entre la gente: 0 = igual; se suma entre unidades (dentro + entre). Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_atk05_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_atk05_tv",
+   "en": {
+    "name": "Atkinson (0.5) of light among people, yearly people",
+    "plain": "The Atkinson index (aversion 0.5) of light among people: the share of the mean an equal split could give up. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Atkinson (0,5) de la luz entre la gente, población anual",
+    "plain": "El índice de Atkinson (aversión 0,5) de la luz entre la gente: la parte de la media a la que un reparto igual podría renunciar. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_hoover_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_hoover_tv",
+   "en": {
+    "name": "Hoover of light among people, yearly people",
+    "plain": "The Hoover (Robin Hood) index of light among people: the share of light that would have to move for equality. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Hoover de la luz entre la gente, población anual",
+    "plain": "El índice de Hoover (Robin Hood) de la luz entre la gente: la parte de la luz que habría que mover para igualarla. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_top10_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_top10_tv",
+   "en": {
+    "name": "Top 10 % share of light among people, yearly people",
+    "plain": "The share of the person-weighted light (people times light) held by the best-lit tenth of the people. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Parte del 10 % superior de la luz entre la gente, población anual",
+    "plain": "La parte de la luz ponderada por personas que tiene el 10 % mejor iluminado de la gente. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_top1_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_top1_tv",
+   "en": {
+    "name": "Top 1 % share of light among people, yearly people",
+    "plain": "The share of the person-weighted light (people times light) held by the best-lit hundredth of the people. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Parte del 1 % superior de la luz entre la gente, población anual",
+    "plain": "La parte de la luz ponderada por personas que tiene el 1 % mejor iluminado de la gente. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_gini_lit_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_gini_lit_tv",
+   "en": {
+    "name": "Gini of light among people, lit only, yearly people",
+    "plain": "The Gini coefficient of light among people, lit observations only: inequality where there is light. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Gini de la luz entre la gente, solo iluminados, población anual",
+    "plain": "El coeficiente de Gini de la luz entre la gente, solo los iluminados: la desigualdad donde hay luz. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_theil_lit_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_theil_lit_tv",
+   "en": {
+    "name": "Theil T of light among people, lit only, yearly people",
+    "plain": "The Theil T index of light among people, lit observations only. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Theil T de la luz entre la gente, solo iluminados, población anual",
+    "plain": "El índice de Theil T de la luz entre la gente, solo los iluminados. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_mld_lit_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_mld_lit_tv",
+   "en": {
+    "name": "MLD of light among people, lit only, yearly people",
+    "plain": "The mean log deviation of light among people, lit observations only: sensitive to the dimmest. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "DLM de la luz entre la gente, solo iluminados, población anual",
+    "plain": "La desviación logarítmica media de la luz entre la gente, solo los iluminados: sensible a los más oscuros. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_lpp_gini_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_gini_tv",
+   "en": {
+    "name": "Gini of light per person, yearly people",
+    "plain": "The Gini coefficient of light per person. 0 = equal; near 1 = all in one place. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Gini de la luz por persona, población anual",
+    "plain": "El coeficiente de Gini de la luz por persona. 0 = igual; cerca de 1 = todo en un lugar. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_theil_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_theil_tv",
+   "en": {
+    "name": "Theil T of light per person, yearly people",
+    "plain": "The Theil T index of light per person: 0 = equal; it adds up across units (within + between). With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Theil T de la luz por persona, población anual",
+    "plain": "El índice de Theil T de la luz por persona: 0 = igual; se suma entre unidades (dentro + entre). Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_atk05_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_atk05_tv",
+   "en": {
+    "name": "Atkinson (0.5) of light per person, yearly people",
+    "plain": "The Atkinson index (aversion 0.5) of light per person: the share of the mean an equal split could give up. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Atkinson (0,5) de la luz por persona, población anual",
+    "plain": "El índice de Atkinson (aversión 0,5) de la luz por persona: la parte de la media a la que un reparto igual podría renunciar. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_hoover_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_hoover_tv",
+   "en": {
+    "name": "Hoover of light per person, yearly people",
+    "plain": "The Hoover (Robin Hood) index of light per person: the share of light that would have to move for equality. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Hoover de la luz por persona, población anual",
+    "plain": "El índice de Hoover (Robin Hood) de la luz por persona: la parte de la luz que habría que mover para igualarla. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_top10_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_top10_tv",
+   "en": {
+    "name": "Top 10 % share of light per person, yearly people",
+    "plain": "The share of the light held by the tenth of the people with the most light per person. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Parte del 10 % superior de la luz por persona, población anual",
+    "plain": "La parte de la luz que tiene el 10 % de la gente con más luz por persona. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_top1_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_top1_tv",
+   "en": {
+    "name": "Top 1 % share of light per person, yearly people",
+    "plain": "The share of the light held by the hundredth of the people with the most light per person. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Parte del 1 % superior de la luz por persona, población anual",
+    "plain": "La parte de la luz que tiene el 1 % de la gente con más luz por persona. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_gini_lit_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_gini_lit_tv",
+   "en": {
+    "name": "Gini of light per person, lit only, yearly people",
+    "plain": "The Gini coefficient of light per person, lit observations only: inequality where there is light. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Gini de la luz por persona, solo iluminados, población anual",
+    "plain": "El coeficiente de Gini de la luz por persona, solo los iluminados: la desigualdad donde hay luz. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_theil_lit_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_theil_lit_tv",
+   "en": {
+    "name": "Theil T of light per person, lit only, yearly people",
+    "plain": "The Theil T index of light per person, lit observations only. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Theil T de la luz por persona, solo iluminados, población anual",
+    "plain": "El índice de Theil T de la luz por persona, solo los iluminados. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_mld_lit_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_mld_lit_tv",
+   "en": {
+    "name": "MLD of light per person, lit only, yearly people",
+    "plain": "The mean log deviation of light per person, lit observations only: sensitive to the dimmest. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "DLM de la luz por persona, solo iluminados, población anual",
+    "plain": "La desviación logarítmica media de la luz por persona, solo los iluminados: sensible a los más oscuros. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_nldi_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_nldi_tv",
+   "en": {
+    "name": "Night Light Development Index (NLDI), yearly people",
+    "plain": "The Night Light Development Index (Elvidge et al. 2012): how unevenly light is spread over the unit's people. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Índice de Desarrollo de Luz Nocturna (NLDI), población anual",
+    "plain": "El Índice de Desarrollo de Luz Nocturna (Elvidge et al. 2012): qué tan desigual se reparte la luz entre la gente de la unidad. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "nldi"
+   }
+  },
+  {
+   "v": "share_light_nopop_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "share_light_nopop_tv",
+   "en": {
+    "name": "Light where no one lives, yearly people",
+    "plain": "The share of the unit's light on pixels where no one lives (roads, mines, industry). With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Luz donde no vive nadie, población anual",
+    "plain": "La parte de la luz de la unidad en píxeles donde no vive nadie (caminos, minas, industria). Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "lpp"
+   }
+  },
+  {
+   "v": "primacy_pop_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "primacy_pop_tv",
+   "en": {
+    "name": "People in the brightest cluster, yearly people",
+    "plain": "The share of the unit's people living in its brightest lit place. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Gente en el grupo más brillante, población anual",
+    "plain": "La parte de la gente de la unidad que vive en su lugar iluminado más brillante. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "spatial"
+   }
+  },
+  {
+   "v": "sett_pw_gini_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "sett_pw_gini_tv",
+   "en": {
+    "name": "Light per person between settlements (Gini), yearly people",
+    "plain": "How unequal the unit's lit settlements are in light per resident (weighted by their people). With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Luz por persona entre asentamientos (Gini), población anual",
+    "plain": "Qué tan desiguales son los asentamientos iluminados de la unidad en luz por habitante (ponderados por su gente). Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "settle"
+   }
+  },
+  {
+   "v": "sett_pw_theil_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "sett_pw_theil_tv",
+   "en": {
+    "name": "Light per person between settlements (Theil T), yearly people",
+    "plain": "The Theil T index of light per resident across the unit's lit settlements (weighted by their people). With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Luz por persona entre asentamientos (Theil T), población anual",
+    "plain": "El índice de Theil T de la luz por habitante entre los asentamientos iluminados de la unidad (ponderados por su gente). Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "settle"
+   }
+  },
+  {
+   "v": "ntl_mean_rh_lo",
+   "g": "rh",
+   "role": "lo",
+   "stat": "ntl_mean",
+   "en": {
+    "name": "Lower end of the 95 % interval: Mean light over land",
+    "plain": "Era 1: the value with the link at the lower end of its 95 % interval, so it carries the link’s uncertainty. Era 2: equal to the value.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Extremo inferior del intervalo del 95 %: Luz media sobre tierra",
+    "plain": "Era 1: el valor con el enlace en el extremo inferior de su intervalo del 95 %, así que lleva la incertidumbre del enlace. Era 2: igual al valor.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_mean_rh_hi",
+   "g": "rh",
+   "role": "hi",
+   "stat": "ntl_mean",
+   "en": {
+    "name": "Upper end of the 95 % interval: Mean light over land",
+    "plain": "Era 1: the value with the link at the upper end of its 95 % interval. Era 2: equal to the value.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Extremo superior del intervalo del 95 %: Luz media sobre tierra",
+    "plain": "Era 1: el valor con el enlace en el extremo superior de su intervalo del 95 %. Era 2: igual al valor.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_mean_rh_rs",
+   "g": "rh",
+   "role": "rs",
+   "stat": "ntl_mean",
+   "en": {
+    "name": "Mean light over land, on the reconstruction’s scale",
+    "plain": "The same series expressed on the era-1 scale instead: era 1 as in the original, era 2 divided by the link. Growth within each era is unchanged.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Luz media sobre tierra, en la escala de la reconstrucción",
+    "plain": "La misma serie expresada en la escala de la era 1: la era 1 como en el original, la era 2 dividida por el enlace. El crecimiento dentro de cada era no cambia.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_pw_rh_lo",
+   "g": "rh",
+   "role": "lo",
+   "stat": "ntl_pw",
+   "en": {
+    "name": "Lower end of the 95 % interval: Brightness where people live (PW mean)",
+    "plain": "Era 1: the value with the link at the lower end of its 95 % interval, so it carries the link’s uncertainty. Era 2: equal to the value.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Extremo inferior del intervalo del 95 %: Brillo donde vive la gente (media PP)",
+    "plain": "Era 1: el valor con el enlace en el extremo inferior de su intervalo del 95 %, así que lleva la incertidumbre del enlace. Era 2: igual al valor.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "people",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_pw_rh_hi",
+   "g": "rh",
+   "role": "hi",
+   "stat": "ntl_pw",
+   "en": {
+    "name": "Upper end of the 95 % interval: Brightness where people live (PW mean)",
+    "plain": "Era 1: the value with the link at the upper end of its 95 % interval. Era 2: equal to the value.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Extremo superior del intervalo del 95 %: Brillo donde vive la gente (media PP)",
+    "plain": "Era 1: el valor con el enlace en el extremo superior de su intervalo del 95 %. Era 2: igual al valor.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "people",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_pw_rh_rs",
+   "g": "rh",
+   "role": "rs",
+   "stat": "ntl_pw",
+   "en": {
+    "name": "Brightness where people live (PW mean), on the reconstruction’s scale",
+    "plain": "The same series expressed on the era-1 scale instead: era 1 as in the original, era 2 divided by the link. Growth within each era is unchanged.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Brillo donde vive la gente (media PP), en la escala de la reconstrucción",
+    "plain": "La misma serie expresada en la escala de la era 1: la era 1 como en el original, la era 2 dividida por el enlace. El crecimiento dentro de cada era no cambia.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "people",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "flag_rh_dark_mean",
+   "g": "flags",
+   "en": {
+    "name": "Dark in era 1 (plain mean)",
+    "plain": "1 in era-1 years where the source’s plain mean is 0: the reharmonized value is then 0 too, a lower bound rather than a measurement.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Oscuro en la era 1 (media simple)",
+    "plain": "1 en años de la era 1 en que la media simple de la fuente es 0: el valor rearmonizado también es 0, una cota inferior y no una medición.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "flag_rh_dark_pw",
+   "g": "flags",
+   "en": {
+    "name": "Dark in era 1 (PW mean)",
+    "plain": "1 in era-1 years where the source’s PW mean is 0: the reharmonized value is then 0 too, a lower bound rather than a measurement.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Oscuro en la era 1 (media PW)",
+    "plain": "1 en años de la era 1 en que la media PW de la fuente es 0: el valor rearmonizado también es 0, una cota inferior y no una medición.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "ln_ntl_mean_rh",
+   "g": "transform",
+   "en": {
+    "name": "Log of the reharmonized plain mean",
+    "plain": "ln(ntl_mean_rh), missing where it is 0.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Log de la media simple rearmonizada",
+    "plain": "ln(ntl_mean_rh), faltante donde es 0.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "ln_ntl_pw_rh",
+   "g": "transform",
+   "en": {
+    "name": "Log of the reharmonized PW mean",
+    "plain": "ln(ntl_pw_rh), missing where it is 0.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Log de la media PW rearmonizada",
+    "plain": "ln(ntl_pw_rh), faltante donde es 0.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "link_ln_mean",
+   "g": "rh",
+   "en": {
+    "name": "Link of the plain mean (log)",
+    "plain": "How much brighter era 2 reads than era 1 for this unit, on the log scale: era 1 of every area statistic is multiplied by exp(link). One number per unit, the same every year.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Enlace de la media simple (log)",
+    "plain": "Cuánto más brillante se ve la era 2 que la era 1 en esta unidad, en escala logarítmica: la era 1 de cada estadístico de área se multiplica por exp(enlace). Un número por unidad, el mismo cada año.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "link_sd_mean",
+   "g": "rh",
+   "en": {
+    "name": "Uncertainty of the plain mean link",
+    "plain": "The standard deviation of the link: the 95 % interval of an era-1 value is the value × exp(±1.96 sd).",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Incertidumbre del enlace de la media simple",
+    "plain": "La desviación estándar del enlace: el intervalo del 95 % de un valor de la era 1 es el valor × exp(±1,96 de).",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "link_common_sd_mean",
+   "g": "rh",
+   "en": {
+    "name": "Shared error of the plain mean link",
+    "plain": "The part of the link’s error shared by all units of the unit’s fifth: it does not average out when units are added up.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Error común del enlace de la media simple",
+    "plain": "La parte del error del enlace compartida por todas las unidades de su quinto: no se promedia al sumar unidades.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "link_weight_mean",
+   "g": "rh",
+   "en": {
+    "name": "Own-data weight of the plain mean link",
+    "plain": "How much the link rests on the unit’s own data (1) rather than on similar units (0).",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Peso de los datos propios del enlace de la media simple",
+    "plain": "Cuánto descansa el enlace en los datos propios de la unidad (1) en lugar de unidades similares (0).",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "link_identified_mean",
+   "g": "rh",
+   "en": {
+    "name": "Plain mean link measured",
+    "plain": "1 if the unit’s own link could be measured; 0 if it is borrowed from similar units, with a wider interval.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Enlace de la media simple medido",
+    "plain": "1 si el enlace propio de la unidad pudo medirse; 0 si se toma de unidades similares, con un intervalo más ancho.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "link_ln_pw",
+   "g": "rh",
+   "en": {
+    "name": "Link of the PW mean (log)",
+    "plain": "How much brighter era 2 reads than era 1 for this unit, on the log scale: era 1 of every people statistic is multiplied by exp(link). One number per unit, the same every year.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Enlace de la media PW (log)",
+    "plain": "Cuánto más brillante se ve la era 2 que la era 1 en esta unidad, en escala logarítmica: la era 1 de cada estadístico de personas se multiplica por exp(enlace). Un número por unidad, el mismo cada año.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "link_sd_pw",
+   "g": "rh",
+   "en": {
+    "name": "Uncertainty of the PW mean link",
+    "plain": "The standard deviation of the link: the 95 % interval of an era-1 value is the value × exp(±1.96 sd).",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Incertidumbre del enlace de la media PW",
+    "plain": "La desviación estándar del enlace: el intervalo del 95 % de un valor de la era 1 es el valor × exp(±1,96 de).",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "link_common_sd_pw",
+   "g": "rh",
+   "en": {
+    "name": "Shared error of the PW mean link",
+    "plain": "The part of the link’s error shared by all units of the unit’s fifth: it does not average out when units are added up.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Error común del enlace de la media PW",
+    "plain": "La parte del error del enlace compartida por todas las unidades de su quinto: no se promedia al sumar unidades.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "link_weight_pw",
+   "g": "rh",
+   "en": {
+    "name": "Own-data weight of the PW mean link",
+    "plain": "How much the link rests on the unit’s own data (1) rather than on similar units (0).",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Peso de los datos propios del enlace de la media PW",
+    "plain": "Cuánto descansa el enlace en los datos propios de la unidad (1) en lugar de unidades similares (0).",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "link_identified_pw",
+   "g": "rh",
+   "en": {
+    "name": "Pw mean link measured",
+    "plain": "1 if the unit’s own link could be measured; 0 if it is borrowed from similar units, with a wider interval.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Enlace de la media PW medido",
+    "plain": "1 si el enlace propio de la unidad pudo medirse; 0 si se toma de unidades similares, con un intervalo más ancho.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "ine_mun_id",
+   "g": "id",
+   "en": {
+    "name": "INE municipal code",
+    "plain": "The six-digit 2024 code of the National Institute of Statistics, kept as text so its leading zero survives.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Código municipal del INE",
+    "plain": "El código de seis dígitos de 2024 del Instituto Nacional de Estadística, guardado como texto para conservar el cero inicial.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "mun_name",
+   "g": "id",
+   "en": {
+    "name": "Name",
+    "plain": "The municipality’s or TIOC’s name, in Spanish with accents.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Nombre",
+    "plain": "El nombre del municipio o TIOC, en castellano con tildes.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "dept",
+   "g": "id",
+   "en": {
+    "name": "Department",
+    "plain": "The department (one of nine) the unit belongs to.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Departamento",
+    "plain": "El departamento (uno de nueve) al que pertenece la unidad.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "fifth",
+   "g": "id",
+   "en": {
+    "name": "Fifth of brightness",
+    "plain": "The unit’s fifth of brightness, 1 = darkest to 5 = brightest, the same in every dataset (PW mean of VIIRS-like, 2009–2011).",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Quinto de brillo",
+    "plain": "El quinto de brillo de la unidad, 1 = más oscuro a 5 = más brillante, el mismo en todos los conjuntos (media PW de VIIRS-like, 2009–2011).",
+    "caveat": ""
+   }
+  }
+ ],
+ "aggregates": [
+  {
+   "v": "level",
+   "g": "id",
+   "en": {
+    "name": "Aggregate level",
+    "plain": "dept for a department, nation for Bolivia. Each row is computed over the zone’s own pixels, like a unit’s.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Nivel de agregación",
+    "plain": "dept para un departamento, nation para Bolivia. Cada fila se calcula sobre los píxeles de la zona, como los de una unidad.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "zone",
+   "g": "id",
+   "en": {
+    "name": "Zone code",
+    "plain": "The department’s INE code (1–9), or BO for Bolivia.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Código de zona",
+    "plain": "El código INE del departamento (1–9), o BO para Bolivia.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "name",
+   "g": "id",
+   "en": {
+    "name": "Zone name",
+    "plain": "The department’s name, or Bolivia.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Nombre de la zona",
+    "plain": "El nombre del departamento, o Bolivia.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "year",
+   "g": "id",
+   "en": {
+    "name": "Year",
+    "plain": "The calendar year of the light image.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Año",
+    "plain": "El año calendario de la imagen de luz.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "era",
+   "g": "id",
+   "en": {
+    "name": "Satellite era",
+    "plain": "Which of the two satellite eras the value comes from. The eras come from different satellites: a change across the seam mixes growth with the change of source.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Era satelital",
+    "plain": "De cuál de las dos eras satelitales viene el valor. Las eras vienen de satélites distintos: un cambio a través de la costura mezcla crecimiento con el cambio de fuente.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "viirs_phase",
+   "g": "id",
+   "en": {
+    "name": "Input phase",
+    "plain": "Which input the VIIRS-like series used: 0 the reconstruction, 1 VIIRS 2012–2016, 2 VIIRS from 2017, when the source changed its input (a step in January 2017).",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Fase del insumo",
+    "plain": "Qué insumo usó la serie VIIRS-like: 0 la reconstrucción, 1 VIIRS 2012–2016, 2 VIIRS desde 2017, cuando la fuente cambió su insumo (un salto en enero de 2017).",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "partial_year",
+   "g": "id",
+   "en": {
+    "name": "Partial year",
+    "plain": "1 in 1992 and 2012, whose images cover April to December only. Do not start or end a growth rate there.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Año parcial",
+    "plain": "1 en 1992 y 2012, cuyas imágenes cubren solo de abril a diciembre. No empiece ni termine una tasa de crecimiento ahí.",
+    "caveat": ""
+   }
+  },
+  {
+   "v": "n_px",
+   "g": "size",
+   "role": "value",
+   "stat": "n_px",
+   "en": {
+    "name": "Land pixels",
+    "plain": "The number of the unit's land pixels in the year: its pixels whose centre is in the unit, less permanent water of the year and salt flats. The weight of the plain mean in every aggregate.",
+    "caveat": "It changes when lakes grow or shrink (the water mask is of each year)."
+   },
+   "es": {
+    "name": "Píxeles de tierra",
+    "plain": "El número de píxeles de tierra de la unidad en el año: sus píxeles cuyo centro está en la unidad, menos el agua permanente del año y los salares. El peso de la media simple en todo agregado.",
+    "caveat": "Cambia cuando los lagos crecen o se reducen (la máscara de agua es la de cada año)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "size",
+    "scale": "log",
+    "unit": "count"
+   }
+  },
+  {
+   "v": "n_px_all",
+   "g": "size",
+   "role": "value",
+   "stat": "n_px_all",
+   "en": {
+    "name": "All pixels",
+    "plain": "The number of the unit's pixels, water and salt flats included: the pixels the population statistics weight.",
+    "caveat": "Small units have few pixels: their statistics move with a handful of pixels."
+   },
+   "es": {
+    "name": "Todos los píxeles",
+    "plain": "El número de píxeles de la unidad, con agua y salares: los píxeles que ponderan los estadísticos de población.",
+    "caveat": "Las unidades pequeñas tienen pocos píxeles: sus estadísticos se mueven con un puñado de píxeles."
+   },
+   "x": {
+    "family": "people",
+    "kind": "size",
+    "scale": "log",
+    "unit": "count"
+   }
+  },
+  {
+   "v": "pop_wp_2024",
+   "g": "size",
+   "role": "value",
+   "stat": "pop_wp_2024",
+   "en": {
+    "name": "People (WorldPop 2024)",
+    "plain": "The people WorldPop places in the unit's pixels in 2024, the same in every year: the weight of the population statistics.",
+    "caveat": "A modelled count, fixed at 2024: not the census."
+   },
+   "es": {
+    "name": "Personas (WorldPop 2024)",
+    "plain": "Las personas que WorldPop ubica en los píxeles de la unidad en 2024, las mismas en todos los años: el peso de los estadísticos de población.",
+    "caveat": "Un conteo modelado, fijo en 2024: no es el censo."
+   },
+   "x": {
+    "family": "people",
+    "kind": "size",
+    "scale": "log",
+    "unit": "persons"
+   }
+  },
+  {
+   "v": "ntl_mean_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_mean",
+   "en": {
+    "name": "Mean light over land",
+    "plain": "The plain mean of the light over the unit's land pixels: each pixel whose centre is in the unit counts once, a dark pixel as 0; permanent water of the year and salt flats are left out.",
+    "caveat": "The two satellite eras do not match: read change within one era only."
+   },
+   "es": {
+    "name": "Luz media sobre tierra",
+    "plain": "La media simple de la luz sobre los píxeles de tierra de la unidad: cada píxel cuyo centro está en la unidad cuenta una vez, un píxel oscuro como 0; se excluyen el agua permanente del año y los salares.",
+    "caveat": "Las dos eras satelitales no coinciden: lea el cambio solo dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_sum_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_sum",
+   "en": {
+    "name": "Total light",
+    "plain": "All the light of the unit's land pixels, summed (the plain mean × the land pixels). It adds up across units to departments and the country.",
+    "caveat": "Includes light from gas flares, mines and roads: lights are a proxy for activity, not GDP. Read change within one era only."
+   },
+   "es": {
+    "name": "Luz total",
+    "plain": "Toda la luz de los píxeles de tierra de la unidad, sumada (la media simple × los píxeles de tierra). Se suma entre unidades para obtener departamentos y el país.",
+    "caveat": "Incluye la luz de quemas de gas, minas y carreteras: las luces aproximan la actividad, no son el PIB. Lea el cambio solo dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "sum"
+   }
+  },
+  {
+   "v": "ntl_min_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_min",
+   "en": {
+    "name": "Darkest land pixel (minimum)",
+    "plain": "The light of the unit's darkest land pixel (a dark pixel is 0).",
+    "caveat": "Most land pixels are dark, so it is 0 in most units: it says little."
+   },
+   "es": {
+    "name": "Píxel de tierra más oscuro (mínimo)",
+    "plain": "La luz del píxel de tierra más oscuro de la unidad (un píxel oscuro es 0).",
+    "caveat": "La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_p10_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_p10",
+   "en": {
+    "name": "10th percentile of land pixels",
+    "plain": "The 10th percentile of the light of the unit's land pixels: 10 % of its land pixels are at or below it (an observed pixel value; dark pixels count as 0).",
+    "caveat": "Most land pixels are dark, so it is 0 in most units: it says little."
+   },
+   "es": {
+    "name": "Percentil 10 de los píxeles de tierra",
+    "plain": "El percentil 10 de la luz de los píxeles de tierra de la unidad: el 10 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0).",
+    "caveat": "La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_p25_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_p25",
+   "en": {
+    "name": "25th percentile of land pixels",
+    "plain": "The 25th percentile of the light of the unit's land pixels: 25 % of its land pixels are at or below it (an observed pixel value; dark pixels count as 0).",
+    "caveat": "Most land pixels are dark, so it is 0 in most units: it says little."
+   },
+   "es": {
+    "name": "Percentil 25 de los píxeles de tierra",
+    "plain": "El percentil 25 de la luz de los píxeles de tierra de la unidad: el 25 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0).",
+    "caveat": "La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_p50_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_p50",
+   "en": {
+    "name": "Median land pixel",
+    "plain": "The 50th percentile of the light of the unit's land pixels: 50 % of its land pixels are at or below it (an observed pixel value; dark pixels count as 0).",
+    "caveat": "Most land pixels are dark, so it is 0 in most units: it says little."
+   },
+   "es": {
+    "name": "Píxel de tierra mediano",
+    "plain": "El percentil 50 de la luz de los píxeles de tierra de la unidad: el 50 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0).",
+    "caveat": "La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_p75_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_p75",
+   "en": {
+    "name": "75th percentile of land pixels",
+    "plain": "The 75th percentile of the light of the unit's land pixels: 75 % of its land pixels are at or below it (an observed pixel value; dark pixels count as 0).",
+    "caveat": "Most land pixels are dark, so it is 0 in most units: it says little."
+   },
+   "es": {
+    "name": "Percentil 75 de los píxeles de tierra",
+    "plain": "El percentil 75 de la luz de los píxeles de tierra de la unidad: el 75 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0).",
+    "caveat": "La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_p90_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_p90",
+   "en": {
+    "name": "90th percentile of land pixels",
+    "plain": "The 90th percentile of the light of the unit's land pixels: 90 % of its land pixels are at or below it (an observed pixel value; dark pixels count as 0).",
+    "caveat": "Most land pixels are dark, so it is 0 in most units: it says little."
+   },
+   "es": {
+    "name": "Percentil 90 de los píxeles de tierra",
+    "plain": "El percentil 90 de la luz de los píxeles de tierra de la unidad: el 90 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0).",
+    "caveat": "La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_p99_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_p99",
+   "en": {
+    "name": "99th percentile of land pixels",
+    "plain": "The 99th percentile of the light of the unit's land pixels: 99 % of its land pixels are at or below it (an observed pixel value; dark pixels count as 0).",
+    "caveat": "Its upper tail jumps at the seam, in the reharmonized datasets too (DATA_GUIDE §8.8). Read change within one era only."
+   },
+   "es": {
+    "name": "Percentil 99 de los píxeles de tierra",
+    "plain": "El percentil 99 de la luz de los píxeles de tierra de la unidad: el 99 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0).",
+    "caveat": "Su cola superior salta en la costura, también en los conjuntos rearmonizados (DATA_GUIDE §8.8). Lea el cambio solo dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_max_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_max",
+   "en": {
+    "name": "Brightest land pixel (maximum)",
+    "plain": "The light of the unit's brightest land pixel: its brightest place, often a town centre, a mine or a gas flare.",
+    "caveat": "Its upper tail jumps at the seam, in the reharmonized datasets too (DATA_GUIDE §8.8). Read change within one era only."
+   },
+   "es": {
+    "name": "Píxel de tierra más brillante (máximo)",
+    "plain": "La luz del píxel de tierra más brillante de la unidad: su lugar más brillante, a menudo el centro de un pueblo, una mina o una quema de gas.",
+    "caveat": "Su cola superior salta en la costura, también en los conjuntos rearmonizados (DATA_GUIDE §8.8). Lea el cambio solo dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_pc_census_rh",
+   "g": "level",
+   "role": "value",
+   "stat": "ntl_pc_census",
+   "en": {
+    "name": "Light per person (census)",
+    "plain": "Total light divided by the census population of the year (interpolated between the 1992, 2001, 2012 and 2024 censuses).",
+    "caveat": "Not a brightness: light per person. Gas fields and mines can make it extreme."
+   },
+   "es": {
+    "name": "Luz por persona (censo)",
+    "plain": "Luz total dividida por la población censal del año (interpolada entre los censos de 1992, 2001, 2012 y 2024).",
+    "caveat": "No es un brillo: es luz por persona. Los campos de gas y las minas pueden volverla extrema."
+   },
+   "x": {
+    "family": "area",
+    "kind": "level",
+    "scale": "log",
+    "unit": "pc"
+   }
+  },
+  {
+   "v": "ntl_sd_rh",
+   "g": "spread",
+   "role": "value",
+   "stat": "ntl_sd",
+   "en": {
+    "name": "Spread of land pixels (SD)",
+    "plain": "The standard deviation of the light of the unit's land pixels: how unequal the light is across its land.",
+    "caveat": "It grows with the level: compare it with the mean, or use the CV. Its upper tail jumps at the seam (DATA_GUIDE §8.8)."
+   },
+   "es": {
+    "name": "Dispersión de los píxeles (DE)",
+    "plain": "La desviación estándar de la luz de los píxeles de tierra de la unidad: qué tan desigual es la luz en su territorio.",
+    "caveat": "Crece con el nivel: compárela con la media, o use el CV. Su cola superior salta en la costura (DATA_GUIDE §8.8)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "spread",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_cv_rh",
+   "g": "spread",
+   "role": "value",
+   "stat": "ntl_cv",
+   "en": {
+    "name": "Coefficient of variation",
+    "plain": "The coefficient of variation: the standard deviation over the mean of the land pixels. Unitless; blank where the unit is all dark.",
+    "caveat": "A link rescales light, not shape: in a reharmonized dataset it is computed on the dataset's own image, and equals the original's where the link is one factor per unit. A change of satellite changes it: compare it within one era, in the reharmonized datasets too."
+   },
+   "es": {
+    "name": "Coeficiente de variación",
+    "plain": "El coeficiente de variación: la desviación estándar sobre la media de los píxeles de tierra. Sin unidades; en blanco donde la unidad es toda oscura.",
+    "caveat": "Un enlace reescala la luz, no la forma: en un conjunto rearmonizado se calcula sobre la imagen del propio conjunto, e iguala al original donde el enlace es un factor por unidad. Un cambio de satélite sí lo cambia: compárelo dentro de una era, también en los conjuntos rearmonizados."
+   },
+   "x": {
+    "family": "area",
+    "kind": "spread",
+    "scale": "log",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_gini_rh",
+   "g": "spread",
+   "role": "value",
+   "stat": "ntl_gini",
+   "en": {
+    "name": "Concentration of light (Gini)",
+    "plain": "The Gini coefficient of the light of the unit's land pixels, dark ones included: 0 when every pixel is equally lit, near 1 when one pixel has all the light.",
+    "caveat": "Near 1 in most rural units, where a few lit pixels sit among dark land. A link does not change it, but a change of satellite does: compare it within one era, in the reharmonized datasets too."
+   },
+   "es": {
+    "name": "Concentración de la luz (Gini)",
+    "plain": "El coeficiente de Gini de la luz de los píxeles de tierra de la unidad, con los oscuros: 0 si todos los píxeles tienen la misma luz, cerca de 1 si un solo píxel tiene toda la luz.",
+    "caveat": "Cerca de 1 en la mayoría de las unidades rurales, donde unos pocos píxeles iluminados están entre tierra oscura. Un enlace no lo cambia, pero un cambio de satélite sí: compárelo dentro de una era, también en los conjuntos rearmonizados."
+   },
+   "x": {
+    "family": "area",
+    "kind": "spread",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_pw_rh",
+   "g": "people",
+   "role": "value",
+   "stat": "ntl_pw",
+   "en": {
+    "name": "Brightness where people live (PW mean)",
+    "plain": "The population-weighted mean of light: each pixel is weighted by the people WorldPop places in it in 2024, so it is the brightness at the average resident's home.",
+    "caveat": "The weight is where people lived in 2024, in every year: it cannot see migration. Read change within one era only."
+   },
+   "es": {
+    "name": "Brillo donde vive la gente (media PP)",
+    "plain": "La media de la luz ponderada por población: cada píxel pesa según las personas que WorldPop ubica en él en 2024, así que es el brillo en el hogar del residente promedio.",
+    "caveat": "La ponderación es dónde vivía la gente en 2024, en todos los años: no ve la migración. Lea el cambio solo dentro de una era."
+   },
+   "x": {
+    "family": "people",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_pw_p10_rh",
+   "g": "people",
+   "role": "value",
+   "stat": "ntl_pw_p10",
+   "en": {
+    "name": "Light of the 10th-percentile person",
+    "plain": "The light at the home of the unit's 10th-percentile resident: 10 % of its people (WorldPop 2024) live in pixels at or below it.",
+    "caveat": "Most people of rural units live in dark pixels, so it is often 0."
+   },
+   "es": {
+    "name": "Luz de la persona del percentil 10",
+    "plain": "La luz en el hogar del residente del percentil 10 de la unidad: el 10 % de su gente (WorldPop 2024) vive en píxeles con esa luz o menos.",
+    "caveat": "La mayoría de la gente de las unidades rurales vive en píxeles oscuros, así que a menudo vale 0."
+   },
+   "x": {
+    "family": "people",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_pw_p50_rh",
+   "g": "people",
+   "role": "value",
+   "stat": "ntl_pw_p50",
+   "en": {
+    "name": "Light of the median person",
+    "plain": "The light at the home of the unit's median resident: 50 % of its people (WorldPop 2024) live in pixels at or below it.",
+    "caveat": "Most people of rural units live in dark pixels, so it is often 0."
+   },
+   "es": {
+    "name": "Luz de la persona mediana",
+    "plain": "La luz en el hogar del residente mediana de la unidad: el 50 % de su gente (WorldPop 2024) vive en píxeles con esa luz o menos.",
+    "caveat": "La mayoría de la gente de las unidades rurales vive en píxeles oscuros, así que a menudo vale 0."
+   },
+   "x": {
+    "family": "people",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_pw_p90_rh",
+   "g": "people",
+   "role": "value",
+   "stat": "ntl_pw_p90",
+   "en": {
+    "name": "Light of the 90th-percentile person",
+    "plain": "The light at the home of the unit's 90th-percentile resident: 90 % of its people (WorldPop 2024) live in pixels at or below it.",
+    "caveat": "The weight is where people lived in 2024, in every year. Read change within one era only."
+   },
+   "es": {
+    "name": "Luz de la persona del percentil 90",
+    "plain": "La luz en el hogar del residente del percentil 90 de la unidad: el 90 % de su gente (WorldPop 2024) vive en píxeles con esa luz o menos.",
+    "caveat": "La ponderación es dónde vivía la gente en 2024, en todos los años. Lea el cambio solo dentro de una era."
+   },
+   "x": {
+    "family": "people",
+    "kind": "level",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_pw_sd_rh",
+   "g": "people",
+   "role": "value",
+   "stat": "ntl_pw_sd",
+   "en": {
+    "name": "Spread of light among people (PW SD)",
+    "plain": "The population-weighted standard deviation of light: how unequal the light is among the unit's people.",
+    "caveat": "It grows with the level: compare it with the PW mean."
+   },
+   "es": {
+    "name": "Dispersión de la luz entre la gente (DE PP)",
+    "plain": "La desviación estándar de la luz ponderada por población: qué tan desigual es la luz entre la gente de la unidad.",
+    "caveat": "Crece con el nivel: compárela con la media ponderada."
+   },
+   "x": {
+    "family": "people",
+    "kind": "spread",
+    "scale": "log",
+    "unit": "bright"
+   }
+  },
+  {
+   "v": "ntl_theil_rh",
+   "g": "ineq_land",
+   "role": "value",
+   "stat": "ntl_theil",
+   "en": {
+    "name": "Theil T of land light",
+    "plain": "The Theil T index of land light: 0 = equal; it adds up across units (within + between).",
+    "caveat": "Most land is dark, so it is high almost everywhere; compare units and years within one era."
+   },
+   "es": {
+    "name": "Theil T de la luz de la tierra",
+    "plain": "El índice de Theil T de la luz de la tierra: 0 = igual; se suma entre unidades (dentro + entre).",
+    "caveat": "Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_atk05_rh",
+   "g": "ineq_land",
+   "role": "value",
+   "stat": "ntl_atk05",
+   "en": {
+    "name": "Atkinson (0.5) of land light",
+    "plain": "The Atkinson index (aversion 0.5) of land light: the share of the mean an equal split could give up.",
+    "caveat": "Most land is dark, so it is high almost everywhere; compare units and years within one era."
+   },
+   "es": {
+    "name": "Atkinson (0,5) de la luz de la tierra",
+    "plain": "El índice de Atkinson (aversión 0,5) de la luz de la tierra: la parte de la media a la que un reparto igual podría renunciar.",
+    "caveat": "Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_hoover_rh",
+   "g": "ineq_land",
+   "role": "value",
+   "stat": "ntl_hoover",
+   "en": {
+    "name": "Hoover of land light",
+    "plain": "The Hoover (Robin Hood) index of land light: the share of light that would have to move for equality.",
+    "caveat": "Most land is dark, so it is high almost everywhere; compare units and years within one era."
+   },
+   "es": {
+    "name": "Hoover de la luz de la tierra",
+    "plain": "El índice de Hoover (Robin Hood) de la luz de la tierra: la parte de la luz que habría que mover para igualarla.",
+    "caveat": "Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_top1_rh",
+   "g": "ineq_land",
+   "role": "value",
+   "stat": "ntl_top1",
+   "en": {
+    "name": "Top 1 % share of land light",
+    "plain": "The share of the unit's light held by its brightest hundredth of land pixels.",
+    "caveat": "Most land is dark, so it is high almost everywhere; compare units and years within one era."
+   },
+   "es": {
+    "name": "Parte del 1 % superior de la luz de la tierra",
+    "plain": "La parte de la luz de la unidad en su 1 % de píxeles de tierra más brillantes.",
+    "caveat": "Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_gini_lit_rh",
+   "g": "ineq_land",
+   "role": "value",
+   "stat": "ntl_gini_lit",
+   "en": {
+    "name": "Gini of land light, lit only",
+    "plain": "The Gini coefficient of land light, lit observations only: inequality where there is light.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Gini de la luz de la tierra, solo iluminados",
+    "plain": "El coeficiente de Gini de la luz de la tierra, solo los iluminados: la desigualdad donde hay luz.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_theil_lit_rh",
+   "g": "ineq_land",
+   "role": "value",
+   "stat": "ntl_theil_lit",
+   "en": {
+    "name": "Theil T of land light, lit only",
+    "plain": "The Theil T index of land light, lit observations only.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Theil T de la luz de la tierra, solo iluminados",
+    "plain": "El índice de Theil T de la luz de la tierra, solo los iluminados.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_mld_lit_rh",
+   "g": "ineq_land",
+   "role": "value",
+   "stat": "ntl_mld_lit",
+   "en": {
+    "name": "MLD of land light, lit only",
+    "plain": "The mean log deviation of land light, lit observations only: sensitive to the dimmest.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "DLM de la luz de la tierra, solo iluminados",
+    "plain": "La desviación logarítmica media de la luz de la tierra, solo los iluminados: sensible a los más oscuros.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_pw_gini_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_gini",
+   "en": {
+    "name": "Gini of light among people",
+    "plain": "The Gini coefficient of light among people. 0 = equal; near 1 = all in one place.",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "Gini de la luz entre la gente",
+    "plain": "El coeficiente de Gini de la luz entre la gente. 0 = igual; cerca de 1 = todo en un lugar.",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_cv_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_cv",
+   "en": {
+    "name": "CV of light among people",
+    "plain": "The coefficient of variation of light among people: the spread over the mean.",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "CV de la luz entre la gente",
+    "plain": "El coeficiente de variación de la luz entre la gente: la dispersión sobre la media.",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_theil_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_theil",
+   "en": {
+    "name": "Theil T of light among people",
+    "plain": "The Theil T index of light among people: 0 = equal; it adds up across units (within + between).",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "Theil T de la luz entre la gente",
+    "plain": "El índice de Theil T de la luz entre la gente: 0 = igual; se suma entre unidades (dentro + entre).",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_atk05_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_atk05",
+   "en": {
+    "name": "Atkinson (0.5) of light among people",
+    "plain": "The Atkinson index (aversion 0.5) of light among people: the share of the mean an equal split could give up.",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "Atkinson (0,5) de la luz entre la gente",
+    "plain": "El índice de Atkinson (aversión 0,5) de la luz entre la gente: la parte de la media a la que un reparto igual podría renunciar.",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_hoover_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_hoover",
+   "en": {
+    "name": "Hoover of light among people",
+    "plain": "The Hoover (Robin Hood) index of light among people: the share of light that would have to move for equality.",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "Hoover de la luz entre la gente",
+    "plain": "El índice de Hoover (Robin Hood) de la luz entre la gente: la parte de la luz que habría que mover para igualarla.",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_top10_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_top10",
+   "en": {
+    "name": "Top 10 % share of light among people",
+    "plain": "The share of the person-weighted light (people times light) held by the best-lit tenth of the people.",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "Parte del 10 % superior de la luz entre la gente",
+    "plain": "La parte de la luz ponderada por personas que tiene el 10 % mejor iluminado de la gente.",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_top1_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_top1",
+   "en": {
+    "name": "Top 1 % share of light among people",
+    "plain": "The share of the person-weighted light (people times light) held by the best-lit hundredth of the people.",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "Parte del 1 % superior de la luz entre la gente",
+    "plain": "La parte de la luz ponderada por personas que tiene el 1 % mejor iluminado de la gente.",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_gini_lit_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_gini_lit",
+   "en": {
+    "name": "Gini of light among people, lit only",
+    "plain": "The Gini coefficient of light among people, lit observations only: inequality where there is light.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Gini de la luz entre la gente, solo iluminados",
+    "plain": "El coeficiente de Gini de la luz entre la gente, solo los iluminados: la desigualdad donde hay luz.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_theil_lit_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_theil_lit",
+   "en": {
+    "name": "Theil T of light among people, lit only",
+    "plain": "The Theil T index of light among people, lit observations only.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Theil T de la luz entre la gente, solo iluminados",
+    "plain": "El índice de Theil T de la luz entre la gente, solo los iluminados.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_mld_lit_rh",
+   "g": "ineq_people",
+   "role": "value",
+   "stat": "ntl_pw_mld_lit",
+   "en": {
+    "name": "MLD of light among people, lit only",
+    "plain": "The mean log deviation of light among people, lit observations only: sensitive to the dimmest.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "DLM de la luz entre la gente, solo iluminados",
+    "plain": "La desviación logarítmica media de la luz entre la gente, solo los iluminados: sensible a los más oscuros.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_lpp_gini_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_gini",
+   "en": {
+    "name": "Gini of light per person",
+    "plain": "The Gini coefficient of light per person. 0 = equal; near 1 = all in one place.",
+    "caveat": "Pixels with a fraction of a person get a high light per person; it mostly measures electrification where many live in the dark."
+   },
+   "es": {
+    "name": "Gini de la luz por persona",
+    "plain": "El coeficiente de Gini de la luz por persona. 0 = igual; cerca de 1 = todo en un lugar.",
+    "caveat": "Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_theil_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_theil",
+   "en": {
+    "name": "Theil T of light per person",
+    "plain": "The Theil T index of light per person: 0 = equal; it adds up across units (within + between).",
+    "caveat": "Pixels with a fraction of a person get a high light per person; it mostly measures electrification where many live in the dark."
+   },
+   "es": {
+    "name": "Theil T de la luz por persona",
+    "plain": "El índice de Theil T de la luz por persona: 0 = igual; se suma entre unidades (dentro + entre).",
+    "caveat": "Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_atk05_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_atk05",
+   "en": {
+    "name": "Atkinson (0.5) of light per person",
+    "plain": "The Atkinson index (aversion 0.5) of light per person: the share of the mean an equal split could give up.",
+    "caveat": "Pixels with a fraction of a person get a high light per person; it mostly measures electrification where many live in the dark."
+   },
+   "es": {
+    "name": "Atkinson (0,5) de la luz por persona",
+    "plain": "El índice de Atkinson (aversión 0,5) de la luz por persona: la parte de la media a la que un reparto igual podría renunciar.",
+    "caveat": "Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_hoover_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_hoover",
+   "en": {
+    "name": "Hoover of light per person",
+    "plain": "The Hoover (Robin Hood) index of light per person: the share of light that would have to move for equality.",
+    "caveat": "Pixels with a fraction of a person get a high light per person; it mostly measures electrification where many live in the dark."
+   },
+   "es": {
+    "name": "Hoover de la luz por persona",
+    "plain": "El índice de Hoover (Robin Hood) de la luz por persona: la parte de la luz que habría que mover para igualarla.",
+    "caveat": "Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_top10_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_top10",
+   "en": {
+    "name": "Top 10 % share of light per person",
+    "plain": "The share of the light held by the tenth of the people with the most light per person.",
+    "caveat": "Pixels with a fraction of a person get a high light per person; it mostly measures electrification where many live in the dark."
+   },
+   "es": {
+    "name": "Parte del 10 % superior de la luz por persona",
+    "plain": "La parte de la luz que tiene el 10 % de la gente con más luz por persona.",
+    "caveat": "Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_top1_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_top1",
+   "en": {
+    "name": "Top 1 % share of light per person",
+    "plain": "The share of the light held by the hundredth of the people with the most light per person.",
+    "caveat": "Pixels with a fraction of a person get a high light per person; it mostly measures electrification where many live in the dark."
+   },
+   "es": {
+    "name": "Parte del 1 % superior de la luz por persona",
+    "plain": "La parte de la luz que tiene el 1 % de la gente con más luz por persona.",
+    "caveat": "Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_gini_lit_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_gini_lit",
+   "en": {
+    "name": "Gini of light per person, lit only",
+    "plain": "The Gini coefficient of light per person, lit observations only: inequality where there is light.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Gini de la luz por persona, solo iluminados",
+    "plain": "El coeficiente de Gini de la luz por persona, solo los iluminados: la desigualdad donde hay luz.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_theil_lit_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_theil_lit",
+   "en": {
+    "name": "Theil T of light per person, lit only",
+    "plain": "The Theil T index of light per person, lit observations only.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Theil T de la luz por persona, solo iluminados",
+    "plain": "El índice de Theil T de la luz por persona, solo los iluminados.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_mld_lit_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "ntl_lpp_mld_lit",
+   "en": {
+    "name": "MLD of light per person, lit only",
+    "plain": "The mean log deviation of light per person, lit observations only: sensitive to the dimmest.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "DLM de la luz por persona, solo iluminados",
+    "plain": "La desviación logarítmica media de la luz por persona, solo los iluminados: sensible a los más oscuros.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_nldi_rh",
+   "g": "ineq_nldi",
+   "role": "value",
+   "stat": "ntl_nldi",
+   "en": {
+    "name": "Night Light Development Index (NLDI)",
+    "plain": "The Night Light Development Index (Elvidge et al. 2012): how unevenly light is spread over the unit's people.",
+    "caveat": "Where many people live in dark pixels it mostly measures electrification: read it with the share of people in lit pixels, or use the version among the lit."
+   },
+   "es": {
+    "name": "Índice de Desarrollo de Luz Nocturna (NLDI)",
+    "plain": "El Índice de Desarrollo de Luz Nocturna (Elvidge et al. 2012): qué tan desigual se reparte la luz entre la gente de la unidad.",
+    "caveat": "Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "nldi"
+   }
+  },
+  {
+   "v": "n_clusters_lit_rh",
+   "g": "ineq_spatial",
+   "role": "value",
+   "stat": "n_clusters_lit",
+   "en": {
+    "name": "Clusters of lit land",
+    "plain": "The number of separate lit areas in the unit: settlements as the sensor sees them.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Grupos de tierra iluminada",
+    "plain": "El número de áreas iluminadas separadas en la unidad: los asentamientos como los ve el sensor.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "clusters",
+    "view": "spatial"
+   }
+  },
+  {
+   "v": "primacy_light_rh",
+   "g": "ineq_spatial",
+   "role": "value",
+   "stat": "primacy_light",
+   "en": {
+    "name": "Light in the brightest cluster",
+    "plain": "The share of the unit's lit light in its brightest lit place: 1 = one centre.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Luz en el grupo más brillante",
+    "plain": "La parte de la luz iluminada de la unidad en su lugar más brillante: 1 = un solo centro.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "spatial"
+   }
+  },
+  {
+   "v": "primacy_pop_rh",
+   "g": "ineq_spatial",
+   "role": "value",
+   "stat": "primacy_pop",
+   "en": {
+    "name": "People in the brightest cluster",
+    "plain": "The share of the unit's people living in its brightest lit place.",
+    "caveat": "Missing where the unit has nothing lit; the lit set changes when the sensor changes (compare within one era)."
+   },
+   "es": {
+    "name": "Gente en el grupo más brillante",
+    "plain": "La parte de la gente de la unidad que vive en su lugar iluminado más brillante.",
+    "caveat": "Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "spatial"
+   }
+  },
+  {
+   "v": "moran_i_rh",
+   "g": "ineq_spatial",
+   "role": "value",
+   "stat": "moran_i",
+   "en": {
+    "name": "Spatial clustering of light (Moran's I)",
+    "plain": "Moran's I of the unit's light: near 1 = bright pixels sit together; near 0 = scattered.",
+    "caveat": "Most land is dark, so it is high almost everywhere; compare units and years within one era."
+   },
+   "es": {
+    "name": "Agrupamiento espacial de la luz (I de Moran)",
+    "plain": "El I de Moran de la luz de la unidad: cerca de 1 = los píxeles brillantes están juntos; cerca de 0 = dispersos.",
+    "caveat": "Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "spatial"
+   }
+  },
+  {
+   "v": "share_light_nopop_rh",
+   "g": "ineq_lpp",
+   "role": "value",
+   "stat": "share_light_nopop",
+   "en": {
+    "name": "Light where no one lives",
+    "plain": "The share of the unit's light on pixels where no one lives (roads, mines, industry).",
+    "caveat": "It depends on WorldPop's settlement map, which is fixed at 2024."
+   },
+   "es": {
+    "name": "Luz donde no vive nadie",
+    "plain": "La parte de la luz de la unidad en píxeles donde no vive nadie (caminos, minas, industria).",
+    "caveat": "Depende del mapa de asentamientos de WorldPop, fijo en 2024."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "lpp"
+   }
+  },
+  {
+   "v": "sett_gini_rh",
+   "g": "ineq_settle",
+   "role": "value",
+   "stat": "sett_gini",
+   "en": {
+    "name": "Inequality between settlements (Gini of their light)",
+    "plain": "How unequal the unit's lit settlements are in light (each once): 0 = all alike; near 1 = one dominates.",
+    "caveat": "A settlement is a cluster of lit pixels: the sensor's pixel size and lit threshold decide how many there are, so compare within one era; missing where the unit has fewer than two."
+   },
+   "es": {
+    "name": "Desigualdad entre asentamientos (Gini de su luz)",
+    "plain": "Qué tan desiguales son en luz los asentamientos iluminados de la unidad (cada uno una vez): 0 = todos iguales; cerca de 1 = uno domina.",
+    "caveat": "Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "settle"
+   }
+  },
+  {
+   "v": "sett_theil_rh",
+   "g": "ineq_settle",
+   "role": "value",
+   "stat": "sett_theil",
+   "en": {
+    "name": "Inequality between settlements (Theil T of their light)",
+    "plain": "The Theil T index of the light of the unit's lit settlements (each once): 0 = all alike.",
+    "caveat": "A settlement is a cluster of lit pixels: the sensor's pixel size and lit threshold decide how many there are, so compare within one era; missing where the unit has fewer than two."
+   },
+   "es": {
+    "name": "Desigualdad entre asentamientos (Theil T de su luz)",
+    "plain": "El índice de Theil T de la luz de los asentamientos iluminados de la unidad (cada uno una vez): 0 = todos iguales.",
+    "caveat": "Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "settle"
+   }
+  },
+  {
+   "v": "sett_pw_gini_rh",
+   "g": "ineq_settle",
+   "role": "value",
+   "stat": "sett_pw_gini",
+   "en": {
+    "name": "Light per person between settlements (Gini)",
+    "plain": "How unequal the unit's lit settlements are in light per resident (weighted by their people).",
+    "caveat": "A settlement is a cluster of lit pixels: the sensor's pixel size and lit threshold decide how many there are, so compare within one era; missing where the unit has fewer than two."
+   },
+   "es": {
+    "name": "Luz por persona entre asentamientos (Gini)",
+    "plain": "Qué tan desiguales son los asentamientos iluminados de la unidad en luz por habitante (ponderados por su gente).",
+    "caveat": "Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "settle"
+   }
+  },
+  {
+   "v": "sett_pw_theil_rh",
+   "g": "ineq_settle",
+   "role": "value",
+   "stat": "sett_pw_theil",
+   "en": {
+    "name": "Light per person between settlements (Theil T)",
+    "plain": "The Theil T index of light per resident across the unit's lit settlements (weighted by their people).",
+    "caveat": "A settlement is a cluster of lit pixels: the sensor's pixel size and lit threshold decide how many there are, so compare within one era; missing where the unit has fewer than two."
+   },
+   "es": {
+    "name": "Luz por persona entre asentamientos (Theil T)",
+    "plain": "El índice de Theil T de la luz por habitante entre los asentamientos iluminados de la unidad (ponderados por su gente).",
+    "caveat": "Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "settle"
+   }
+  },
+  {
+   "v": "sett_zipf_rh",
+   "g": "ineq_settle",
+   "role": "value",
+   "stat": "sett_zipf",
+   "en": {
+    "name": "Zipf exponent of the settlements' light",
+    "plain": "The Zipf exponent of the unit's settlements by light: 1 = Zipf's law; below 1 = a dominant centre.",
+    "caveat": "A settlement is a cluster of lit pixels: the sensor's pixel size and lit threshold decide how many there are, so compare within one era; missing where the unit has fewer than two. Needs five or more settlements; noisy with few."
+   },
+   "es": {
+    "name": "Exponente de Zipf de la luz de los asentamientos",
+    "plain": "El exponente de Zipf de los asentamientos de la unidad por su luz: 1 = ley de Zipf; menos de 1 = un centro dominante.",
+    "caveat": "Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos. Necesita cinco o más asentamientos; es ruidoso con pocos."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "settle"
+   }
+  },
+  {
+   "v": "ntl_pw_gini_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_gini_tv",
+   "en": {
+    "name": "Gini of light among people, yearly people",
+    "plain": "The Gini coefficient of light among people. 0 = equal; near 1 = all in one place. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Gini de la luz entre la gente, población anual",
+    "plain": "El coeficiente de Gini de la luz entre la gente. 0 = igual; cerca de 1 = todo en un lugar. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_cv_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_cv_tv",
+   "en": {
+    "name": "CV of light among people, yearly people",
+    "plain": "The coefficient of variation of light among people: the spread over the mean. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "CV de la luz entre la gente, población anual",
+    "plain": "El coeficiente de variación de la luz entre la gente: la dispersión sobre la media. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_theil_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_theil_tv",
+   "en": {
+    "name": "Theil T of light among people, yearly people",
+    "plain": "The Theil T index of light among people: 0 = equal; it adds up across units (within + between). With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Theil T de la luz entre la gente, población anual",
+    "plain": "El índice de Theil T de la luz entre la gente: 0 = igual; se suma entre unidades (dentro + entre). Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_atk05_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_atk05_tv",
+   "en": {
+    "name": "Atkinson (0.5) of light among people, yearly people",
+    "plain": "The Atkinson index (aversion 0.5) of light among people: the share of the mean an equal split could give up. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Atkinson (0,5) de la luz entre la gente, población anual",
+    "plain": "El índice de Atkinson (aversión 0,5) de la luz entre la gente: la parte de la media a la que un reparto igual podría renunciar. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_hoover_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_hoover_tv",
+   "en": {
+    "name": "Hoover of light among people, yearly people",
+    "plain": "The Hoover (Robin Hood) index of light among people: the share of light that would have to move for equality. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Hoover de la luz entre la gente, población anual",
+    "plain": "El índice de Hoover (Robin Hood) de la luz entre la gente: la parte de la luz que habría que mover para igualarla. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_top10_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_top10_tv",
+   "en": {
+    "name": "Top 10 % share of light among people, yearly people",
+    "plain": "The share of the person-weighted light (people times light) held by the best-lit tenth of the people. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Parte del 10 % superior de la luz entre la gente, población anual",
+    "plain": "La parte de la luz ponderada por personas que tiene el 10 % mejor iluminado de la gente. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_top1_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_top1_tv",
+   "en": {
+    "name": "Top 1 % share of light among people, yearly people",
+    "plain": "The share of the person-weighted light (people times light) held by the best-lit hundredth of the people. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Parte del 1 % superior de la luz entre la gente, población anual",
+    "plain": "La parte de la luz ponderada por personas que tiene el 1 % mejor iluminado de la gente. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_gini_lit_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_gini_lit_tv",
+   "en": {
+    "name": "Gini of light among people, lit only, yearly people",
+    "plain": "The Gini coefficient of light among people, lit observations only: inequality where there is light. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Gini de la luz entre la gente, solo iluminados, población anual",
+    "plain": "El coeficiente de Gini de la luz entre la gente, solo los iluminados: la desigualdad donde hay luz. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_theil_lit_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_theil_lit_tv",
+   "en": {
+    "name": "Theil T of light among people, lit only, yearly people",
+    "plain": "The Theil T index of light among people, lit observations only. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Theil T de la luz entre la gente, solo iluminados, población anual",
+    "plain": "El índice de Theil T de la luz entre la gente, solo los iluminados. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_mld_lit_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_pw_mld_lit_tv",
+   "en": {
+    "name": "MLD of light among people, lit only, yearly people",
+    "plain": "The mean log deviation of light among people, lit observations only: sensitive to the dimmest. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "DLM de la luz entre la gente, solo iluminados, población anual",
+    "plain": "La desviación logarítmica media de la luz entre la gente, solo los iluminados: sensible a los más oscuros. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_lpp_gini_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_gini_tv",
+   "en": {
+    "name": "Gini of light per person, yearly people",
+    "plain": "The Gini coefficient of light per person. 0 = equal; near 1 = all in one place. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Gini de la luz por persona, población anual",
+    "plain": "El coeficiente de Gini de la luz por persona. 0 = igual; cerca de 1 = todo en un lugar. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_theil_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_theil_tv",
+   "en": {
+    "name": "Theil T of light per person, yearly people",
+    "plain": "The Theil T index of light per person: 0 = equal; it adds up across units (within + between). With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Theil T de la luz por persona, población anual",
+    "plain": "El índice de Theil T de la luz por persona: 0 = igual; se suma entre unidades (dentro + entre). Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_atk05_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_atk05_tv",
+   "en": {
+    "name": "Atkinson (0.5) of light per person, yearly people",
+    "plain": "The Atkinson index (aversion 0.5) of light per person: the share of the mean an equal split could give up. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Atkinson (0,5) de la luz por persona, población anual",
+    "plain": "El índice de Atkinson (aversión 0,5) de la luz por persona: la parte de la media a la que un reparto igual podría renunciar. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_hoover_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_hoover_tv",
+   "en": {
+    "name": "Hoover of light per person, yearly people",
+    "plain": "The Hoover (Robin Hood) index of light per person: the share of light that would have to move for equality. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Hoover de la luz por persona, población anual",
+    "plain": "El índice de Hoover (Robin Hood) de la luz por persona: la parte de la luz que habría que mover para igualarla. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_top10_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_top10_tv",
+   "en": {
+    "name": "Top 10 % share of light per person, yearly people",
+    "plain": "The share of the light held by the tenth of the people with the most light per person. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Parte del 10 % superior de la luz por persona, población anual",
+    "plain": "La parte de la luz que tiene el 10 % de la gente con más luz por persona. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_top1_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_top1_tv",
+   "en": {
+    "name": "Top 1 % share of light per person, yearly people",
+    "plain": "The share of the light held by the hundredth of the people with the most light per person. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Parte del 1 % superior de la luz por persona, población anual",
+    "plain": "La parte de la luz que tiene el 1 % de la gente con más luz por persona. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_gini_lit_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_gini_lit_tv",
+   "en": {
+    "name": "Gini of light per person, lit only, yearly people",
+    "plain": "The Gini coefficient of light per person, lit observations only: inequality where there is light. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Gini de la luz por persona, solo iluminados, población anual",
+    "plain": "El coeficiente de Gini de la luz por persona, solo los iluminados: la desigualdad donde hay luz. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_theil_lit_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_theil_lit_tv",
+   "en": {
+    "name": "Theil T of light per person, lit only, yearly people",
+    "plain": "The Theil T index of light per person, lit observations only. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Theil T de la luz por persona, solo iluminados, población anual",
+    "plain": "El índice de Theil T de la luz por persona, solo los iluminados. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_mld_lit_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_lpp_mld_lit_tv",
+   "en": {
+    "name": "MLD of light per person, lit only, yearly people",
+    "plain": "The mean log deviation of light per person, lit observations only: sensitive to the dimmest. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "DLM de la luz por persona, solo iluminados, población anual",
+    "plain": "La desviación logarítmica media de la luz por persona, solo los iluminados: sensible a los más oscuros. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_nldi_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "ntl_nldi_tv",
+   "en": {
+    "name": "Night Light Development Index (NLDI), yearly people",
+    "plain": "The Night Light Development Index (Elvidge et al. 2012): how unevenly light is spread over the unit's people. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Índice de Desarrollo de Luz Nocturna (NLDI), población anual",
+    "plain": "El Índice de Desarrollo de Luz Nocturna (Elvidge et al. 2012): qué tan desigual se reparte la luz entre la gente de la unidad. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "nldi"
+   }
+  },
+  {
+   "v": "share_light_nopop_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "share_light_nopop_tv",
+   "en": {
+    "name": "Light where no one lives, yearly people",
+    "plain": "The share of the unit's light on pixels where no one lives (roads, mines, industry). With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Luz donde no vive nadie, población anual",
+    "plain": "La parte de la luz de la unidad en píxeles donde no vive nadie (caminos, minas, industria). Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "lpp"
+   }
+  },
+  {
+   "v": "primacy_pop_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "primacy_pop_tv",
+   "en": {
+    "name": "People in the brightest cluster, yearly people",
+    "plain": "The share of the unit's people living in its brightest lit place. With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Gente en el grupo más brillante, población anual",
+    "plain": "La parte de la gente de la unidad que vive en su lugar iluminado más brillante. Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "share",
+    "view": "spatial"
+   }
+  },
+  {
+   "v": "sett_pw_gini_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "sett_pw_gini_tv",
+   "en": {
+    "name": "Light per person between settlements (Gini), yearly people",
+    "plain": "How unequal the unit's lit settlements are in light per resident (weighted by their people). With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Luz por persona entre asentamientos (Gini), población anual",
+    "plain": "Qué tan desiguales son los asentamientos iluminados de la unidad en luz por habitante (ponderados por su gente). Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "settle"
+   }
+  },
+  {
+   "v": "sett_pw_theil_tv_rh",
+   "g": "ineq_tv",
+   "role": "value",
+   "stat": "sett_pw_theil_tv",
+   "en": {
+    "name": "Light per person between settlements (Theil T), yearly people",
+    "plain": "The Theil T index of light per resident across the unit's lit settlements (weighted by their people). With each year's people (2015-2024).",
+    "caveat": "2015-2024 only, with WorldPop's yearly estimates (which move with migration); in 2024 it equals the fixed-weight version."
+   },
+   "es": {
+    "name": "Luz por persona entre asentamientos (Theil T), población anual",
+    "plain": "El índice de Theil T de la luz por habitante entre los asentamientos iluminados de la unidad (ponderados por su gente). Con la población de cada año (2015-2024).",
+    "caveat": "Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "settle"
+   }
+  },
+  {
+   "v": "ntl_theil_within_rh",
+   "g": "ineq_decomp",
+   "role": "within",
+   "stat": "ntl_theil",
+   "en": {
+    "name": "Theil T of land light: part within units",
+    "plain": "For a department or Bolivia: the part of the index due to inequality inside its units. Within + between = the zone’s index.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Theil T de la luz de la tierra: parte dentro de las unidades",
+    "plain": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_theil_between_rh",
+   "g": "ineq_decomp",
+   "role": "between",
+   "stat": "ntl_theil",
+   "en": {
+    "name": "Theil T of land light: part between units",
+    "plain": "For a department or Bolivia: the part of the index due to differences between its units. Within + between = the zone’s index.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Theil T de la luz de la tierra: parte entre unidades",
+    "plain": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_mld_lit_within_rh",
+   "g": "ineq_decomp",
+   "role": "within",
+   "stat": "ntl_mld_lit",
+   "en": {
+    "name": "MLD of land light, lit only: part within units",
+    "plain": "For a department or Bolivia: the part of the index due to inequality inside its units. Within + between = the zone’s index.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "DLM de la luz de la tierra, solo iluminados: parte dentro de las unidades",
+    "plain": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_mld_lit_between_rh",
+   "g": "ineq_decomp",
+   "role": "between",
+   "stat": "ntl_mld_lit",
+   "en": {
+    "name": "MLD of land light, lit only: part between units",
+    "plain": "For a department or Bolivia: the part of the index due to differences between its units. Within + between = the zone’s index.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "DLM de la luz de la tierra, solo iluminados: parte entre unidades",
+    "plain": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "area",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl"
+   }
+  },
+  {
+   "v": "ntl_pw_theil_within_rh",
+   "g": "ineq_decomp",
+   "role": "within",
+   "stat": "ntl_pw_theil",
+   "en": {
+    "name": "Theil T of light among people: part within units",
+    "plain": "For a department or Bolivia: the part of the index due to inequality inside its units. Within + between = the zone’s index.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Theil T de la luz entre la gente: parte dentro de las unidades",
+    "plain": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_theil_between_rh",
+   "g": "ineq_decomp",
+   "role": "between",
+   "stat": "ntl_pw_theil",
+   "en": {
+    "name": "Theil T of light among people: part between units",
+    "plain": "For a department or Bolivia: the part of the index due to differences between its units. Within + between = the zone’s index.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Theil T de la luz entre la gente: parte entre unidades",
+    "plain": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_mld_lit_within_rh",
+   "g": "ineq_decomp",
+   "role": "within",
+   "stat": "ntl_pw_mld_lit",
+   "en": {
+    "name": "MLD of light among people, lit only: part within units",
+    "plain": "For a department or Bolivia: the part of the index due to inequality inside its units. Within + between = the zone’s index.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "DLM de la luz entre la gente, solo iluminados: parte dentro de las unidades",
+    "plain": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_pw_mld_lit_between_rh",
+   "g": "ineq_decomp",
+   "role": "between",
+   "stat": "ntl_pw_mld_lit",
+   "en": {
+    "name": "MLD of light among people, lit only: part between units",
+    "plain": "For a department or Bolivia: the part of the index due to differences between its units. Within + between = the zone’s index.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "DLM de la luz entre la gente, solo iluminados: parte entre unidades",
+    "plain": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_pw"
+   }
+  },
+  {
+   "v": "ntl_lpp_theil_within_rh",
+   "g": "ineq_decomp",
+   "role": "within",
+   "stat": "ntl_lpp_theil",
+   "en": {
+    "name": "Theil T of light per person: part within units",
+    "plain": "For a department or Bolivia: the part of the index due to inequality inside its units. Within + between = the zone’s index.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Theil T de la luz por persona: parte dentro de las unidades",
+    "plain": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_theil_between_rh",
+   "g": "ineq_decomp",
+   "role": "between",
+   "stat": "ntl_lpp_theil",
+   "en": {
+    "name": "Theil T of light per person: part between units",
+    "plain": "For a department or Bolivia: the part of the index due to differences between its units. Within + between = the zone’s index.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "Theil T de la luz por persona: parte entre unidades",
+    "plain": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_mld_lit_within_rh",
+   "g": "ineq_decomp",
+   "role": "within",
+   "stat": "ntl_lpp_mld_lit",
+   "en": {
+    "name": "MLD of light per person, lit only: part within units",
+    "plain": "For a department or Bolivia: the part of the index due to inequality inside its units. Within + between = the zone’s index.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "DLM de la luz por persona, solo iluminados: parte dentro de las unidades",
+    "plain": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  },
+  {
+   "v": "ntl_lpp_mld_lit_between_rh",
+   "g": "ineq_decomp",
+   "role": "between",
+   "stat": "ntl_lpp_mld_lit",
+   "en": {
+    "name": "MLD of light per person, lit only: part between units",
+    "plain": "For a department or Bolivia: the part of the index due to differences between its units. Within + between = the zone’s index.",
+    "caveat": ""
+   },
+   "es": {
+    "name": "DLM de la luz por persona, solo iluminados: parte entre unidades",
+    "plain": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona.",
+    "caveat": ""
+   },
+   "x": {
+    "family": "people",
+    "kind": "inequality",
+    "scale": "linear",
+    "unit": "ratio",
+    "view": "ntl_lpp"
+   }
+  }
+ ]
+}

@@ -22,6 +22,9 @@ const UNIT_COUNTS = __UNIT_COUNTS__;
 const YEAR_SPAN = __YEAR_SPAN__;
 // Smaller copies of the pictures under images/, made by site/build.mjs: {src: {widths, width, height, blur}}
 const IMAGE_VARIANTS = __IMAGE_VARIANTS__;
+// The files of every dataset under their real names ({csv, dta, gpkg, geojson, freq}), from the metadata
+const DOWNLOADS = __DOWNLOADS__;
+const isMonthly = (dataset) => DOWNLOADS[dataset]?.freq === 'monthly';
 const imageStem = (src) => `assets/img/${src.replace(/^images\//, '').replace(/\.webp$/, '')}`;
 // The <img> attributes that let the browser pick the copy it needs: src, srcSet, sizes, width and height
 const responsive = (src, sizes) => {
@@ -484,7 +487,7 @@ const CodeTabs = ({ code, idPrefix, itemId, slot = '' }) => {
   };
   return (
     <div>
-      <div role="tablist" aria-label={t('Code language')} className="flex gap-2 mb-3" onKeyDown={onKeyDown}>
+      <div role="tablist" aria-label={t('Code language')} className="flex flex-wrap gap-2 mb-3" onKeyDown={onKeyDown}>
         {tabs.map(([k, label]) => (
           <button key={k} role="tab" id={`${idPrefix}-tab-${k}`} aria-selected={active === k} aria-controls={`${idPrefix}-panel-${k}`}
                   tabIndex={active === k ? 0 : -1} onClick={() => setActive(k)}
@@ -1163,9 +1166,9 @@ const Hero = () => {
 
 const PILLARS = [
   { title: 'Indicators & Tools', href: '#indicators', image: 'images/pillar-indicators.webp', icon: Database, accent: 'text-teal-300', border: 'hover:border-teal-400/40',
-    text: 'Harmonized municipal panels: the SDG Atlas 2026’s goal indices and indicators near 2012 and near 2024, night-time lights, population and satellite embeddings, with the Python packages, Colab notebooks and Earth Engine apps to load, map and model them.' },
+    text: 'Harmonized municipal panels: the SDG Atlas 2026’s goal indices and indicators near 2012 and near 2024, NTL4Bolivia’s night-time lights year by year and month by month since 1992, population and satellite embeddings, with the Python packages, Colab notebooks and Earth Engine apps to load, map and model them.' },
   { title: 'GeoDevelopment Projects', href: HAS_SECTION.projects ? '#projects' : '#indicators', image: 'images/pillar-projects.webp', icon: FolderKanban, accent: 'text-sky-300', border: 'hover:border-sky-400/40',
-    text: 'Research projects that build on the observatory, from the subnational SDG Atlas to regional shocks and local pollution, each with its own website, data and methods.' },
+    text: 'Research projects that build on the observatory, from the subnational atlases of the SDGs and of night-time lights to regional shocks and local pollution, each with its own website, data and methods.' },
   { title: 'GeoDevelopment Insights', href: HAS_SECTION.insights ? '#insights' : '#indicators', image: 'images/pillar-insights.webp', icon: Lightbulb, accent: 'text-rose-300', border: 'hover:border-rose-400/40',
     text: 'Research that uses the observatory’s data, summarized in plain language with links to the papers, so every audience can learn from it.' },
 ];
@@ -1331,11 +1334,17 @@ const PackageWorkflow = ({ current, compact = false }) => (
 // download buttons point at the site's own copy (relative to <base>; the deploy serves every tracked
 // file), so the browser saves them instead of showing them; code reads them from RAW_URL
 const WIDE_FORMATS = [['gpkg', 'GeoPackage'], ['geojson', 'GeoJSON']];
-const wideFileUrl = (dataset, scale, ext) => `data/${dataset}/${scale}/${dataset}_wide.${ext}`;
-// The panel itself (one row per unit and year): the CSV, and the Stata file (format 118: names, labels,
-// notes, value-labelled codes, declared as a panel), written by the package's build
+const wideFileUrl = (dataset, scale, ext) => DOWNLOADS[dataset]?.[ext] || `data/${dataset}/${scale}/${dataset}_wide.${ext}`;
+// The panel itself (one row per unit and year, or month): the CSV, and the Stata file (format 118: names,
+// labels, notes, value-labelled codes, declared as a panel), written by the package's build. A monthly
+// dataset's are compressed (.csv.gz, .dta.zip)
 const PANEL_FORMATS = [['csv', 'CSV'], ['dta', 'Stata']];
-const panelFileUrl = (dataset, scale, ext) => `data/${dataset}/${scale}/${dataset}.${ext}`;
+const panelFileUrl = (dataset, scale, ext) => DOWNLOADS[dataset]?.[ext] || `data/${dataset}/${scale}/${dataset}.${ext}`;
+// A wide column's name for the headline variable and period of geo:map: ntl_mean_2024, ntl_mean_2024m12
+const wideColumn = (pkg) => {
+  const m = pkg?.['geo:map'] || {};
+  return `${m.variable || 'variable'}_${m.year ? String(m.year).replace('-', 'm') : 'year'}`;
+};
 // "Open in GeoLibre" (indicators with `geolibre`): GeoLibre, the open-source GIS in the browser, opens the
 // project file site/geolibre.mjs writes (the wide GeoJSON, styled on the headline variable; in the page's
 // language, since the Spanish site has its own copy, labels included).
@@ -1356,7 +1365,7 @@ const datasetLinks = (item, dataset = item.dataset || item.datasets[0]) => [
   ...(item.aiPrompts ? [{ label: t('AI Notebook'), url: aiNotebookUrl(item), Icon: ColabIcon }] : []),
   ...(item.scale ? [
     ...WIDE_FORMATS.map(([ext, label]) => ({ label, url: wideFileUrl(dataset, item.scale, ext), download: true, what: t('(wide, with boundaries)') })),
-    ...PANEL_FORMATS.map(([ext, label]) => ({ label, url: panelFileUrl(dataset, item.scale, ext), download: true, what: t('(panel: one row per unit and year)') })),
+    ...PANEL_FORMATS.map(([ext, label]) => ({ label, url: panelFileUrl(dataset, item.scale, ext), download: true, what: isMonthly(dataset) ? t('(panel: one row per unit and month)') : t('(panel: one row per unit and year)') })),
   ] : []),
   { label: 'GitHub', url: `${REPO_URL}/tree/main/data/${dataset}`, Icon: Github },
 ];
@@ -1491,8 +1500,8 @@ const IndicatorsSection = () => {
               <Layers size={20} className="text-amber-400 flex-shrink-0 mt-0.5" />
               <p className="text-sm text-amber-100/80">
                 {language() === 'es'
-                  ? <><strong className="text-amber-200">Un sistema de ID para todas las escalas.</strong> Cada unidad tiene un geo ID que se anida por prefijo: el municipio <code>BO-04-17-04</code> (Nuestra Señora de La Paz) está en la provincia <code>BO-04-17</code> (Murillo), que está en el departamento <code>BO-04</code> (La Paz) y en Bolivia (<code>BO</code>). <a className="underline" href={`${REPO_URL}/blob/main/geo/units.csv`} target="_blank" rel="noopener noreferrer">geo/units.csv<span className="sr-only"> {t('(opens in a new tab)')}</span></a> vincula cada ID con su nombre y con sus códigos de GADM, del INE y de DS4Bolivia, y el <a className="underline" href="tools/geo4bolivia-package/">paquete de Python geo4bolivia</a> carga, vincula y agrega datos entre escalas. Los mapas municipales se nombran por su número de unidades: <code>map343</code>, los {UNIT_COUNTS.map343} municipios y autonomías indígenas del Atlas de los ODS 2026 (el mapa de 2025 de SDSN Bolivia), en {UNIT_COUNTS.province} provincias y {UNIT_COUNTS.department} departamentos, y <code>map339</code>, los {UNIT_COUNTS.map339} municipios del mapa de 2015 sobre el que se calcularon la población, las luces nocturnas y los embeddings satelitales. Un municipio conserva su geo ID en ambos mapas, y cada conjunto de datos registra el mapa en el que está. <a className="underline" href={`${REPO_URL}/blob/main/docs/data-infrastructure.md`} target="_blank" rel="noopener noreferrer">Cómo funciona la base de datos<span className="sr-only"> {t('(opens in a new tab)')}</span></a>.</>
-                  : <><strong className="text-amber-200">One ID system for every scale.</strong> Every unit has a geo ID that nests by prefix: municipality <code>BO-04-17-04</code> (Nuestra Señora de La Paz) lies in province <code>BO-04-17</code> (Murillo), which lies in department <code>BO-04</code> (La Paz) and in Bolivia (<code>BO</code>). <a className="underline" href={`${REPO_URL}/blob/main/geo/units.csv`} target="_blank" rel="noopener noreferrer">geo/units.csv<span className="sr-only"> {t('(opens in a new tab)')}</span></a> links each ID to its name and to its GADM, INE and DS4Bolivia codes, and the <a className="underline" href="tools/geo4bolivia-package/">geo4bolivia Python package</a> loads, links and aggregates data across scales. Municipal maps are named by their number of units: <code>map343</code>, the {UNIT_COUNTS.map343} municipalities and indigenous autonomies of the SDG Atlas 2026 (SDSN Bolivia’s map of 2025), in {UNIT_COUNTS.province} provinces and {UNIT_COUNTS.department} departments, and <code>map339</code>, the {UNIT_COUNTS.map339} municipalities of the 2015 map on which the population, night-time lights and satellite embeddings were computed. A municipality keeps its geo ID on both maps, and each dataset records the map it is on. <a className="underline" href={`${REPO_URL}/blob/main/docs/data-infrastructure.md`} target="_blank" rel="noopener noreferrer">How the database works<span className="sr-only"> {t('(opens in a new tab)')}</span></a>.</>}</p>
+                  ? <><strong className="text-amber-200">Un sistema de ID para todas las escalas.</strong> Cada unidad tiene un geo ID que se anida por prefijo: el municipio <code>BO-04-17-04</code> (Nuestra Señora de La Paz) está en la provincia <code>BO-04-17</code> (Murillo), que está en el departamento <code>BO-04</code> (La Paz) y en Bolivia (<code>BO</code>). <a className="underline" href={`${REPO_URL}/blob/main/geo/units.csv`} target="_blank" rel="noopener noreferrer">geo/units.csv<span className="sr-only"> {t('(opens in a new tab)')}</span></a> vincula cada ID con su nombre y con sus códigos de GADM, del INE y de DS4Bolivia, y el <a className="underline" href="tools/geo4bolivia-package/">paquete de Python geo4bolivia</a> carga, vincula y agrega datos entre escalas. Los mapas municipales se nombran por su número de unidades: <code>map343</code>, los {UNIT_COUNTS.map343} municipios y autonomías indígenas del Atlas de los ODS 2026 (el mapa de 2025 de SDSN Bolivia), en {UNIT_COUNTS.province} provincias y {UNIT_COUNTS.department} departamentos, y <code>map339</code>, los {UNIT_COUNTS.map339} municipios del mapa de 2015 sobre el que se calcularon la población y los embeddings satelitales. Las luces nocturnas de NTL4Bolivia están en <code>map343</code>, con los valores propios de NTL4Bolivia para los departamentos y el país. Un municipio conserva su geo ID en ambos mapas, y cada conjunto de datos registra el mapa en el que está. <a className="underline" href={`${REPO_URL}/blob/main/docs/data-infrastructure.md`} target="_blank" rel="noopener noreferrer">Cómo funciona la base de datos<span className="sr-only"> {t('(opens in a new tab)')}</span></a>.</>
+                  : <><strong className="text-amber-200">One ID system for every scale.</strong> Every unit has a geo ID that nests by prefix: municipality <code>BO-04-17-04</code> (Nuestra Señora de La Paz) lies in province <code>BO-04-17</code> (Murillo), which lies in department <code>BO-04</code> (La Paz) and in Bolivia (<code>BO</code>). <a className="underline" href={`${REPO_URL}/blob/main/geo/units.csv`} target="_blank" rel="noopener noreferrer">geo/units.csv<span className="sr-only"> {t('(opens in a new tab)')}</span></a> links each ID to its name and to its GADM, INE and DS4Bolivia codes, and the <a className="underline" href="tools/geo4bolivia-package/">geo4bolivia Python package</a> loads, links and aggregates data across scales. Municipal maps are named by their number of units: <code>map343</code>, the {UNIT_COUNTS.map343} municipalities and indigenous autonomies of the SDG Atlas 2026 (SDSN Bolivia’s map of 2025), in {UNIT_COUNTS.province} provinces and {UNIT_COUNTS.department} departments, and <code>map339</code>, the {UNIT_COUNTS.map339} municipalities of the 2015 map on which the population and satellite embeddings were computed. NTL4Bolivia’s night-time lights are on <code>map343</code>, with NTL4Bolivia’s own values for the departments and the country. A municipality keeps its geo ID on both maps, and each dataset records the map it is on. <a className="underline" href={`${REPO_URL}/blob/main/docs/data-infrastructure.md`} target="_blank" rel="noopener noreferrer">How the database works<span className="sr-only"> {t('(opens in a new tab)')}</span></a>.</>}</p>
             </div>
           </div>
         </AnimateIn>
@@ -1951,6 +1960,23 @@ const SourceCard = ({ source }) => (
   </li>
 );
 
+// The variables of a dataset: its first resource's, then those only its coarser resources have (e.g. the
+// within- and between-department parts of an inequality measure, published by departments and country)
+const tableFields = (pkg) => {
+  const own = pkg.resources[0].schema.fields;
+  const names = new Set(own.map((f) => f.name));
+  const more = [];
+  for (const res of pkg.resources.slice(1)) {
+    for (const f of res.schema?.fields || []) {
+      if (names.has(f.name) || f['geo:role']) continue;
+      names.add(f.name);
+      more.push({ ...f, scales: pkg.resources.slice(1).filter((r) => r.schema?.fields?.some((g) => g.name === f.name)).map((r) => r['geo:scale']) });
+    }
+  }
+  return [...own, ...more];
+};
+const SCALE_NAMES = { department: 'departments', country: 'country', province: 'provinces' };
+
 const VariableTable = ({ pkg, heading }) => (
   <div>
     {heading && <h3 className="text-lg font-semibold text-white mb-3"><code className="text-brand-turquoise text-base">{pkg.name}</code> · {pkg.title}</h3>}
@@ -1962,9 +1988,10 @@ const VariableTable = ({ pkg, heading }) => (
             <tr><th scope="col" className="px-4 py-3">{t('Name')}</th><th scope="col" className="px-4 py-3">{t('Label')}</th><th scope="col" className="px-4 py-3">{t('Description')}</th></tr>
           </thead>
           <tbody className="divide-y divide-white/5">
-            {pkg.resources[0].schema.fields.map((f) => (
+            {tableFields(pkg).map((f) => (
               <tr key={f.name}>
-                <td className="px-4 py-3 align-top"><code className="text-brand-turquoise text-xs font-bold whitespace-nowrap">{f.name}</code></td>
+                <td className="px-4 py-3 align-top"><code className="text-brand-turquoise text-xs font-bold whitespace-nowrap">{f.name}</code>
+                  {f.scales && <span className="block text-[11px] text-salt-400 mt-1">{t('only in the files of: {scales}', { scales: f.scales.map((sc) => t(SCALE_NAMES[sc] || sc)).join(', ') })}</span>}</td>
                 <td className="px-4 py-3 align-top text-salt-100 min-w-[10rem]">{f.title}</td>
                 <td className="px-4 py-3 align-top text-salt-300 min-w-[18rem]">{f.description}</td>
               </tr>
@@ -2154,12 +2181,14 @@ const IndicatorDetail = ({ item }) => {
                 </a>
               )))}
             </div>
-            <p className="text-xs text-salt-400 mt-2">{t('One row per municipality and a column per variable and year (e.g. {col}), with boundaries. The GeoPackage also describes every column (table variables); the GeoJSON has lighter boundaries for web maps.', { col: `${(meta.packages[0]?.['geo:map']?.variable) || 'variable'}_${(meta.packages[0]?.['geo:map']?.year) || 'year'}` })}</p>
+            <p className="text-xs text-salt-400 mt-2">{isMonthly(ids[0])
+              ? t('One row per municipality and a column per variable and month (e.g. {col}) for the headline variables, with boundaries. The GeoPackage also describes every column (table variables); the GeoJSON has lighter boundaries for web maps.', { col: wideColumn(meta.packages[0]) })
+              : t('One row per municipality and a column per variable and year (e.g. {col}), with boundaries. The GeoPackage also describes every column (table variables); the GeoJSON has lighter boundaries for web maps.', { col: wideColumn(meta.packages[0]) })}</p>
           </div>
         )}
         {item.scale && (
           <div className="mt-4">
-            <p className="text-xs font-semibold text-salt-200 mb-2">{t('Download the panel (one row per municipality and year)')}</p>
+            <p className="text-xs font-semibold text-salt-200 mb-2">{isMonthly(ids[0]) ? t('Download the panel (one row per municipality and month)') : t('Download the panel (one row per municipality and year)')}</p>
             <div className="grid grid-cols-2 gap-2">
               {ids.flatMap((id) => PANEL_FORMATS.map(([ext, label]) => (
                 <a key={`${id}-${ext}`} href={panelFileUrl(id, item.scale, ext)} download
@@ -2168,7 +2197,9 @@ const IndicatorDetail = ({ item }) => {
                 </a>
               )))}
             </div>
-            <p className="text-xs text-salt-400 mt-2">{t('The Stata file (Stata 14 or later) has the names of the places, a label for every variable and notes on how it was built, and opens declared as a panel (xtset unit_id year).')}</p>
+            <p className="text-xs text-salt-400 mt-2">{isMonthly(ids[0])
+              ? t('Both files are compressed: the CSV as .csv.gz, which pandas reads as it is (elsewhere, decompress it with gunzip or 7-Zip), and the Stata file as .dta.zip (in Stata, unzipfile). The Stata file (Stata 14 or later) has the names of the places, a label for every variable and notes on how it was built, and opens declared as a monthly panel (xtset unit_id ym, ym in %tm).')
+              : t('The Stata file (Stata 14 or later) has the names of the places, a label for every variable and notes on how it was built, and opens declared as a panel (xtset unit_id year).')}</p>
           </div>
         )}
         {ids.map((id) => (

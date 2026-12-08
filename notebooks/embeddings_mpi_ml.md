@@ -17,7 +17,7 @@ kernelspec:
 
 Part of the [GeoDevelopment Observatory of Bolivia](https://quarcs-lab.github.io/gdo4bolivia/).
 
-Can satellite imagery predict poverty where surveys are missing? This notebook trains machine-learning models to predict the **Multidimensional Poverty Index** (`sdg1_2_mpi`, 0–1; **higher = poorer**) of Bolivia's municipalities from the 64 dimensions of Google's **satellite embeddings** (`emb` and `embpw`, 2017), and compares them with a baseline built on **night-time lights and population**. The poverty index comes from the *Atlas de los ODS en Bolivia 2026* (SDSN Bolivia), computed from the population censuses of **2012 and 2024**, so the same imagery is used to predict poverty at both dates.
+Can satellite imagery predict poverty where surveys are missing? This notebook trains machine-learning models to predict the **Multidimensional Poverty Index** (`sdg1_2_mpi`, 0–1; **higher = poorer**) of Bolivia's municipalities from the 64 dimensions of Google's **satellite embeddings** (`emb`, 2017), and compares them with a baseline built on **night-time lights and population**. The poverty index comes from the *Atlas de los ODS en Bolivia 2026* (SDSN Bolivia), computed from the population censuses of **2012 and 2024**, so the same imagery is used to predict poverty at both dates.
 
 Outline:
 
@@ -30,9 +30,9 @@ Outline:
 
 It builds on DS4Bolivia's `run_poverty_prediction.py` script, with different targets, a spatial validation and a lights baseline.
 
-**Why 339 municipalities.** The poverty index follows SDSN Bolivia's 2025 map of **343** municipalities and indigenous autonomies (GAIOC), `map343`. The embeddings, lights and population were computed by DS4Bolivia on the polygons of the older 2015 map, so they are published on that map, `map339`, for its **339 municipalities**. The two maps share geo IDs: the 339 municipalities kept theirs in 2025. Four units were created after 2012 (TIOC-Raqaypampa, San Pedro de Macha, TIOC-Jatun Ayllu Yura and TIOC-Territorio Indígena Multiétnico) and have no features; the six municipalities they were carved from (Mizque, Colquechaca, Porco, Tomave, San Ignacio and Santa Ana) keep features that describe their 2015 territory. The models use the 339 units with both, and the spatial checks use the 2015 map (`map="map339"`), the polygons the features belong to.
+**Why 339 municipalities.** The poverty index follows SDSN Bolivia's 2025 map of **343** municipalities and indigenous autonomies (GAIOC), `map343`, and so do the night-time lights of [NTL4Bolivia](https://doi.org/10.5281/zenodo.24919719) (`ntl_viirs`, Mendez 2026, from the VIIRS-like light of Cheng et al. 2026). The embeddings and population were computed by DS4Bolivia on the polygons of the older 2015 map, so they are published on that map, `map339`, for its **339 municipalities**. The two maps share geo IDs: the 339 municipalities kept theirs in 2025, so all the tables join on `geo_id`. Four units were created after 2012 (TIOC-Raqaypampa, San Pedro de Macha, TIOC-Jatun Ayllu Yura and TIOC-Territorio Indígena Multiétnico) and have no embeddings; the six municipalities they were carved from (Mizque, Colquechaca, Porco, Tomave, San Ignacio and Santa Ana) keep embeddings and population that describe their 2015 territory. The models use the 339 units with every feature, and the spatial checks use the 2015 map (`map="map339"`), the polygons most features belong to.
 
-**A caveat on timing.** The embeddings summarise imagery of **2017**, which lies between the two censuses: five years after 2012 and seven before 2024. The models therefore predict poverty from a landscape observed at a different date. Settlements, roads and land cover change slowly, so the embeddings still carry information about living conditions at both dates, but the mismatch is a limitation. The lights and population baseline is aligned as closely as the data allow: 2012 for the 2012 target and 2020, the latest year available, for the 2024 target.
+**A caveat on timing.** The embeddings summarise imagery of **2017**, which lies between the two censuses: five years after 2012 and seven before 2024. The models therefore predict poverty from a landscape observed at a different date. Settlements, roads and land cover change slowly, so the embeddings still carry information about living conditions at both dates, but the mismatch is a limitation. The lights and population baseline is aligned as closely as the data allow: lights of 2013 (2012 covers only April to December) and population of 2012 for the 2012 target; lights of 2024 and population of 2020, the latest year of the population series, for the 2024 target.
 
 +++
 
@@ -77,20 +77,21 @@ Everything is keyed by `geo_id`. The poverty index is stored at two nominal year
 
 ```{code-cell} ipython3
 TARGETS = [2012, 2024]
-LIGHTS_YEAR = {2012: 2012, 2024: 2020}      # lights and population: latest year <= target
+LIGHTS_YEAR = {2012: 2013, 2024: 2024}      # lights: the first full VIIRS year, and the census year
+POP_YEAR = {2012: 2012, 2024: 2020}         # population: latest year <= target
 
 mpi = geo.load("sdg01", variables="sdg1_2_mpi", wide="sdg1_2_mpi", groups=["department"])
-ntl = geo.load("ntl", variables="ln_t400NTLpc", wide="ln_t400NTLpc")
-pop = geo.load("pop", variables="pop", wide="pop")
-emb = geo.load("emb", years=2017).set_index("geo_id")
+ntl = geo.load("ntl_viirs", variables="ntl_mean", wide="ntl_mean")       # map343
+pop = geo.load("pop", variables="pop", wide="pop")                       # map339
+emb = geo.load("emb", years=2017).set_index("geo_id")                    # map339
 
 print("Units with MPI:", mpi["geo_id"].nunique(), "| with embeddings:", emb.index.nunique(),
-      "| with lights:", ntl["geo_id"].nunique())
+      "| with lights:", ntl["geo_id"].nunique(), "| with population:", pop["geo_id"].nunique())
 
 df = (mpi.merge(ntl, on="geo_id").merge(pop, on="geo_id")
          .merge(emb[[]], left_on="geo_id", right_index=True))         # keep units with embeddings
 for t in TARGETS:
-    df[f"ln_pop{LIGHTS_YEAR[t]}"] = np.log(df[f"pop{LIGHTS_YEAR[t]}"])
+    df[f"ln_pop{POP_YEAR[t]}"] = np.log(df[f"pop{POP_YEAR[t]}"])
 
 DIMS = [f"A{i:02d}" for i in range(64)]
 X_emb = emb.loc[df["geo_id"], DIMS].to_numpy()                          # area-weighted
@@ -99,7 +100,7 @@ y = {t: df[f"sdg1_2_mpi{t}"].to_numpy() for t in TARGETS}
 groups = df["department"].to_numpy()
 
 print("Sample:", len(df), "municipalities | missing values:",
-      int(df.filter(regex="sdg1_2_mpi|ln_t400NTLpc|ln_pop").isna().sum().sum()),
+      int(df.filter(regex="sdg1_2_mpi|ntl_mean|ln_pop").isna().sum().sum()),
       int(np.isnan(X_emb).sum()), int(np.isnan(X_embpw).sum()))
 for t in TARGETS:
     print(f"MPI {t}: mean {y[t].mean():.3f}, sd {y[t].std():.3f}, range {y[t].min():.3f}-{y[t].max():.3f}")
@@ -108,11 +109,11 @@ print(f"Correlation of MPI 2012 with MPI 2024: {np.corrcoef(y[2012], y[2024])[0,
 
 Among the 339 units, mean poverty fell from 0.232 in 2012 to 0.062 in 2024, and its standard deviation from 0.103 to 0.042, so the 2024 target has a much smaller variance. The ordering of municipalities changed less: the two targets are correlated at 0.86. R² (the share of each target's own variance explained) is comparable across the two targets; RMSE and MAE are not.
 
-The four feature sets, for each target (the lights and population columns change with the target year):
+The four feature sets, for each target (the lights and population columns change with the target year). Lights enter as the mean light over the unit's land (`ntl_mean`, nW/cm²/sr) rather than its log: tree ensembles split on the order of the values, which a log does not change, and the level keeps the municipalities that recorded no light at all (a mean of 0, without a logarithm).
 
 ```{code-cell} ipython3
 def feature_sets(t):
-    lp = [f"ln_t400NTLpc{LIGHTS_YEAR[t]}", f"ln_pop{LIGHTS_YEAR[t]}"]
+    lp = [f"ntl_mean{LIGHTS_YEAR[t]}", f"ln_pop{POP_YEAR[t]}"]
     return {
         "Lights + population":               df[lp].to_numpy(),
         "Embeddings, area-weighted":         X_emb,
@@ -202,23 +203,23 @@ plt.show()
 
 **Random 5-fold CV, MPI 2012.**
 
-- The lights-and-population baseline explains about a third of the variance in poverty with the random forest (R² 0.38) and less with XGBoost (0.31).
+- The lights-and-population baseline explains about a third of the variance in poverty with the random forest (R² 0.36) and a quarter with XGBoost (0.26).
 - Area-weighted embeddings do no better (0.32–0.35).
-- **Population-weighted embeddings do much better** (0.50–0.55, RMSE 0.070–0.073 against 0.081 for the random-forest baseline). Averaging the imagery where people live, rather than over forests, salt flats and mountains, is what makes the embeddings informative about living conditions.
-- Adding lights and population to them gives the best fit: **R² 0.64 with XGBoost** (RMSE 0.062, MAE 0.049) and 0.56 with the random forest.
+- **Population-weighted embeddings do much better** (0.50–0.55, RMSE 0.070–0.073 against 0.083 for the random-forest baseline). Averaging the imagery where people live, rather than over forests, salt flats and mountains, is what makes the embeddings informative about living conditions.
+- Adding lights and population to them gives the best fit: **R² 0.65 with XGBoost** (RMSE 0.061, MAE 0.049) and 0.57 with the random forest.
 
 **Random 5-fold CV, MPI 2024.** The ranking of the feature sets is the same, at lower levels.
 
-- Lights and population (2020) carry little information about poverty in 2024 (R² 0.20 with the random forest, 0.12 with XGBoost).
-- Area-weighted embeddings reach 0.31–0.34, population-weighted ones 0.43–0.46, and with lights and population **0.52 with XGBoost** (RMSE 0.029, MAE 0.021) and 0.48 with the random forest.
+- Lights (2024) and population (2020) carry little information about poverty in 2024 (R² 0.13 with the random forest, 0.035 with XGBoost).
+- Area-weighted embeddings reach 0.31–0.34, population-weighted ones 0.43–0.46, and with lights and population **0.53 with XGBoost** (RMSE 0.029, MAE 0.021) and 0.48 with the random forest.
 
 **Spatial CV (leave one department out).** Every model loses most of its accuracy.
 
-- For 2012 the best is XGBoost with population-weighted embeddings and lights (R² 0.32, RMSE 0.085), closely followed by the random forest (0.31). Population-weighted embeddings alone and the random-forest baseline reach about 0.21; area-weighted embeddings only 0.03–0.06, and the XGBoost baseline 0.01.
-- For 2024 the best is the random forest with population-weighted embeddings and lights (R² 0.20, RMSE 0.037), against 0.17 for XGBoost. Area-weighted embeddings explain nothing (−0.04 to 0.01) and the lights baseline is no better (0.01 and −0.03), so it predicts an unseen department no better than the national mean would.
+- For 2012 the best is XGBoost with population-weighted embeddings and lights (R² 0.43, RMSE 0.078), ahead of the random forest (0.32). Population-weighted embeddings alone reach about 0.21 and the baselines 0.24 (random forest) and 0.14 (XGBoost); area-weighted embeddings only 0.03–0.06.
+- For 2024 the best is again XGBoost with population-weighted embeddings and lights (R² 0.25, RMSE 0.036), against 0.23 for the random forest. Area-weighted embeddings explain nothing (−0.04 to 0.01) and the lights baseline is no better (0.04 and −0.065), so it predicts an unseen department no better than the national mean would.
 - Much of what the models learn under random CV is therefore regional: they recognise the poverty level of a department from its neighbours in the training set, and that knowledge does not transfer to a department they have never seen.
 
-The two algorithms perform similarly. XGBoost is better under random CV with every embedding set, while under spatial CV the lead changes with the target; neither was tuned.
+The two algorithms perform similarly. XGBoost is better under random CV with every embedding set and under spatial CV with the combined set, while the random forest does better with lights and population alone; neither was tuned.
 
 +++
 
@@ -298,7 +299,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-The figure shows XGBoost with population-weighted embeddings and lights, the model with the best average R² over the two targets and the two designs (0.41, against 0.39 for the random forest).
+The figure shows XGBoost with population-weighted embeddings and lights, the model with the best average R² over the two targets and the two designs (0.47, against 0.40 for the random forest).
 
 - **Under random CV** the points follow the diagonal but are compressed towards the mean, as is typical of tree ensembles. The poorest municipalities (MPI above about 0.4 in 2012 and 0.15 in 2024) are predicted too low and the least poor ones too high.
 - **Under spatial CV** the cloud is much wider, and colours separate. In both years many La Paz municipalities are predicted poorer than they are, while the poorest municipalities of Chuquisaca (and, in 2012, of Pando) are predicted far less poor.
@@ -352,19 +353,19 @@ for t in TARGETS:
 
 Coipasa (Oruro) touches no other municipality, because the Coipasa salt flat, a hole in the map, surrounds it; the package links it to its nearest unit, as the description of the weights says.
 
-- **Under random CV** the residuals are small and only weakly clustered for 2012 (Moran's I = 0.088, p = 0.007), and not clustered for 2024 (I = 0.022, p = 0.238).
-- **Under spatial CV** they are strongly clustered (I = 0.445 for 2012 and 0.351 for 2024, both p = 0.001). The errors are shared by whole departments: the model carries the poverty level of the training departments into the held-out one.
-- **2012.** **Pando** is the hardest department (RMSE 0.126): it is poorer than predicted by 0.086 on average, and Sena and San Pedro by about 0.23–0.24. Chuquisaca (+0.066 on average; Azurduy +0.19) and two Oruro municipalities (El Choro, Toledo) are also poorer than predicted. Tarija (−0.086) and **La Paz** (−0.066) are less poor than predicted; in La Paz the largest errors are in the Yungas and the mining valleys (Yanacachi −0.28, Cajuata, Quime, Tipuani, Irupana), predicted about 0.19–0.28 too poor.
-- **2024.** The errors are smaller in absolute terms (department RMSEs 0.021–0.048), as the target itself varies less, but the pattern persists: La Paz is again less poor than predicted (−0.030 on average; Yanacachi, Tipuani, Coripata and Coroico in the Yungas), and Chuquisaca poorer (+0.022; Azurduy, Incahuasi, Poroma). El Choro (Oruro) has the largest positive residual (+0.16). Pando's bias has gone (−0.017).
+- **Under random CV** the residuals are small and only weakly clustered for 2012 (Moran's I = 0.077, p = 0.012), and not clustered for 2024 (I = 0.033, p = 0.141).
+- **Under spatial CV** they are strongly clustered (I = 0.365 for 2012 and 0.327 for 2024, both p = 0.001). The errors are shared by whole departments: the model carries the poverty level of the training departments into the held-out one.
+- **2012.** **Pando** is the hardest department (RMSE 0.117): it is poorer than predicted by 0.077 on average, Sena by 0.26 and San Pedro by 0.21. Chuquisaca (+0.064 on average; Azurduy +0.22, Poroma +0.17) and El Choro in Oruro (+0.21) are also poorer than predicted. Tarija (−0.071) and **La Paz** (−0.037) are less poor than predicted; in La Paz the largest errors are in the Yungas (Yanacachi −0.24, Coripata, Cajuata and Mapiri about −0.18), predicted far too poor, and so is Trigal in the Santa Cruz valleys (−0.18).
+- **2024.** The errors are smaller in absolute terms (department RMSEs 0.020–0.047), as the target itself varies less, but the pattern persists: La Paz is again less poor than predicted (−0.022 on average; Yanacachi, Papel Pampa, Coroico, Jesús de Machaka, Mapiri), and Chuquisaca poorer (+0.024; Incahuasi, Poroma, Azurduy). El Choro (Oruro) has the largest positive residual (+0.16), followed by Incahuasi (+0.12). Pando's bias has gone (−0.010).
 
 +++
 
 ## 7. Summary
 
-- **Satellite embeddings carry real information about poverty.** Under random cross-validation, population-weighted embeddings explain about half of the variance in municipal MPI in 2012 (R² 0.50–0.55), against a third or less for night-time lights and population (0.31–0.38); combining both reaches 0.64.
-- **The same imagery also predicts poverty in 2024**, at a lower level: 0.43–0.46 with population-weighted embeddings and 0.52 combined, while lights and population alone explain little (0.12–0.20). Poverty in 2024 is much lower and more compressed, which leaves less variance for any feature to explain.
+- **Satellite embeddings carry real information about poverty.** Under random cross-validation, population-weighted embeddings explain about half of the variance in municipal MPI in 2012 (R² 0.50–0.55), against a third or less for night-time lights and population (0.26–0.36); combining both reaches 0.65.
+- **The same imagery also predicts poverty in 2024**, at a lower level: 0.43–0.46 with population-weighted embeddings and 0.53 combined, while lights and population alone explain little (0.035–0.13). Poverty in 2024 is much lower and more compressed, which leaves less variance for any feature to explain.
 - **How the embeddings are aggregated matters.** Population-weighted averages clearly beat area-weighted ones (0.50–0.55 against 0.32–0.35 in 2012; 0.43–0.46 against 0.31–0.34 in 2024).
-- **Predicting an unseen region is much harder.** With whole departments held out, the best R² falls to 0.32 (2012) and 0.20 (2024), and errors cluster by department. These models can fill gaps *within* regions that have survey data. They should not be used to map poverty blindly in a region with no ground truth, unless some local data are available to calibrate them.
-- **Caveats.** The embeddings describe 2017, between the two censuses. There are only 339 observations (the four units created after 2012 have no features, and the six that lost territory to them are described by their 2015 territory) and the hyperparameters were not tuned. Importances are indicative, and the predictions are associations, not causal effects.
+- **Predicting an unseen region is much harder.** With whole departments held out, the best R² falls to 0.43 (2012) and 0.25 (2024), and errors cluster by department. These models can fill gaps *within* regions that have survey data. They should not be used to map poverty blindly in a region with no ground truth, unless some local data are available to calibrate them.
+- **Caveats.** The embeddings describe 2017, between the two censuses. There are only 339 observations (the four units created after 2012 have no embeddings, and the six that lost territory to them are described by their 2015 territory) and the hyperparameters were not tuned. Importances are indicative, and the predictions are associations, not causal effects.
 
 Related notebooks: `esda_heterogeneity` (how the lights–poverty relationship varies across space), `esda_inequality` and `sdg_dynamics` (how the SDG indices and poverty changed between 2012 and 2024).

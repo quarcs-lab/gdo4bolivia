@@ -20,7 +20,7 @@ Part of the [GeoDevelopment Observatory of Bolivia](https://quarcs-lab.github.io
 How unequal are Bolivia's municipalities, how much of that inequality is regional, and did it change as poverty fell? This notebook measures inequality in two indicators with the [`geo4bolivia`](https://quarcs-lab.github.io/geo4bolivia/) package:
 
 - **Multidimensional poverty** (`sdg1_2_mpi`, Multidimensional Poverty Index, 0–1; **higher = poorer**) of the *Atlas de los ODS en Bolivia 2026* (SDSN Bolivia), computed from the population censuses of 2012 and 2024, for all **343 municipalities and indigenous autonomies**, in **both periods**.
-- **Night-time lights per capita** (`ln_t400NTLpc`, the Hodrick–Prescott trend of log lights per person), every year from 2012 to 2020. Lights and the WorldPop population behind them were computed on the 2015 municipal map, `map339`, and cover its **339 units**: the 4 units created since have no data, and the 6 municipalities that later lost territory to them (Colquechaca, Mizque, Porco, Tomave, San Ignacio, Santa Ana) are described by their 2015 territory. Every result for lights is computed on those 339 units, on the 2015 map.
+- **Night-time lights** (`ntl_mean`, the mean light over each unit's land, in nW/cm²/sr) of [NTL4Bolivia](https://doi.org/10.5281/zenodo.24919719), the Subnational Nighttime Lights Atlas of Bolivia (Mendez 2026), built from the VIIRS-like light of Cheng et al. (2026), every year from **2013 to 2024**, on the same 343 units. The Gini and Theil indices measure gaps in levels, so lights enter in levels, not logs; Theil's index needs strictly positive values, so every result for lights uses the units with some light in every one of those years.
 
 Outline:
 
@@ -55,17 +55,22 @@ import pandas as pd
 
 import geo4bolivia as geo
 
+warnings.filterwarnings("default", category=geo.BreakWarning)   # but show breaks in a series
+
 MPI = "sdg1_2_mpi"       # Multidimensional Poverty Index (higher = poorer), 2012 and 2024
-NTL = "ln_t400NTLpc"     # log night-time lights per capita, HP trend, 2012-2020
+NTL = "ntl_mean"         # mean night-time light over land (nW/cm²/sr), 2013-2024
 ```
 
 ## 1. Load the data
 
-Each municipality has one `geo_id` (e.g. `BO-04-17-04`, Nuestra Señora de La Paz). `geo.load()` returns a panel with one row per municipality and year; `groups=` adds the name of each municipality and of its department. Poverty is stored at the years 2012 and 2024, lights at every year from 2012 to 2020.
+Each municipality has one `geo_id` (e.g. `BO-04-17-04`, Nuestra Señora de La Paz). `geo.load()` returns a panel with one row per municipality and year; `groups=` adds the name of each municipality and of its department. Poverty is stored at the years 2012 and 2024; lights are loaded for every year from 2013 to 2024, the full years of the VIIRS era (2012 covers only April to December), and kept for the units with some light in every year.
 
 ```{code-cell} ipython3
 mpi = geo.load("sdg01", variables=MPI, groups=["department"])      # 343 units
-ntl = geo.load("ntl", variables=NTL, groups=["department"])        # 339 units (map339)
+ntl = geo.load("ntl_viirs", variables=NTL, years=(2013, 2024), groups=["department"])
+dark = ntl.groupby("geo_id")[NTL].transform("min") == 0              # no light in some year
+print("Without light in some year:", ", ".join(ntl.loc[dark, "name"].unique()))
+ntl = ntl[~dark]
 
 for name, panel in [("poverty", mpi), ("lights", ntl)]:
     years = sorted(panel["year"].unique().tolist())
@@ -85,8 +90,8 @@ dist
 The table behind it, and the same summary for lights in their first and last year:
 
 ```{code-cell} ipython3
-lights = geo.distribution(ntl, NTL, year=[2012, 2020])
-pd.concat({"Multidimensional poverty": dist.df, "Log lights per capita": lights.df},
+lights = geo.distribution(ntl, NTL, year=[2013, 2024])
+pd.concat({"Multidimensional poverty": dist.df, "Night-time light": lights.df},
           names=["indicator"]).droplevel(1).round(3)
 ```
 
@@ -109,7 +114,7 @@ Poverty fell sharply: the municipal mean MPI dropped from 0.234 in 2012 (range 0
 
 In both periods the poorest fifth lies mainly in Potosí, Chuquisaca, Cochabamba, La Paz and Oruro (57 of its 69 units in 2012, 60 of 68 in 2024). Pando had 8 units in the poorest fifth in 2012 and has 3 in 2024. Santa Cruz has one unit in it in 2012 and none in 2024, and Tarija none in either period.
 
-Log lights per capita (339 units) average 13.0 in 2012, with the middle half between 12.1 and 14.3 and a few very dark units (the minimum is 0.86). By 2020 the mean is 14.0 and the standard deviation has fallen from 1.67 to 1.18.
+Night-time light is far more skewed than poverty. Fifteen units, most of them in Pando and Beni, recorded no light in at least one year and are left out of the lights. Across the other 328, the mean light averages 0.33 nW/cm²/sr in 2013, but the median unit has 0.010 and three quarters of the units less than 0.047, while El Alto reaches 18.6 (skewness 8.5). By 2024 the average is 0.59, the median 0.035 and the maximum 32.2: light grew, and the distribution kept its shape (skewness 8.5).
 
 Before decomposing, the department averages show how large the regional gaps are. The plain mean gives every municipality the same weight. `geo.aggregate()` computes the population-weighted mean: the metadata of `sdg01` say that the MPI aggregates with census population as weights, and the package loads them.
 
@@ -148,7 +153,7 @@ theil
 theil.df.round(4)
 ```
 
-The same decomposition for lights, in every year from 2012 to 2020:
+The same decomposition for lights, in every year from 2013 to 2024:
 
 ```{code-cell} ipython3
 theil_ntl = geo.theil_decomposition(ntl, NTL, by="department", permutations=999)
@@ -163,7 +168,9 @@ The Theil index of poverty **more than doubled**, from 0.104 in 2012 to 0.219 in
 
 **Most inequality is within departments**: 79% in both periods. Differences between department averages account for the other 21%, a share that random groups of the same sizes did not reach in 999 trials (pseudo p-value 0.001). The split is stable: inequality rose by about the same proportion between and within departments. Bolivia's municipal disparities are therefore mostly local: each department contains both poor and less poor municipalities.
 
-For lights, 82% to 83% of the Theil index lies within departments in 2012 and in 2020; the between share is 17% in 2012, peaks at 20% in 2016 and 2017, and is 18% in 2020. The level of the index is another matter. It is far smaller than that of poverty (0.009 in 2012) and falls every year, to 0.004 in 2020, but neither fact means what it would for a variable in levels. Lights enter in logarithms, which compresses their dispersion by construction, and the Theil and Gini of a logged variable fall mechanically when lights grow everywhere by the same proportion, because the mean of the logs rises. The standard deviation of the logs does not have that problem, and it fell from 1.67 to 1.18 (section 2): dispersion in lights did narrow. Read the indices of lights for their split between and within departments, and for neighbours in section 5, not for their level.
+Light is far more unequal than poverty: its Theil index is 2.72 in 2013, against 0.10 for the poverty of 2012, and 2.47 in 2024. About 84% of it lies within departments: the between share is 16% in 2013 and in 2024, and stays between 15% and 16.5% in every year. Unlike for poverty, the between part is no larger than random groups of municipalities of the same sizes give (pseudo p-values between 0.09 and 0.20): light differs mostly between a few bright cities and the dark municipalities around them, inside every department.
+
+The index fell from 2.72 to 2.47. The warning above flags that 2013 to 2024 crosses a break in the series: in January 2017 the source's VIIRS input changed, and dim units stepped up most (`geo.breaks("ntl_viirs")` lists the breaks; the readings of the functions repeat it under "Breaks in the series"). A step that lifts the dimmest units narrows inequality by itself, so part of the fall from 2016 to 2017 (2.69 to 2.61) is the step; within 2017–2024, a window without breaks, the index still fell, from 2.61 to 2.47.
 
 +++
 
@@ -195,14 +202,18 @@ for year in [2012, 2024]:
           f"the tenth with the highest holds {top:.0%}")
 ```
 
-For lights the panel has nine years, so `geo.inequality()` also fits a trend to each measure. The Lorenz curve is left out: it describes shares of a total, and a sum of logarithms is not a total of anything.
+For lights the panel has twelve years, so `geo.inequality()` also fits a trend to each measure. Lights are in levels, so their Lorenz curve is meaningful too: the share of all the light of the country held by the darkest units.
 
 ```{code-cell} ipython3
-ineq_ntl = geo.inequality(ntl, NTL, spatial=True, permutations=999, lorenz=False)
+ineq_ntl = geo.inequality(ntl, NTL, spatial=True, permutations=999)
 ineq_ntl
 ```
 
 ```{code-cell} ipython3
+for year in [2013, 2024]:
+    low, top = ineq_ntl.lorenz_share(year, 0.5), 1 - ineq_ntl.lorenz_share(year, 0.9)
+    print(f"{year}: the darker half of the municipalities holds {low:.1%} of the light;",
+          f"the brightest tenth holds {top:.0%}")
 ineq_ntl.df.round(4)
 ```
 
@@ -210,7 +221,7 @@ The Gini of poverty rose from 0.254 in 2012 to 0.367 in 2024 (by 45%): the expec
 
 The Lorenz curve of 2024 lies below that of 2012. The half of the municipalities with the lowest MPI holds 32% of the total in 2012 and 25% in 2024; the tenth with the highest MPI holds 19%, then 25%. Remaining poverty is more concentrated in the poorest municipalities.
 
-The Gini of log lights falls from 0.068 in 2012 to 0.047 in 2020, about 4.5% a year. The caveat of section 3 applies: part of that fall is the rising mean of the logs. The series is also a smoothed trend, so its years are not independent observations and the significance of the fitted trend overstates the evidence.
+The Gini of light is 0.93 in 2013 and 0.91 in 2024, against 0.25 and 0.37 for poverty: the darker half of the municipalities holds 0.5% of all the light of 2013 and 1.2% of that of 2024, the brightest tenth 92% and 88%. Inequality in light narrowed slowly (a significant trend of −0.28% a year in the Gini and −1.1% a year in the Theil index), but the break of January 2017 applies here too: the step lifted dim units most.
 
 +++
 
@@ -218,7 +229,7 @@ The Gini of log lights falls from 0.068 in 2012 to 0.047 in 2020, about 4.5% a y
 
 The spatial Gini (Rey and Smith, 2013) splits the Gini into the contribution of pairs of **neighbouring** municipalities and that of all other pairs. If inequality had no spatial structure, neighbours would differ as much as any random pair, and their share of the Gini would roughly equal their share of all pairs. A smaller share means neighbours are more alike than random pairs (positive spatial autocorrelation). The pseudo p-value compares the observed split with 999 random reshuffles of the values across the map.
 
-`spatial=True` used the package's default weights, queen contiguity among the units with data: 343 for poverty (on the 2025 map) and 339 for lights (on the 2015 map they belong to), where a unit without data is nobody's neighbour. Only who is a neighbour matters here, not the size of the weights. The column `gini_spatial` is the part of the Gini owed to neighbouring pairs, and `gini_spatial_p` its pseudo p-value.
+`spatial=True` used the package's default weights, queen contiguity among the units with data: all 343 for poverty and the lit units for lights, where a unit without data is nobody's neighbour. Only who is a neighbour matters here, not the size of the weights. The column `gini_spatial` is the part of the Gini owed to neighbouring pairs, and `gini_spatial_p` its pseudo p-value.
 
 ```{code-cell} ipython3
 def neighbour_shares(result, w):
@@ -231,9 +242,9 @@ def neighbour_shares(result, w):
 print("Poverty:", ineq.w_spec)
 print("Lights: ", ineq_ntl.w_spec)
 shares = pd.concat({"Multidimensional poverty": neighbour_shares(ineq, geo.weights(mpi)),
-                    "Log lights per capita": neighbour_shares(ineq_ntl, geo.weights(ntl))},
+                    "Night-time light": neighbour_shares(ineq_ntl, geo.weights(ntl))},
                    names=["indicator"])
-shares[shares["year"].isin([2012, 2020, 2024])].droplevel(1).round(4)
+shares[shares["year"].isin([2012, 2013, 2024])].droplevel(1).round(4)
 ```
 
 The other notebooks of this series use the 6 nearest neighbours instead of contiguity. `w=` takes any weights from `geo.weights()`:
@@ -243,7 +254,7 @@ w6 = geo.weights(mpi, method="knn", k=6)
 neighbour_shares(geo.inequality(mpi, MPI, w=w6, permutations=999), w6).round(4)
 ```
 
-With queen contiguity on the 343 units, pairs of neighbours are 1.61% of all pairs of municipalities, and under random reshuffling they would carry about the same share of the Gini. In fact they carry 1.14% of poverty inequality in 2012 and 1.17% in 2024. For lights (339 units) neighbours are 1.63% of pairs and carry 1.16% of the Gini in 2012 and 1.18% in 2020. The difference is significant in every case (pseudo p-value 0.001, the smallest that 999 permutations allow): **inequality is spatially structured**. Neighbours resemble each other, and almost all inequality (about 98.8% of the Gini) comes from pairs of municipalities that are not neighbours.
+With queen contiguity on the 343 units, pairs of neighbours are 1.61% of all pairs of municipalities, and under random reshuffling they would carry about the same share of the Gini. In fact they carry 1.14% of poverty inequality in 2012 and 1.17% in 2024, a difference significant in both periods (pseudo p-value 0.001, the smallest that 999 permutations allow): **poverty inequality is spatially structured**. Neighbours resemble each other, and almost all inequality (about 98.8% of the Gini) comes from pairs of municipalities that are not neighbours. For lights (328 units) neighbours are 1.66% of pairs and carry 1.37% of the Gini in 2013 and 1.27% in 2024: neighbours are more alike than random pairs, but less clearly so (pseudo p-value 0.092 in 2013 and 0.019 in 2024). The bright cities sit among much darker neighbours, so many neighbouring pairs differ as much as any pair.
 
 The 6 nearest neighbours give the same reading: they are 1.75% of all pairs and carry 1.22% of the Gini of poverty in 2012 and 1.28% in 2024. With both definitions the neighbour share rose slightly between the two periods, so neighbours became a little less alike relative to other pairs, in line with the lower Moran's I of 2024 in `esda`.
 
@@ -259,16 +270,16 @@ def summary(result, decomposition):
     return table[cols]
 
 both = pd.concat({"Multidimensional poverty": summary(ineq, theil),
-                  "Log lights per capita": summary(ineq_ntl, theil_ntl)}, names=["indicator"])
-both[both["year"].isin([2012, 2020, 2024])].droplevel(1).round(4)
+                  "Night-time light": summary(ineq_ntl, theil_ntl)}, names=["indicator"])
+both[both["year"].isin([2012, 2013, 2024])].droplevel(1).round(4)
 ```
 
 - Municipal **poverty fell sharply but became more unequal in relative terms**: the Gini rose from 0.25 to 0.37 and the Theil index from 0.10 to 0.22 between 2012 and 2024, because the poorest municipalities reduced their poverty proportionally less. The tenth of the municipalities with the highest MPI holds 25% of the total in 2024, against 19% in 2012.
-- **Most inequality lies within departments**: 79% for poverty in both periods and 82% to 83% for lights. Departmental averages hide most of the disparities between municipalities.
-- Inequality is **spatially structured** in both periods and for both indicators: neighbouring municipalities resemble each other, so the poor and the less poor municipalities form regional clusters that cut across department boundaries.
-- Lights are measured in logs, so the level and the fall of their Gini and Theil indices are not comparable with those of poverty; their dispersion (the standard deviation of the logs) fell from 1.67 in 2012 to 1.18 in 2020.
+- **Most inequality lies within departments**: 79% for poverty in both periods and about 84% for lights, whose between part is no larger than chance would give. Departmental averages hide most of the disparities between municipalities.
+- Poverty inequality is **spatially structured** in both periods: neighbouring municipalities resemble each other, so the poor and the less poor municipalities form regional clusters that cut across department boundaries. For lights the structure is weaker (pseudo p-values 0.092 in 2013 and 0.019 in 2024).
+- **Light is far more unequal than poverty** (Gini 0.93 in 2013 and 0.91 in 2024; the brightest tenth of the municipalities holds 88% to 92% of it). Its inequality narrowed, but partly through the step in the series of January 2017, which lifted dim units most.
 - These are descriptions of how the indicators are distributed. They are associations, not evidence of what causes the gaps.
 
 Function pages: [`distribution`](https://quarcs-lab.github.io/geo4bolivia/reference/distribution.html), [`map`](https://quarcs-lab.github.io/geo4bolivia/reference/map.html), [`aggregate`](https://quarcs-lab.github.io/geo4bolivia/reference/aggregate.html), [`theil_decomposition`](https://quarcs-lab.github.io/geo4bolivia/reference/theil_decomposition.html), [`inequality`](https://quarcs-lab.github.io/geo4bolivia/reference/inequality.html), [`weights`](https://quarcs-lab.github.io/geo4bolivia/reference/weights.html).
 
-Related notebooks: `esda` and `esda_dependence` (Moran's I and LISA clusters in both periods) and `esda_heterogeneity` (GWR and MGWR of poverty on lights).
+Related notebooks: `esda` and `esda_dependence` (Moran's I and LISA clusters in both periods), `esda_heterogeneity` (MGWR of poverty on lights) and `ntl_atlas` (the night-time lights in levels, dynamics and monthly series).

@@ -24,8 +24,15 @@ export const REQUIRED_FIELDS = {
   image: 'images', imageAlt: 'images', map: 'images', mapAlt: 'images', date: 'inputs', pinned: 'inputs',
   scale: 'inputs', geolibre: 'geolibre', code: 'code', aiPrompts: 'ai-notebook',
 };
-// The files of a dataset every indicator links to (its sidebar, card and Database row)
-export const DATA_FILES = (d, scale) => [`${d}.csv`, `${d}.dta`, `${d}_wide.gpkg`, `${d}_wide.geojson`].map((f) => `data/${d}/${scale}/${f}`);
+// The files of a dataset every indicator links to (its sidebar, card and Database row): those its resource at
+// `scale` records (geo:path, geo:dta, geo:gpkg, geo:geojson; a compressed resource has .csv.gz and .dta.zip),
+// else the usual names
+export const DATA_FILES = (d, scale, pkg) => {
+  const res = pkg?.resources?.find((r) => r['geo:scale'] === scale) || {};
+  const at = (k, f) => res[k] || `data/${d}/${scale}/${f}`;        // paths from the repository root
+  return [at('geo:path', `${d}.csv`), at('geo:dta', `${d}.dta`), at('geo:gpkg', `${d}_wide.gpkg`),
+    at('geo:geojson', `${d}_wide.geojson`)];
+};
 
 const empty = (v) => v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length);
 
@@ -59,7 +66,7 @@ export function checkIndicators({ registry, root, langs = ['es'] }) {
       if (!pkg) { add(item, `data/${d}/datapackage.json is missing`, 'inputs'); continue; }
       if (!pkg['geo:map']?.variable) add(item, `data/${d}/datapackage.json has no geo:map (the headline variable and year)`, 'inputs');
       if (item.scale) {
-        for (const p of DATA_FILES(d, item.scale)) if (!existsSync(join(root, p))) add(item, `${p} is missing (uv run geo4bolivia build ${d})`, 'downloads');
+        for (const p of DATA_FILES(d, item.scale, pkg)) if (!existsSync(join(root, p))) add(item, `${p} is missing (uv run geo4bolivia build ${d})`, 'downloads');
       }
       for (const l of langs) {
         const diffs = compare(englishMetadata(pkg), json(`site/i18n/${l}/metadata/${d}.json`) || {});

@@ -44,9 +44,15 @@ export const englishContent = (C) => ({
   })),
 });
 
+// The fields of every resource of a dataset, each once (the first resource's first, then those only a
+// coarser resource has, e.g. a measure's parts within and between departments)
+const allFields = (pkg) => {
+  const seen = new Set();
+  return pkg.resources.flatMap((r) => r.schema?.fields || []).filter((f) => !seen.has(f.name) && seen.add(f.name));
+};
 export const englishMetadata = (pkg) => ({
   title: pkg.title,
-  fields: Object.fromEntries(pkg.resources[0].schema.fields.map((f) => [f.name,
+  fields: Object.fromEntries(allFields(pkg).map((f) => [f.name,
     Object.fromEntries(['title', 'description'].filter((k) => f[k]).map((k) => [k, f[k]]))])),
 });
 

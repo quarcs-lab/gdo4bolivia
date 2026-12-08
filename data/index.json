@@ -1,7 +1,12 @@
 {
   "datasets": [
     "pop",
-    "ntl",
+    "ntl_viirs",
+    "ntl_viirs_rh",
+    "ntl_dmsp",
+    "ntl_dmsp_rh",
+    "ntl_viirs_m",
+    "ntl_viirs_m_rh",
     "sdg",
     "sdg01",
     "sdg02",
@@ -19,5 +24,11 @@
     "sdg16",
     "sdg17",
     "emb"
-  ]
+  ],
+  "retired": {
+    "ntl": {
+      "replaced_by": "ntl_viirs",
+      "ref": "v0.9.2"
+    }
+  }
 }

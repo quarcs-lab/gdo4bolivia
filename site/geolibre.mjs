@@ -8,8 +8,10 @@
 // per unit, a property per variable and year), fetched by GeoLibre from this website, styled as GeoLibre
 // styles a graduated layer by default: five natural-breaks classes in its viridis ramp, on the headline
 // variable (`geo:map`, or the entry's `geolibre: { variable, year }`). A variable with several years opens
-// as two layers, its first and its last year in classes pooled over both, side by side with GeoLibre's
-// swipe. Every other <variable>_<year> stays in the layers, so users can restyle them in the Style panel.
+// as two layers, its first and its last year (or the first of geo:map `panels`, which keeps a series with
+// breaks within one era) in classes pooled over both, side by side with GeoLibre's swipe. Every other
+// <variable>_<year> (monthly data: <variable>_<YYYY>m<MM>) stays in the layers, so users can restyle them
+// in the Style panel.
 // The Spanish site links to a Spanish copy (labels from site/i18n/es/).
 //
 // GeoLibre draws a graduated layer from the class breaks stored in the project (it does not compute
@@ -119,8 +121,19 @@ export function geolibreView(item, pkg) {
 
 // Interface text of the projects, by language (the variables' labels come from the metadata and its translation)
 const TEXT = {
-  en: { department: 'Department', abstract: 'One feature per unit, a property per variable and year (<variable>_<year>); restyle any of them in the Style panel.' },
-  es: { department: 'Departamento', abstract: 'Una entidad por unidad y una propiedad por variable y año (<variable>_<año>); cambie el estilo de cualquiera en el panel Estilo.' },
+  en: { department: 'Department', abstract: 'One feature per unit, a property per variable and year (<variable>_<year>); restyle any of them in the Style panel.',
+    monthly: 'One feature per unit, a property per variable and month (<variable>_<YYYY>m<MM>); restyle any of them in the Style panel.' },
+  es: { department: 'Departamento', abstract: 'Una entidad por unidad y una propiedad por variable y año (<variable>_<año>); cambie el estilo de cualquiera en el panel Estilo.',
+    monthly: 'Una entidad por unidad y una propiedad por variable y mes (<variable>_<AAAA>m<MM>); cambie el estilo de cualquiera en el panel Estilo.' },
+};
+// A period as a wide column's suffix: 2024 -> "2024", "2024-12" -> "2024m12"
+export const periodSuffix = (p) => String(p).replace(/^(\d{4})-(\d{2})$/, '$1m$2');
+const SUFFIX = /_(\d{4}(?:m\d{2})?)$/;
+// A suffix as a label: "2024", or "Dec 2024" in the project's language
+const periodLabel = (suffix, lang) => {
+  const m = String(suffix).match(/^(\d{4})m(\d{2})$/);
+  if (!m) return String(suffix);
+  return `${new Date(Date.UTC(2000, Number(m[2]) - 1, 1)).toLocaleDateString(lang, { month: 'short', timeZone: 'UTC' })} ${m[1]}`;
 };
 
 // One project: the dataset's wide GeoJSON styled on the variable in its last year and, when the variable has
@@ -131,12 +144,19 @@ export function geolibreProject({ item, pkg, geojson, siteUrl, siteName, lang = 
   const view = geolibreView(item, pkg);
   const fields = Object.fromEntries(res.schema.fields.map((f) => [f.name, f]));
   const label = tr?.meta?.fields?.[view.variable]?.title || fields[view.variable]?.title || view.variable;
-  const yearLabel = (y) => (pkg['geo:map']?.panels ? `~${y}` : `${y}`);   // the Atlas's two periods are nominal years
+  // the Atlas's two periods are nominal years (their fields record the actual ones, geo:reference_years)
+  const nominal = res.schema.fields.some((f) => f['geo:reference_years']);
+  const yearLabel = (y) => (nominal ? `~${y}` : periodLabel(y, lang));
   const numeric = (y) => geojson.features.some((f) => typeof f.properties[`${view.variable}_${y}`] === 'number');
   const years = Object.keys(geojson.features[0].properties)
-    .map((k) => k.match(new RegExp(`^${view.variable}_(\\d{4})$`))?.[1]).filter(Boolean).map(Number).filter(numeric).sort();
-  if (!years.includes(Number(view.year))) throw new Error(`${pkg.name}: ${view.variable}_${view.year} is not in ${res['geo:geojson']}`);
-  const shown = [...new Set([years[0], Number(view.year)])];   // first and last year, or just the one
+    .filter((k) => k.startsWith(`${view.variable}_`) && k.slice(view.variable.length).match(SUFFIX)?.index === 0)
+    .map((k) => k.match(SUFFIX)[1]).filter(numeric).sort();
+  const last = periodSuffix(view.year);
+  if (!years.includes(last)) throw new Error(`${pkg.name}: ${view.variable}_${last} is not in ${res['geo:geojson']}`);
+  const panels = (pkg['geo:map']?.panels || []).map(periodSuffix);
+  const firstShown = panels.length === 2 && years.includes(panels[0]) ? panels[0] : years[0];
+  const shown = [...new Set([firstShown, last])];   // first year (or panel) and the last, or just the one
+  const monthly = /m\d{2}$/.test(last);
   const values = shown.flatMap((y) => geojson.features.map((f) => f.properties[`${view.variable}_${y}`]));
   const stops = graduatedStops(values);
   const text = TEXT[lang] || TEXT.en;
@@ -171,7 +191,7 @@ export function geolibreProject({ item, pkg, geojson, siteUrl, siteName, lang = 
       },
       descriptiveMetadata: {
         title: tr?.meta?.title || pkg.title,
-        abstract: `${tr?.item?.summary || pkg.description} ${text.abstract}`,
+        abstract: `${tr?.item?.summary || pkg.description} ${monthly ? text.monthly : text.abstract}`,
         license: pkg.licenses?.[0]?.name || '',
         attribution: [...creators, siteName].join('; '),
         links: [{ href: pageUrl }],
@@ -213,8 +233,9 @@ export function writeGeolibreProjects({ registry, readJSON, write, siteUrl, site
       const geojson = readJSON(pkg.resources[0]['geo:geojson']);
       // the code tab maps the same column as the project
       const view = geolibreView(item, pkg);
-      if (item.code?.geolibre && !item.code.geolibre.includes(`"${view.variable}_${view.year}"`)) {
-        throw new Error(`${item.id}: its geolibre code tab does not map ${view.variable}_${view.year}, as its GeoLibre project does`);
+      const column = `${view.variable}_${periodSuffix(view.year)}`;
+      if (item.code?.geolibre && !item.code.geolibre.includes(`"${column}"`)) {
+        throw new Error(`${item.id}: its geolibre code tab does not map ${column}, as its GeoLibre project does`);
       }
       for (const lang of ['en', ...langs]) {
         const tr = lang === 'en' ? null : {

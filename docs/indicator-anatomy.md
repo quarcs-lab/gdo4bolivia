@@ -17,9 +17,10 @@ An indicator is **one `CONTENT_REGISTRY` entry** (`site/src/content.js`, `type: 
 
 The folder holds:
 - `datapackage.json`, the metadata;
-- the panel (`<scale>/<dataset>.csv/.parquet/.dta`);
+- the panel (`<scale>/<dataset>.csv/.parquet/.dta`; a compressed resource has `.csv.gz` and `.dta.zip`);
 - the wide files (`<scale>/<dataset>_wide.gpkg/.geojson`);
-- `README.md`.
+- `README.md`;
+- for a source that publishes its own coarser values, the same files in `department/` and `country/` (the night-time lights).
 
 From these two the build (`npm run --prefix site build`) makes:
 
@@ -31,7 +32,7 @@ From these two the build (`npm run --prefix site build`) makes:
 | The AI Notebook | `notebooks/pages/<id>.ipynb`, opened in Colab | `pageNotebook()` in `site/src/snippets.js`; `site/notebooks.mjs` |
 | A Colab notebook per code box | `notebooks/snippets/<id>/<slot>.ipynb` | `snippetNotebook()`; `site/notebooks.mjs` |
 | The GeoLibre projects | `_site/geolibre/<dataset>.geolibre.json` and `.es.geolibre.json` | `site/geolibre.mjs` |
-| The interactive map's data | `_site/assets/data/<dataset>.json` | `site/build.mjs` |
+| The interactive map's data | `_site/assets/data/<dataset>.json`: every numeric variable, or those of `geo:wide`, by year (by month, `"2024-12"`, for monthly data) | `site/build.mjs` |
 | Search, sitemap | `assets/search.json` (`search.es.json`), `sitemap.xml` | `site/build.mjs` |
 
 Variables, sources, licenses, citations and references are **not** in the entry. The page reads them from `datapackage.json` at run time, so fix them in the metadata.
@@ -44,7 +45,7 @@ Copy an existing entry (e.g. `municipalities343-sdg01`) and change every field. 
 
 | Field | Required | ES | What it drives |
 | --- | --- | --- | --- |
-| `id` | yes | | `<map>-<dataset>`, e.g. `municipalities343-sdg01`: the page path, the notebook paths |
+| `id` | yes | | `<map>-<dataset>`, e.g. `municipalities343-sdg01` (underscores become hyphens: `municipalities343-ntl-viirs-m`): the page path, the notebook paths |
 | `type`, `section` | yes | | `'indicator'`, `'indicators'` |
 | `title` | yes | yes | Card title, page `<h1>`, notebook heading, search, JSON-LD |
 | `scope` | yes | yes | The mono line above the title (card and page): units · contents · period |
@@ -87,7 +88,7 @@ The rules of every code box (`CLAUDE.md`, "Every code box assumes Google Colab")
 
 `geolibre: true` styles the GeoLibre project on `geo:map`'s variable; `geolibre: { variable, year }` styles it on another one. For example, population uses `ln_pop_density`, since its own maps classify on the log scale.
 
-`site/geolibre.mjs` writes the projects at every build. A variable with several years opens as its first and last year side by side, with a swipe. The build fails if the `geolibre` code tab maps another column than the project does.
+`site/geolibre.mjs` writes the projects at every build. A variable with several years opens as its first and last year side by side, with a swipe; with `geo:map.panels`, the first panel replaces the first year, so the two layers stay within one era of a series with breaks. On monthly data the layers are months (columns such as `ntl_mean_2024m12`). The build fails if the `geolibre` code tab maps another column than the project does.
 
 ### Images
 
@@ -95,11 +96,11 @@ The rules of every code box (`CLAUDE.md`, "Every code box assumes Google Colab")
 - `images/indicators/<dataset>.webp`, the **card** (`image`);
 - `images/indicators/<dataset>-map.webp`, the page's **headline map** (`map`).
 
-Both are three Fisher–Jenks classes on a keyless dark basemap. With `geo:map.panels` the page map shows each period side by side, in pooled classes. Describe each one in `imageAlt` and `mapAlt`: classes, counts, highest units. The build makes the smaller copies the cards load.
+Both are three Fisher–Jenks classes on a keyless dark basemap. With `geo:map.panels` the page map shows each period side by side, in pooled classes. With `geo:map.classify: "log"` the classes are computed on the logs of the positive values, and zeros go into the lowest class. On monthly data the period is a month (`"2024-12"`, labelled "Dec 2024"); `--period 2013-12` draws another one. Describe each one in `imageAlt` and `mapAlt`: classes, counts, highest units. The build makes the smaller copies the cards load.
 
 ### Metadata
 
-`data/<dataset>/datapackage.json` must have `geo:map` (`variable`, `year`). Every field needs:
+`data/<dataset>/datapackage.json` must have `geo:map` (`variable`, `year`; optionally `classify` and `panels`, [CONTRIBUTING_DATA.md](../CONTRIBUTING_DATA.md#the-headline-map-geomap)). `geo:wide`, when set, limits the variables of the wide files and of the interactive map. Every field needs:
 - a `title`, the plot label and the Stata label;
 - a `description`: how the variable was built;
 - `geo:unit`.
@@ -109,10 +110,10 @@ The package also needs its `sources`, with `geo:role` and `geo:license`, and its
 ### Downloads
 
 `uv run geo4bolivia build <dataset>` writes the files the buttons download, in `data/<dataset>/<scale>/`:
-- `<dataset>.csv` and `<dataset>.dta` (the panel, one row per unit and year);
+- `<dataset>.csv` and `<dataset>.dta` (the panel, one row per unit and year, or unit and month), or `<dataset>.csv.gz` and `<dataset>.dta.zip` for a resource with `geo:compress`;
 - `<dataset>_wide.gpkg` and `<dataset>_wide.geojson` (wide, one row per unit, with boundaries).
 
-The buttons point at the site's own copy, so the browser saves them.
+The buttons take the files' names from the dataset's first resource (`geo:path`, `geo:dta`, `geo:gpkg`, `geo:geojson`, which the build writes), so a compressed panel downloads as `.csv.gz` and `.dta.zip`; `site/build.mjs` passes them to the app as `__DOWNLOADS__`, with the dataset's frequency. The buttons point at the site's own copy, so the browser saves them.
 
 ## The links, in one order
 
@@ -124,8 +125,8 @@ The card, the Database row and the page sidebar offer the same ways into the dat
 | 2 | AI Notebook | the AI Notebook in Colab (new tab) | `aiPrompts`, `code`, `examples` |
 | 3 | GeoPackage | download `<dataset>_wide.gpkg` | `scale` |
 | 4 | GeoJSON | download `<dataset>_wide.geojson` | `scale` |
-| 5 | CSV | download `<dataset>.csv` | `scale` |
-| 6 | Stata | download `<dataset>.dta` | `scale` |
+| 5 | CSV | download `<dataset>.csv` (`.csv.gz` when compressed) | `scale` |
+| 6 | Stata | download `<dataset>.dta` (`.dta.zip` when compressed) | `scale` |
 | 7 | GitHub | `data/<dataset>/` on GitHub (new tab) | `dataset` |
 
 Geospatial files come before the non-spatial ones, and GitHub comes last. Add a new way into the data to `datasetLinks()`, never to one place alone.
@@ -169,8 +170,8 @@ Geospatial files come before the non-spatial ones, and GitHub comes last. Add a 
 | Block | Anchor | Content | From |
 | --- | --- | --- | --- |
 | About the dataset | `#d-about` | `description`, the `notice` (if any), Original source (sources with `geo:role: original`) | entry, metadata |
-| Explore the map | `#d-map` | The Our map \| GeoLibre switch; the interactive map (any variable and year, or the change between first and last year; five Fisher–Jenks classes) or GeoLibre's viewer, embedded | metadata, `geolibre` |
-| Variables | `#d-variables` | Name, label, description of every column | metadata |
+| Explore the map | `#d-map` | The Our map \| GeoLibre switch; the interactive map (any variable and year, or the change between the first and last year, or between the two `geo:map.panels` when set; five Fisher–Jenks classes; on logs for very skewed variables, with zeros in the lowest class) or GeoLibre's viewer, embedded. On monthly data the map has a Year select (with "Change") and a Month select of that year's months | metadata, `geolibre` |
+| Variables | `#d-variables` | Name, label, description of every column; then the fields found only in the files of coarser scales, each marked "only in the files of: departments, country" | metadata |
 | Use it in your code | `#d-code` | The four code tabs, each with Copy and Open in Colab; then More examples | `code`, `examples` |
 | License | `#d-license` | The data's license and each source's | metadata |
 | Cite this dataset | `#d-cite` | APA citations with copy buttons: original sources, the observatory, other sources | metadata, `CITATION_APA` |
@@ -258,7 +259,7 @@ The Spanish site opens GeoLibre's Spanish project (`<dataset>.es.geolibre.json`,
 2. **The files:**
    - `image` and `map`;
    - `data/<dataset>/datapackage.json` with `geo:map`;
-   - the four downloads, `data/<dataset>/<scale>/<dataset>.csv`, `.dta`, `_wide.gpkg` and `_wide.geojson`.
+   - the four downloads, at the paths the resource of `scale` records (`geo:path`, `geo:dta`, `geo:gpkg`, `geo:geojson`; `DATA_FILES()`), else `data/<dataset>/<scale>/<dataset>.csv`, `.dta`, `_wide.gpkg` and `_wide.geojson`.
 3. **The Spanish:** `items.<id>` in `content.json` and `metadata/<dataset>.json` match the English source.
 
 Each problem names the indicator, what is missing and the section of this document, e.g.:
@@ -266,6 +267,7 @@ Each problem names the indicator, what is missing and the section of this docume
 ```
 municipalities343-sdg01: no aiPrompts (docs/indicator-anatomy.md#ai-notebook)
 municipalities339-pop: data/pop/map339/pop.dta is missing (uv run geo4bolivia build pop) (docs/indicator-anatomy.md#downloads)
+municipalities343-ntl-viirs-m: data/ntl_viirs_m/map343/ntl_viirs_m.dta.zip is missing (uv run geo4bolivia build ntl_viirs_m) (docs/indicator-anatomy.md#downloads)
 ```
 
 The rest of the site's translations (`node site/i18n/strings.mjs`) only warn.

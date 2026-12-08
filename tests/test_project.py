@@ -122,7 +122,7 @@ def test_polygon_data_are_on_the_2015_map():
     lk = pd.read_csv(store.repo_root() / "raw/lookups/municipalities343.csv")
     changed = set(lk.loc[lk["changed"], "geo_id"])
     assert len(changed) == 10 and "BO-07-04-01" in changed and "BO-02-12-04" in changed   # Colquechaca, Raqaypampa
-    for dataset in ("pop", "ntl", "emb"):
+    for dataset in ("pop", "emb"):
         df = geo.load(dataset)
         assert df.attrs["geo:scale"] == "map339" and set(df["geo_id"]) == set(geo.units("map339")["geo_id"])
         assert len(set(df["geo_id"]) & changed) == 6           # the six that lost territory, as they were in 2015
@@ -175,11 +175,13 @@ def test_population_panel_and_aggregation():
     assert np.isclose(dep.loc[dep["year"] == 2020, "pop"].sum(), df.loc[df["year"] == 2020, "pop"].sum())
 
 
-def test_ntl_logs_are_not_aggregable():
-    df = geo.load("ntl")
-    assert df["year"].agg(["min", "max"]).tolist() == [2012, 2020]
+def test_ntl_logs_are_not_aggregable_but_published():
+    df = geo.load("ntl_viirs", variables=["ntl_mean", "ln_ntl_mean"])
+    assert df["year"].agg(["min", "max"]).tolist() == [1992, 2024]
     with pytest.raises(ValueError, match="No aggregation rule"):
-        geo.aggregate(df, to="department", dataset="ntl", variables="ln_NTLpc")
+        geo.aggregate(df, to="department", dataset="ntl_viirs", variables="ln_ntl_mean", published=False)
+    up = geo.aggregate(df, to="department", variables="ln_ntl_mean")        # NTL4Bolivia's own department values
+    assert up.attrs["geo:published"] == ["ln_ntl_mean"] and len(up) == 9 * 33
 
 
 SDG_GOALS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 16, 17]
@@ -238,25 +240,92 @@ def test_sdg_rollups_fetch_census_population_by_themselves():
         geo.aggregate(geo.load("sdg"), to="department", dataset="sdg")
 
 
-def test_lights_cover_the_339_municipalities_of_2015():
-    # the dataset has 339 units; the trend series is complete, the raw series lacks a few each year
-    ntl = geo.load("ntl", years=2020)
-    assert ntl["geo_id"].nunique() == 339 and geo.datasets().set_index("dataset").loc["ntl", "units"] == 339
-    up = geo.aggregate(ntl, to="country", rules={"ln_t400NTLpc": "mean"}, variables="ln_t400NTLpc")
-    assert up["n_units"].item() == 339 and up["coverage"].item() == 1
-    # n_units counts the units with data: five municipalities have no raw lights value in 2020
-    raw = geo.aggregate(ntl, to="country", rules={"ln_NTLpc": "mean"}, variables="ln_NTLpc")
-    assert raw["n_units"].item() == ntl["ln_NTLpc"].notna().sum() == 334
+NTL = ["ntl_viirs", "ntl_viirs_rh", "ntl_dmsp", "ntl_dmsp_rh", "ntl_viirs_m", "ntl_viirs_m_rh"]
+
+
+@pytest.mark.parametrize("dataset", NTL)
+def test_ntl4bolivia_datasets_cover_map343_and_publish_departments(dataset):
+    monthly = dataset.endswith(("_m", "_m_rh"))
+    df = geo.load(dataset)
+    assert df.attrs["geo:scale"] == "map343" and set(df["geo_id"]) == set(geo.units("map343")["geo_id"])
+    assert len(df) == (134_799 if monthly else 11_319)          # 343 units x 393 months, or x 33 years
+    periods = df[["year", "month"]].drop_duplicates() if monthly else df[["year"]].drop_duplicates()
+    for scale, n in (("department", 9), ("country", 1)):
+        top = geo.load(dataset, scale=scale)
+        assert len(top) == n * len(periods) and top["geo_id"].nunique() == n
+    rh = "_rh" if dataset.endswith("_rh") else ""
+    for v in (f"ntl_mean{rh}", f"ntl_pw{rh}"):                    # a pure log: missing exactly where the value is 0
+        assert (df[f"ln_{v}"].isna() == (df[v] == 0) | df[v].isna()).all()
+    assert geo.breaks(dataset)["kind"].isin(["seam", "step", "partial"]).all()
+    assert "seam" in set(geo.breaks(dataset)["kind"])
+
+
+@pytest.mark.parametrize("dataset", ["ntl_viirs", "ntl_dmsp_rh", "ntl_viirs_m"])
+def test_ntl4bolivia_rules_reproduce_the_published_departments(dataset):
+    rules = {v: r for v, r in geo.metadata.aggregation_rules(dataset).items() if r != "none"}
+    df = geo.load(dataset, variables=list(rules))
+    ours = geo.aggregate(df, to="department", dataset=dataset, published=False)
+    theirs = geo.load(dataset, scale="department", variables=list(rules))
+    keys = ["geo_id", "year", "month"] if "month" in df.columns else ["geo_id", "year"]
+    merged = ours.merge(theirs, on=keys, suffixes=("", "_published"))
+    assert len(merged) == len(theirs)
+    for v in rules:
+        np.testing.assert_allclose(merged[v], merged[f"{v}_published"], rtol=1e-6, err_msg=v)
+    # the default takes the published values themselves, for every variable they have
+    pub = geo.aggregate(geo.load(dataset), to="department")
+    assert {"ntl_mean" if "_rh" not in dataset else "ntl_mean_rh", *rules} <= set(pub.attrs["geo:published"])
+
+
+def test_ntl_change_across_the_seam_warns():
+    df = geo.load("ntl_viirs", variables="ln_ntl_mean")
+    with pytest.warns(geo.BreakWarning, match="seam"):
+        geo.change(df, "ln_ntl_mean", first=2005, last=2024)
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", geo.BreakWarning)
+        geo.change(df, "ln_ntl_mean", first=2013, last=2016)        # within an era, before the 2017 step
+
+
+def test_old_ntl_is_retired():
+    with pytest.raises(KeyError, match="ntl_viirs"):
+        geo.load("ntl")
+    assert "ntl" not in geo.metadata.dataset_ids()
+
+
+def test_ine_codes_of_2024():
+    """Seven municipalities have another INE code in the 2024 census (NTL4Bolivia's) than in the SDG Atlas."""
+    for scale in ("map343", "map339"):
+        u = geo.units(scale).set_index("geo_id")
+        moved = u[u["ine_code"] != u["ine_code_2024"]]
+        assert len(moved) == 7 and u["ine_code_2024"].is_unique
+        assert u.loc["BO-04-19-02", "ine_code_2024"] == "020206"         # Chua Cocani
+        assert (u["mun_id_2024"].astype(int) == u["ine_code_2024"].astype(int)).all()
+    ntl = pd.read_csv(store.repo_root() / "raw/ntl4bolivia/_shared/units.csv", dtype=str).set_index("geo_id")
+    u = geo.units("map343").set_index("geo_id")
+    assert (ntl["ine_mun_id"].to_numpy() == u.loc[ntl.index, "ine_code_2024"].astype(str).to_numpy()).all()
+    codes = pd.DataFrame({"code": u["ine_code"].tolist()})            # the full list matches both: ambiguous
+    with pytest.raises(ValueError, match="ine_code_2024"):
+        geo.link(codes, scale="map343", on="code")
+    assert geo.link(codes, scale="map343", on="code", key="ine_code")["geo_id"].tolist() == u.index.tolist()
+
+
+def test_raw_ntl4bolivia_matches_its_manifest():
+    import importlib.util
+    path = store.repo_root() / "scripts" / "copy_ntl4bolivia.py"
+    spec = importlib.util.spec_from_file_location("copy_ntl4bolivia", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.check() == []
 
 
 def test_analyses_run_on_each_dataset_map():
     assert geo.moran("sdg01", "sdg1_2_mpi", year=2024).w_spec.endswith("(on map343)")
-    assert geo.moran("ntl", "ln_t400NTLpc", year=2020).w_spec.endswith("(on map339)")
-    mixed = geo.load("sdg01", variables="sdg1_2_mpi", years=2012).merge(
-        geo.load("ntl", variables="ln_t400NTLpc", years=2012), on=["geo_id", "year"])
+    assert geo.moran("pop", "ln_pop_density", year=2020).w_spec.endswith("(on map339)")
+    mixed = geo.load("sdg", variables="index_sdg", years=2012).merge(
+        geo.load("pop", variables="ln_pop_density", years=2012), on=["geo_id", "year"])
     with pytest.raises(ValueError, match="pass map="):        # 339 IDs on both maps, and pandas drops the map
-        geo.moran(mixed, "ln_t400NTLpc")
-    assert geo.moran(mixed, "ln_t400NTLpc", map="map339").w_spec.endswith("(on map339)")
+        geo.moran(mixed, "ln_pop_density")
+    assert geo.moran(mixed, "ln_pop_density", map="map339").w_spec.endswith("(on map339)")
     with pytest.raises(ValueError, match="Unknown scale or map 'municipality'"):
         geo.boundaries("municipality")
 
@@ -284,8 +353,10 @@ def test_citations_put_the_original_source_first_then_the_observatory():
     assert atlas[0].startswith("Andersen, L. E., & Argandoña, F. (2026). Atlas de los ODS en Bolivia 2026")
     assert atlas[1].startswith("Mendez, C. (2026). GeoDevelopment Observatory of Bolivia")
     assert atlas[2].startswith("SDSN Bolivia (2025). Límites Municipales Bolivia 2025")
-    lights = geo.cite("ntl").split("\n\n")
-    assert lights[0].startswith("Elvidge") and lights[1].startswith("WorldPop") and "Observatory" in lights[2]
+    for dataset, light in (("ntl_viirs", "Cheng, H."), ("ntl_dmsp_rh", "Chiovelli, G.")):
+        lights = geo.cite(dataset).split("\n\n")
+        assert lights[0].startswith("Mendez, C. (2026). NTL4Bolivia") and lights[1].startswith(light)
+        assert "GeoDevelopment Observatory" in lights[2] and lights[3].startswith("Bondarenko")
 
 
 def test_sdsn_sources_are_cc_by():
@@ -318,8 +389,12 @@ def test_wide_files_have_a_row_per_municipality_and_a_column_per_variable_and_ye
 
 
 def test_load_wide_true_is_the_wide_file():
-    wide = geo.load("ntl", wide=True)
-    assert len(wide) == 339 and "ln_NTLpc_2020" in wide.columns and "asdf_id" in wide.columns
+    wide = geo.load("pop", wide=True)
+    assert len(wide) == 339 and "pop_2020" in wide.columns and "asdf_id" in wide.columns
+    lights = geo.load("ntl_viirs", wide=True)                 # geo:wide: the headlines and their logs only
+    assert len(lights) == 343 and "ln_ntl_mean_2024" in lights.columns and "ntl_p99_2024" not in lights.columns
+    monthly = geo.load("ntl_viirs_m", wide=True)
+    assert "ntl_mean_2024m12" in monthly.columns and "ntl_mean_1992m03" not in monthly.columns
     gdf = geo.load("sdg01", wide=True, geometry=True, variables="sdg1_2_mpi", years=2024)
     assert list(gdf.columns[-2:]) == ["sdg1_2_mpi_2024", "geometry"] and len(gdf) == 343
 

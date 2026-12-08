@@ -1,0 +1,344 @@
+geo_id,ine_mun_id,mun_name,mun_name_ascii,dept,dept_code,unit_type,unit_type_code,area_geod_km2,prov_id,fifth
+BO-01-01-01,010201,Azurduy,Azurduy,Chuquisaca,1,municipality,1,1734.2739947978469,BO-01-01,2
+BO-01-01-02,010202,Tarvita,Tarvita,Chuquisaca,1,municipality,1,1358.2327056935922,BO-01-01,2
+BO-01-02-01,010801,Villa Serrano,Villa Serrano,Chuquisaca,1,municipality,1,1735.6734792185925,BO-01-02,4
+BO-01-03-01,010502,Huacareta,Huacareta,Chuquisaca,1,municipality,1,2972.182202637125,BO-01-03,2
+BO-01-03-02,010501,Monteagudo,Monteagudo,Chuquisaca,1,municipality,1,3389.6421890822353,BO-01-03,4
+BO-01-04-01,011002,Huacaya (Autonomía Guaraní Chaqueño de Huacaya),Huacaya (Autonomia Guarani Chaqueno de Huacaya),Chuquisaca,1,indigenous_autonomy,2,1283.613091992597,BO-01-04,2
+BO-01-04-02,011003,Macharetí,Machareti,Chuquisaca,1,municipality,1,7995.8838048865355,BO-01-04,4
+BO-01-04-03,011001,Villa Vaca Guzmán,Villa Vaca Guzman,Chuquisaca,1,municipality,1,3789.947845742415,BO-01-04,4
+BO-01-05-01,010701,Camargo,Camargo,Chuquisaca,1,municipality,1,2090.7992831648376,BO-01-05,4
+BO-01-05-02,010703,Incahuasi,Incahuasi,Chuquisaca,1,municipality,1,1046.1033475240367,BO-01-05,2
+BO-01-05-03,010702,San Lucas,San Lucas,Chuquisaca,1,municipality,1,3902.1726985689297,BO-01-05,2
+BO-01-05-04,010704,Villa Charcas,Villa Charcas,Chuquisaca,1,municipality,1,690.4557168338059,BO-01-05,2
+BO-01-06-01,010103,Poroma,Poroma,Chuquisaca,1,municipality,1,1437.9446109952385,BO-01-06,1
+BO-01-06-02,010101,Sucre,Sucre,Chuquisaca,1,municipality,1,1685.9107399706725,BO-01-06,5
+BO-01-06-03,010102,Yotala,Yotala,Chuquisaca,1,municipality,1,435.9566034593652,BO-01-06,4
+BO-01-07-01,010902,Culpina,Culpina,Chuquisaca,1,municipality,1,3906.6386764866224,BO-01-07,3
+BO-01-07-02,010903,Las Carreras,Las Carreras,Chuquisaca,1,municipality,1,908.3926286645759,BO-01-07,2
+BO-01-07-03,010901,Villa Abecia,Villa Abecia,Chuquisaca,1,municipality,1,662.5288482758585,BO-01-07,1
+BO-01-08-01,010404,Alcalá,Alcala,Chuquisaca,1,municipality,1,306.5501613946874,BO-01-08,3
+BO-01-08-02,010405,El Villar,El Villar,Chuquisaca,1,municipality,1,892.7670653074725,BO-01-08,1
+BO-01-08-03,010401,Padilla,Padilla,Chuquisaca,1,municipality,1,1671.9419726231456,BO-01-08,4
+BO-01-08-04,010403,Sopachuy,Sopachuy,Chuquisaca,1,municipality,1,588.201016974625,BO-01-08,3
+BO-01-08-05,010402,Tomina,Tomina,Chuquisaca,1,municipality,1,814.8650494332746,BO-01-08,3
+BO-01-09-01,010601,Tarabuco,Tarabuco,Chuquisaca,1,municipality,1,1085.8536306477743,BO-01-09,3
+BO-01-09-02,010602,Yamparáez,Yamparaez,Chuquisaca,1,municipality,1,644.5374635444608,BO-01-09,3
+BO-01-10-01,010303,Mojocoya,Mojocoya,Chuquisaca,1,municipality,1,1243.1584720821138,BO-01-10,3
+BO-01-10-02,010302,Presto,Presto,Chuquisaca,1,municipality,1,1355.6493025444151,BO-01-10,2
+BO-01-10-03,010304,Icla,Icla,Chuquisaca,1,municipality,1,803.7484127217723,BO-01-10,1
+BO-01-10-04,010301,Zudáñez,Zudanez,Chuquisaca,1,municipality,1,659.6113724145446,BO-01-10,3
+BO-02-01-01,030501,Arani,Arani,Cochabamba,3,municipality,1,206.6489467698047,BO-02-01,4
+BO-02-01-02,030502,Vacas,Vacas,Cochabamba,3,municipality,1,349.9991837012937,BO-02-01,3
+BO-02-02-01,030601,Arque,Arque,Cochabamba,3,municipality,1,520.8555895984874,BO-02-02,2
+BO-02-02-02,030602,Tacopaya,Tacopaya,Cochabamba,3,municipality,1,589.2926210004179,BO-02-02,2
+BO-02-03-01,030301,Ayopaya,Ayopaya,Cochabamba,3,municipality,1,1503.9253114990418,BO-02-03,3
+BO-02-03-02,030303,Cocapata,Cocapata,Cochabamba,3,municipality,1,7144.666779838812,BO-02-03,2
+BO-02-03-03,030302,Morochata,Morochata,Cochabamba,3,municipality,1,740.1094897591203,BO-02-03,2
+BO-02-04-01,031501,Bolívar,Bolivar,Cochabamba,3,municipality,1,686.7691742372745,BO-02-04,2
+BO-02-05-01,030201,Aiquile,Aiquile,Cochabamba,3,municipality,1,2688.3771287156433,BO-02-05,5
+BO-02-05-02,030203,Omereque,Omereque,Cochabamba,3,municipality,1,769.5894405100792,BO-02-05,2
+BO-02-05-03,030202,Pasorapa,Pasorapa,Cochabamba,3,municipality,1,2387.6723030647963,BO-02-05,2
+BO-02-06-01,030701,Capinota,Capinota,Cochabamba,3,municipality,1,570.4849902271375,BO-02-06,5
+BO-02-06-02,030702,Santiváñez,Santivanez,Cochabamba,3,municipality,1,300.62482405703975,BO-02-06,4
+BO-02-06-03,030703,Sicaya,Sicaya,Cochabamba,3,municipality,1,115.76373177133613,BO-02-06,2
+BO-02-07-01,031204,Chimoré,Chimore,Cochabamba,3,municipality,1,2797.0671037313305,BO-02-07,4
+BO-02-07-02,031206,Entre Ríos,Entre Rios,Cochabamba,3,municipality,1,2204.33098769903,BO-02-07,4
+BO-02-07-03,031203,Pocona,Pocona,Cochabamba,3,municipality,1,912.3437662400371,BO-02-07,3
+BO-02-07-04,031202,Pojo,Pojo,Cochabamba,3,municipality,1,2413.6822594614496,BO-02-07,2
+BO-02-07-05,031205,Puerto Villarroel,Puerto Villarroel,Cochabamba,3,municipality,1,1984.905932156095,BO-02-07,4
+BO-02-07-06,031201,Totora,Totora,Cochabamba,3,municipality,1,2142.5958788653343,BO-02-07,3
+BO-02-08-01,030101,Cochabamba,Cochabamba,Cochabamba,3,municipality,1,288.5352399591937,BO-02-08,5
+BO-02-09-01,031002,Colomi,Colomi,Cochabamba,3,municipality,1,517.1309252557785,BO-02-09,4
+BO-02-09-02,031001,Sacaba,Sacaba,Cochabamba,3,municipality,1,753.2157221438713,BO-02-09,5
+BO-02-09-03,031003,Villa Tunari,Villa Tunari,Cochabamba,3,municipality,1,11214.02977666374,BO-02-09,3
+BO-02-10-01,030402,Anzaldo,Anzaldo,Cochabamba,3,municipality,1,671.8313300239457,BO-02-10,3
+BO-02-10-02,030403,Arbieto,Arbieto,Cochabamba,3,municipality,1,148.32096530449758,BO-02-10,4
+BO-02-10-03,030404,Sacabamba,Sacabamba,Cochabamba,3,municipality,1,196.9685333535971,BO-02-10,2
+BO-02-10-04,030401,Tarata,Tarata,Cochabamba,3,municipality,1,339.83264421089757,BO-02-10,4
+BO-02-11-01,030801,Cliza,Cliza,Cochabamba,3,municipality,1,55.92448090321367,BO-02-11,5
+BO-02-11-02,030802,Toco,Toco,Cochabamba,3,municipality,1,62.10606141313784,BO-02-11,5
+BO-02-11-03,030803,Tolata,Tolata,Cochabamba,3,municipality,1,71.60936633025379,BO-02-11,5
+BO-02-12-01,031303,Alalay,Alalay,Cochabamba,3,municipality,1,420.0871832894262,BO-02-12,1
+BO-02-12-02,031301,Mizque,Mizque,Cochabamba,3,municipality,1,1320.412850625543,BO-02-12,3
+BO-02-12-03,031302,Vila Vila,Vila Vila,Cochabamba,3,municipality,1,600.3533029787867,BO-02-12,1
+BO-02-12-04,031304,TIOC-Raqaypampa,TIOC-Raqaypampa,Cochabamba,3,tioc,3,570.1328266825064,BO-02-12,1
+BO-02-13-01,031401,Punata,Punata,Cochabamba,3,municipality,1,86.17084358192741,BO-02-13,5
+BO-02-13-02,031403,San Benito,San Benito,Cochabamba,3,municipality,1,141.74710322278995,BO-02-13,5
+BO-02-13-03,031404,Tacachi,Tacachi,Cochabamba,3,municipality,1,20.025398483732793,BO-02-13,3
+BO-02-13-04,031405,Villa Gualberto Villarroel,Villa Gualberto Villarroel,Cochabamba,3,municipality,1,72.86702540962433,BO-02-13,3
+BO-02-13-05,031402,Villa Rivero,Villa Rivero,Cochabamba,3,municipality,1,99.9652890059195,BO-02-13,3
+BO-02-14-01,030905,Colcapirhua,Colcapirhua,Cochabamba,3,municipality,1,29.30238481623952,BO-02-14,5
+BO-02-14-02,030901,Quillacollo,Quillacollo,Cochabamba,3,municipality,1,569.2225428758036,BO-02-14,5
+BO-02-14-03,030902,Sipesipe,Sipesipe,Cochabamba,3,municipality,1,506.5877708821671,BO-02-14,5
+BO-02-14-04,030903,Tiquipaya,Tiquipaya,Cochabamba,3,municipality,1,317.94006528593695,BO-02-14,5
+BO-02-14-05,030904,Vinto,Vinto,Cochabamba,3,municipality,1,215.693414991186,BO-02-14,5
+BO-02-15-01,031101,Tapacarí,Tapacari,Cochabamba,3,municipality,1,1573.826801166726,BO-02-15,2
+BO-02-16-01,031602,Shinahota,Shinahota,Cochabamba,3,municipality,1,740.4067998922145,BO-02-16,4
+BO-02-16-02,031601,Tiraque,Tiraque,Cochabamba,3,municipality,1,1995.607279056473,BO-02-16,4
+BO-03-01-01,080102,San Javier,San Javier,Beni,8,municipality,1,8819.586074236298,BO-03-01,1
+BO-03-01-02,080101,Trinidad,Trinidad,Beni,8,municipality,1,1906.8659349353698,BO-03-01,5
+BO-03-02-01,080304,Puerto Menor de Rurrenabaque,Puerto Menor de Rurrenabaque,Beni,8,municipality,1,2528.952150122582,BO-03-02,4
+BO-03-02-02,080301,Reyes,Reyes,Beni,8,municipality,1,11944.572251624964,BO-03-02,4
+BO-03-02-03,080302,San Borja,San Borja,Beni,8,municipality,1,8830.64588673656,BO-03-02,4
+BO-03-02-04,080303,Santa Rosa,Santa Rosa,Beni,8,municipality,1,9533.613205417572,BO-03-02,4
+BO-03-03-01,080802,Baures,Baures,Beni,8,municipality,1,17749.972639829666,BO-03-03,3
+BO-03-03-02,080803,Huacaraje,Huacaraje,Beni,8,municipality,1,5533.388007980889,BO-03-03,1
+BO-03-03-03,080801,Magdalena,Magdalena,Beni,8,municipality,1,14153.88227596519,BO-03-03,4
+BO-03-04-01,080703,Puerto Siles,Puerto Siles,Beni,8,municipality,1,2092.8730248142797,BO-03-04,1
+BO-03-04-02,080701,San Joaquín,San Joaquin,Beni,8,municipality,1,8711.411315590662,BO-03-04,4
+BO-03-04-03,080702,San Ramón,San Ramon,Beni,8,municipality,1,8019.344539625516,BO-03-04,4
+BO-03-05-01,080601,Loreto,Loreto,Beni,8,municipality,1,6851.290311267765,BO-03-05,1
+BO-03-05-02,080602,San Andrés,San Andres,Beni,8,municipality,1,10000.217036541537,BO-03-05,2
+BO-03-06-01,080501,San Ignacio,San Ignacio,Beni,8,municipality,1,21270.74661145426,BO-03-06,4
+BO-03-07-01,080202,Guayaramerín,Guayaramerin,Beni,8,municipality,1,6514.243479972457,BO-03-07,5
+BO-03-07-02,080201,Riberalta,Riberalta,Beni,8,municipality,1,12846.170892243923,BO-03-07,5
+BO-03-08-01,080402,Exaltación,Exaltacion,Beni,8,municipality,1,25016.90111366533,BO-03-08,1
+BO-03-08-02,080401,Santa Ana,Santa Ana,Beni,8,municipality,1,18823.39781060563,BO-03-08,5
+BO-03-09-01,080901,TIOC-Territorio Indígena Multiétnico,TIOC-Territorio Indigena Multietnico,Beni,8,tioc,3,6497.493783644128,BO-03-09,1
+BO-04-02-01,021501,Ixiamas,Ixiamas,La Paz,2,municipality,1,37262.615183529415,BO-04-02,2
+BO-04-02-02,021502,San Buenaventura,San Buenaventura,La Paz,2,municipality,1,2978.200118317607,BO-04-02,3
+BO-04-03-01,021303,Ayo Ayo,Ayo Ayo,La Paz,2,municipality,1,560.5715242377328,BO-04-03,3
+BO-04-03-02,021304,Calamarca,Calamarca,La Paz,2,municipality,1,482.14433601413043,BO-04-03,3
+BO-04-03-03,021307,Collana,Collana,La Paz,2,municipality,1,106.66929166721837,BO-04-03,3
+BO-04-03-04,021306,Colquencha,Colquencha,La Paz,2,municipality,1,342.50041906837674,BO-04-03,3
+BO-04-03-05,021305,Patacamaya,Patacamaya,La Paz,2,municipality,1,558.6348728445865,BO-04-03,5
+BO-04-03-06,021301,Sicasica,Sicasica,La Paz,2,municipality,1,1743.9920649814019,BO-04-03,4
+BO-04-03-07,021302,Umala,Umala,La Paz,2,municipality,1,873.6859581139986,BO-04-03,1
+BO-04-04-01,021601,Charazani,Charazani,La Paz,2,municipality,1,2484.73794436116,BO-04-04,2
+BO-04-04-02,021602,Curva,Curva,La Paz,2,municipality,1,587.004549507301,BO-04-04,1
+BO-04-05-01,020405,Escoma,Escoma,La Paz,2,municipality,1,121.61386996179164,BO-04-05,4
+BO-04-05-02,020404,Humanata,Humanata,La Paz,2,municipality,1,290.56000426783595,BO-04-05,2
+BO-04-05-04,020402,Mocomoco,Mocomoco,La Paz,2,municipality,1,655.5961779494364,BO-04-05,1
+BO-04-05-05,020401,Puerto Acosta,Puerto Acosta,La Paz,2,municipality,1,353.38023618799355,BO-04-05,3
+BO-04-05-06,020403,Puerto Mayor de Carabuco,Puerto Mayor de Carabuco,La Paz,2,municipality,1,386.8182187843193,BO-04-05,3
+BO-04-06-01,022002,Alto Beni,Alto Beni,La Paz,2,municipality,1,1048.9964248957485,BO-04-06,2
+BO-04-06-02,022001,Caranavi,Caranavi,La Paz,2,municipality,1,1559.1365221047286,BO-04-06,5
+BO-04-07-01,020701,Apolo,Apolo,La Paz,2,municipality,1,14287.451033894604,BO-04-07,3
+BO-04-07-02,020702,Pelechuco,Pelechuco,La Paz,2,municipality,1,2458.1033184012445,BO-04-07,2
+BO-04-08-01,021902,Catacora,Catacora,La Paz,2,municipality,1,525.9975924742195,BO-04-08,1
+BO-04-08-02,021901,Santiago de Machaca,Santiago de Machaca,La Paz,2,municipality,1,1307.2929336257566,BO-04-08,2
+BO-04-09-01,021803,Chacarilla,Chacarilla,La Paz,2,municipality,1,364.5094731460204,BO-04-09,1
+BO-04-09-02,021802,Papel Pampa,Papel Pampa,La Paz,2,municipality,1,863.3269003697285,BO-04-09,1
+BO-04-09-03,021801,San Pedro de Curahuara,San Pedro de Curahuara,La Paz,2,municipality,1,793.035200969858,BO-04-09,1
+BO-04-10-01,020804,Desaguadero,Desaguadero,La Paz,2,municipality,1,104.30157407191403,BO-04-10,5
+BO-04-10-02,020806,Jesús de Machaka,Jesus de Machaka,La Paz,2,municipality,1,995.8014724873105,BO-04-10,2
+BO-04-10-03,020805,La (Marka) San Andrés de Machaca,La (Marka) San Andres de Machaca,La Paz,2,municipality,1,1540.4054815759775,BO-04-10,1
+BO-04-10-05,020802,Puerto Mayor de Guaqui,Puerto Mayor de Guaqui,La Paz,2,municipality,1,191.65023458470725,BO-04-10,3
+BO-04-10-06,020807,Taraco,Taraco,La Paz,2,municipality,1,115.03051651628849,BO-04-10,2
+BO-04-10-07,020803,Tiahuanacu,Tiahuanacu,La Paz,2,municipality,1,353.7663382470502,BO-04-10,3
+BO-04-10-08,020801,Viacha,Viacha,La Paz,2,municipality,1,851.8785991684222,BO-04-10,5
+BO-04-11-01,021003,Cajuata,Cajuata,La Paz,2,municipality,1,714.4501537141879,BO-04-11,2
+BO-04-11-02,021004,Colquiri,Colquiri,La Paz,2,municipality,1,1014.7917465504969,BO-04-11,4
+BO-04-11-03,021005,Ichoca,Ichoca,La Paz,2,municipality,1,842.6577729760354,BO-04-11,1
+BO-04-11-04,021001,Inquisivi,Inquisivi,La Paz,2,municipality,1,3300.336290399637,BO-04-11,2
+BO-04-11-05,021002,Quime,Quime,La Paz,2,municipality,1,1000.4863232793415,BO-04-11,3
+BO-04-11-06,021006,Villa Libertad Licoma,Villa Libertad Licoma,La Paz,2,municipality,1,197.60537367690378,BO-04-11,1
+BO-04-12-01,020605,Combaya,Combaya,La Paz,2,municipality,1,90.89157899092277,BO-04-12,2
+BO-04-12-02,020602,Guanay,Guanay,La Paz,2,municipality,1,3624.953237612069,BO-04-12,3
+BO-04-12-03,020607,Mapiri,Mapiri,La Paz,2,municipality,1,1505.3740128349564,BO-04-12,3
+BO-04-12-04,020604,Quiabaya,Quiabaya,La Paz,2,municipality,1,118.83528991892697,BO-04-12,1
+BO-04-12-05,020601,Sorata,Sorata,La Paz,2,municipality,1,1908.69121364509,BO-04-12,2
+BO-04-12-06,020603,Tacacoma,Tacacoma,La Paz,2,municipality,1,802.5840834078715,BO-04-12,1
+BO-04-12-07,020608,Teoponte,Teoponte,La Paz,2,municipality,1,1383.5566329423802,BO-04-12,1
+BO-04-12-08,020606,Tipuani,Tipuani,La Paz,2,municipality,1,249.21707592900478,BO-04-12,3
+BO-04-13-01,020905,Cairoma,Cairoma,La Paz,2,municipality,1,687.71598835786,BO-04-13,1
+BO-04-13-02,020901,Luribay,Luribay,La Paz,2,municipality,1,452.55012540434257,BO-04-13,1
+BO-04-13-03,020904,Malla,Malla,La Paz,2,municipality,1,351.7435556521504,BO-04-13,1
+BO-04-13-04,020902,Sapahaqui,Sapahaqui,La Paz,2,municipality,1,818.492583755137,BO-04-13,1
+BO-04-13-05,020903,Yaco,Yaco,La Paz,2,municipality,1,597.5016567799281,BO-04-13,1
+BO-04-14-01,021203,Batallas,Batallas,La Paz,2,municipality,1,794.5987316725767,BO-04-14,3
+BO-04-14-03,021202,Laja,Laja,La Paz,2,municipality,1,692.943502104777,BO-04-14,4
+BO-04-14-04,021201,Pucarani,Pucarani,La Paz,2,municipality,1,1261.3857123405667,BO-04-14,3
+BO-04-14-05,021204,Puerto Pérez,Puerto Perez,La Paz,2,municipality,1,65.7246114376959,BO-04-14,2
+BO-04-15-01,021701,Copacabana,Copacabana,La Paz,2,municipality,1,178.21370443975442,BO-04-15,5
+BO-04-15-03,021702,San Pedro de Tiquina,San Pedro de Tiquina,La Paz,2,municipality,1,62.407330780782594,BO-04-15,3
+BO-04-15-04,021703,Tito Yupanqui,Tito Yupanqui,La Paz,2,municipality,1,12.94111360610585,BO-04-15,2
+BO-04-16-01,020503,Aucapata,Aucapata,La Paz,2,municipality,1,235.2801851276264,BO-04-16,1
+BO-04-16-02,020502,Ayata,Ayata,La Paz,2,municipality,1,751.3546524492435,BO-04-16,1
+BO-04-16-03,020501,Chuma,Chuma,La Paz,2,municipality,1,620.2683426744796,BO-04-16,2
+BO-04-17-01,020104,Achocalla,Achocalla,La Paz,2,municipality,1,178.76876208431176,BO-04-17,5
+BO-04-17-02,020105,El Alto,El Alto,La Paz,2,municipality,1,349.23905185635135,BO-04-17,5
+BO-04-17-03,020103,Mecapaca,Mecapaca,La Paz,2,municipality,1,525.4274532183516,BO-04-17,4
+BO-04-17-04,020101,Nuestra Señora de La Paz,Nuestra Senora de La Paz,La Paz,2,municipality,1,2049.3245941729406,BO-04-17,5
+BO-04-17-05,020102,Palca,Palca,La Paz,2,municipality,1,738.7701084960327,BO-04-17,3
+BO-04-18-01,021402,Coripata,Coripata,La Paz,2,municipality,1,695.1440713060082,BO-04-18,3
+BO-04-18-02,021401,Coroico,Coroico,La Paz,2,municipality,1,1095.553392138835,BO-04-18,3
+BO-04-19-01,020201,Achacachi,Achacachi,La Paz,2,municipality,1,749.3565250667679,BO-04-19,4
+BO-04-19-02,020206,Chua Cocani,Chua Cocani,La Paz,2,municipality,1,81.50356682539497,BO-04-19,3
+BO-04-19-03,020203,Huarina,Huarina,La Paz,2,municipality,1,182.61643220986628,BO-04-19,3
+BO-04-19-04,020205,Huatajata,Huatajata,La Paz,2,municipality,1,19.612938048373408,BO-04-19,4
+BO-04-19-06,020204,Santiago de Huata,Santiago de Huata,La Paz,2,municipality,1,93.66906159291766,BO-04-19,3
+BO-04-19-07,020202,Villa Ancoraimes,Villa Ancoraimes,La Paz,2,municipality,1,335.7606115046241,BO-04-19,3
+BO-04-20-01,020303,Calacoto,Calacoto,La Paz,2,municipality,1,3917.3460518628613,BO-04-20,2
+BO-04-20-02,020302,Caquiaviri,Caquiaviri,La Paz,2,municipality,1,1554.0356156655062,BO-04-20,2
+BO-04-20-03,020305,Charaña,Charana,La Paz,2,municipality,1,2936.116530569902,BO-04-20,1
+BO-04-20-04,020304,Comanche,Comanche,La Paz,2,municipality,1,451.68915790645616,BO-04-20,2
+BO-04-20-05,020301,Corocoro,Corocoro,La Paz,2,municipality,1,1105.6360636067893,BO-04-20,3
+BO-04-20-06,020307,Nazacara de Pacajes,Nazacara de Pacajes,La Paz,2,municipality,1,18.494940042990244,BO-04-20,1
+BO-04-20-07,020308,Santiago de Callapa,Santiago de Callapa,La Paz,2,municipality,1,1196.1248566428553,BO-04-20,1
+BO-04-20-08,020306,Waldo Ballivián,Waldo Ballivian,La Paz,2,municipality,1,109.02291701380763,BO-04-20,1
+BO-04-21-01,021101,Chulumani,Chulumani,La Paz,2,municipality,1,302.94321988603065,BO-04-21,3
+BO-04-21-02,021102,Irupana,Irupana,La Paz,2,municipality,1,1363.5919945563503,BO-04-21,2
+BO-04-21-03,021105,La Asunta,La Asunta,La Paz,2,municipality,1,2841.811953133196,BO-04-21,2
+BO-04-21-04,021104,Palos Blancos,Palos Blancos,La Paz,2,municipality,1,3748.073040985707,BO-04-21,3
+BO-04-21-05,021103,Yanacachi,Yanacachi,La Paz,2,municipality,1,582.2755690372705,BO-04-21,2
+BO-05-01-01,040201,Challapata,Challapata,Oruro,4,municipality,1,2605.18655432367,BO-05-01,5
+BO-05-01-02,040202,Santuario de Quillacas,Santuario de Quillacas,Oruro,4,municipality,1,935.2400639874021,BO-05-01,1
+BO-05-02-01,040302,Choquecota,Choquecota,Oruro,4,municipality,1,897.8172133306128,BO-05-02,2
+BO-05-02-02,040301,Corque,Corque,Oruro,4,municipality,1,3277.306715391022,BO-05-02,2
+BO-05-03-01,040102,Caracollo,Caracollo,Oruro,4,municipality,1,2381.96102608524,BO-05-03,5
+BO-05-03-02,040103,El Choro,El Choro,Oruro,4,municipality,1,1047.9036675680966,BO-05-03,2
+BO-05-03-03,040101,Oruro,Oruro,Oruro,4,municipality,1,259.9490639909655,BO-05-03,5
+BO-05-03-04,040104,Paria,Paria,Oruro,4,municipality,1,1466.542047332354,BO-05-03,2
+BO-05-04-01,040802,Pampa Aullagas,Pampa Aullagas,Oruro,4,municipality,1,1020.1204786296773,BO-05-04,2
+BO-05-04-02,040801,Salinas de Garci Mendoza (Autonomía Indígena Originario Campesina de Salinas),Salinas de Garci Mendoza (Autonomia Indigena Originario Campesina de Salinas),Oruro,4,indigenous_autonomy,2,5636.203537835779,BO-05-04,2
+BO-05-05-01,040503,Cruz de Machacamarca,Cruz de Machacamarca,Oruro,4,municipality,1,531.4738316254269,BO-05-05,1
+BO-05-05-02,040502,Escara,Escara,Oruro,4,municipality,1,1339.3974413114975,BO-05-05,3
+BO-05-05-03,040505,Esmeralda,Esmeralda,Oruro,4,municipality,1,587.7914970310826,BO-05-05,1
+BO-05-05-04,040501,Huachacalla,Huachacalla,Oruro,4,municipality,1,20.841796893913333,BO-05-05,4
+BO-05-05-05,040504,Yunguyo del Litoral,Yunguyo del Litoral,Oruro,4,municipality,1,180.74397282588686,BO-05-05,1
+BO-05-06-01,041503,Carangas,Carangas,Oruro,4,municipality,1,228.3786535442886,BO-05-06,1
+BO-05-06-02,041501,La Rivera,La Rivera,Oruro,4,municipality,1,219.28263411656096,BO-05-06,1
+BO-05-06-03,041502,Todos Santos,Todos Santos,Oruro,4,municipality,1,219.3750400169659,BO-05-06,1
+BO-05-07-01,041601,Santiago de Huayllamarca,Santiago de Huayllamarca,Oruro,4,municipality,1,906.9358958861698,BO-05-07,1
+BO-05-08-01,040701,Huanuni,Huanuni,Oruro,4,municipality,1,569.162619612864,BO-05-08,5
+BO-05-08-02,040702,Machacamarca,Machacamarca,Oruro,4,municipality,1,327.04919638327306,BO-05-08,4
+BO-05-09-01,040603,Antequera,Antequera,Oruro,4,municipality,1,280.50444749236016,BO-05-09,5
+BO-05-09-02,040602,Pazña,Pazna,Oruro,4,municipality,1,747.4147069100231,BO-05-09,3
+BO-05-09-03,040601,Poopó,Poopo,Oruro,4,municipality,1,692.3915150044068,BO-05-09,5
+BO-05-10-01,040903,Uru Chipaya (Nación Originaria Uru Chipaya),Uru Chipaya (Nacion Originaria Uru Chipaya),Oruro,4,indigenous_autonomy,2,357.14216045612244,BO-05-10,1
+BO-05-10-02,040902,Coipasa,Coipasa,Oruro,4,municipality,1,204.47005087465797,BO-05-10,3
+BO-05-10-03,040901,Sabaya,Sabaya,Oruro,4,municipality,1,3620.8754532428984,BO-05-10,3
+BO-05-11-01,040401,Curahuara de Carangas,Curahuara de Carangas,Oruro,4,municipality,1,2875.7049898134665,BO-05-11,3
+BO-05-11-02,040402,Turco,Turco,Oruro,4,municipality,1,4737.611651167384,BO-05-11,2
+BO-05-12-01,041301,Totora,Totora,Oruro,4,municipality,1,1384.286019109026,BO-05-12,1
+BO-05-13-01,041001,Toledo,Toledo,Oruro,4,municipality,1,3064.9456237666186,BO-05-13,4
+BO-05-14-01,041401,Santiago de Huari,Santiago de Huari,Oruro,4,municipality,1,2410.3089170929643,BO-05-14,4
+BO-05-15-01,041201,Andamarca,Andamarca,Oruro,4,municipality,1,2335.4812713864662,BO-05-15,1
+BO-05-15-02,041202,Belén de Andamarca,Belen de Andamarca,Oruro,4,municipality,1,1072.6087568260205,BO-05-15,2
+BO-05-16-01,041101,Eucaliptus,Eucaliptus,Oruro,4,municipality,1,368.0562533687555,BO-05-16,4
+BO-06-01-01,090402,Ingavi,Ingavi,Pando,9,municipality,1,5439.679003483283,BO-06-01,1
+BO-06-01-02,090401,Santa Rosa,Santa Rosa,Pando,9,municipality,1,4422.668166147566,BO-06-01,3
+BO-06-02-01,090501,Nueva Esperanza,Nueva Esperanza,Pando,9,municipality,1,3661.6075156119336,BO-06-02,3
+BO-06-02-02,090503,Santos Mercado,Santos Mercado,Pando,9,municipality,1,6635.682156099147,BO-06-02,1
+BO-06-02-03,090502,Villa Nueva,Villa Nueva,Pando,9,municipality,1,2832.1333222128947,BO-06-02,2
+BO-06-03-01,090301,Puerto Gonzalo Moreno,Puerto Gonzalo Moreno,Pando,9,municipality,1,1273.2018246958135,BO-06-03,2
+BO-06-03-02,090302,San Lorenzo,San Lorenzo,Pando,9,municipality,1,3174.0157181951363,BO-06-03,1
+BO-06-03-03,090303,Sena,Sena,Pando,9,municipality,1,7569.302228502168,BO-06-03,2
+BO-06-04-01,090203,Filadelfia,Filadelfia,Pando,9,municipality,1,11804.680676111093,BO-06-04,2
+BO-06-04-02,090201,Puerto Rico,Puerto Rico,Pando,9,municipality,1,5272.949625442257,BO-06-04,3
+BO-06-04-03,090202,San Pedro,San Pedro,Pando,9,municipality,1,2645.921759301186,BO-06-04,2
+BO-06-05-01,090104,Bella Flor,Bella Flor,Pando,9,municipality,1,5244.400046094356,BO-06-05,4
+BO-06-05-02,090103,Bolpebra,Bolpebra,Pando,9,municipality,1,2486.703577050115,BO-06-05,3
+BO-06-05-03,090101,Cobija,Cobija,Pando,9,municipality,1,451.2459240421167,BO-06-05,5
+BO-06-05-04,090102,Porvenir,Porvenir,Pando,9,municipality,1,1078.4067324838588,BO-06-05,4
+BO-07-01-01,050702,Caripuyo,Caripuyo,Potosí,5,municipality,1,523.2448709359577,BO-07-01,1
+BO-07-01-02,050701,Sacaca,Sacaca,Potosí,5,municipality,1,918.3028527437027,BO-07-01,3
+BO-07-02-01,051203,Porco,Porco,Potosí,5,municipality,1,1010.0387665481527,BO-07-02,5
+BO-07-02-02,051202,Tomave,Tomave,Potosí,5,municipality,1,6127.979122887253,BO-07-02,2
+BO-07-02-03,051201,Uyuni,Uyuni,Potosí,5,municipality,1,7662.93959945162,BO-07-02,5
+BO-07-02-04,051204,TIOC-Jatun Ayllu Yura,TIOC-Jatun Ayllu Yura,Potosí,5,tioc,3,2134.4921186765055,BO-07-02,3
+BO-07-03-01,050501,San Pedro,San Pedro,Potosí,5,municipality,1,2220.2585988100263,BO-07-03,2
+BO-07-03-02,050502,Toro Toro,Toro Toro,Potosí,5,municipality,1,1185.2873063516477,BO-07-03,1
+BO-07-04-01,050401,Colquechaca,Colquechaca,Potosí,5,municipality,1,675.4396607116099,BO-07-04,3
+BO-07-04-02,050404,Ocurí,Ocuri,Potosí,5,municipality,1,865.8148481972548,BO-07-04,1
+BO-07-04-03,050403,Pocoata,Pocoata,Potosí,5,municipality,1,1194.0085676265292,BO-07-04,2
+BO-07-04-04,050402,Ravelo,Ravelo,Potosí,5,municipality,1,1359.172912748093,BO-07-04,2
+BO-07-04-05,050405,San Pedro de Macha,San Pedro de Macha,Potosí,5,municipality,1,1074.6250489380795,BO-07-04,2
+BO-07-05-01,050301,Betanzos,Betanzos,Potosí,5,municipality,1,1881.259395567358,BO-07-05,4
+BO-07-05-02,050302,Chaquí,Chaqui,Potosí,5,municipality,1,468.2602266647287,BO-07-05,3
+BO-07-05-03,050303,Tacobamba,Tacobamba,Potosí,5,municipality,1,895.7304055320589,BO-07-05,1
+BO-07-06-01,051401,Llica,Llica,Potosí,5,municipality,1,5717.803970188574,BO-07-06,4
+BO-07-06-02,051402,Tahua,Tahua,Potosí,5,municipality,1,1307.6763858731065,BO-07-06,1
+BO-07-07-01,051601,San Agustín,San Agustin,Potosí,5,municipality,1,2351.3685062674813,BO-07-07,1
+BO-07-08-01,051302,Acasio,Acasio,Potosí,5,municipality,1,376.677163433638,BO-07-08,2
+BO-07-08-02,051301,Arampampa,Arampampa,Potosí,5,municipality,1,387.6411228384294,BO-07-08,1
+BO-07-09-01,051102,"Caiza ""D""",Caiza D,Potosí,5,municipality,1,1323.2382131979273,BO-07-09,2
+BO-07-09-02,051103,Ckochas,Ckochas,Potosí,5,municipality,1,2094.94287413481,BO-07-09,2
+BO-07-09-03,051101,Puna,Puna,Potosí,5,municipality,1,1482.5097341325888,BO-07-09,3
+BO-07-10-01,051501,Villazón,Villazon,Potosí,5,municipality,1,2503.252624860135,BO-07-10,5
+BO-07-11-01,050601,Cotagaita,Cotagaita,Potosí,5,municipality,1,6492.962675795139,BO-07-11,3
+BO-07-11-02,050602,Vitichi,Vitichi,Potosí,5,municipality,1,1622.1671606235957,BO-07-11,2
+BO-07-12-01,050901,"Colcha ""K""",Colcha K,Potosí,5,municipality,1,18253.42672505601,BO-07-12,5
+BO-07-12-02,050902,San Pedro de Quemes,San Pedro de Quemes,Potosí,5,municipality,1,4367.203613335895,BO-07-12,2
+BO-07-13-01,050202,Chayanta,Chayanta,Potosí,5,municipality,1,633.8935976319257,BO-07-13,4
+BO-07-13-02,050204,Chuquihuta Ayllu Jucumani,Chuquihuta Ayllu Jucumani,Potosí,5,municipality,1,263.08345989533177,BO-07-13,1
+BO-07-13-03,050203,Llallagua,Llallagua,Potosí,5,municipality,1,529.4595092335119,BO-07-13,5
+BO-07-13-04,050201,Uncía,Uncia,Potosí,5,municipality,1,699.77000431525,BO-07-13,5
+BO-07-14-01,050802,Atocha,Atocha,Potosí,5,municipality,1,2336.1167158846406,BO-07-14,4
+BO-07-14-02,050801,Tupiza,Tupiza,Potosí,5,municipality,1,6180.861792937158,BO-07-14,5
+BO-07-15-01,051002,Mojinete,Mojinete,Potosí,5,municipality,1,400.9299896534997,BO-07-15,1
+BO-07-15-02,051003,San Antonio de Esmoruco,San Antonio de Esmoruco,Potosí,5,municipality,1,2530.093956046583,BO-07-15,1
+BO-07-15-03,051001,San Pablo,San Pablo,Potosí,5,municipality,1,13295.461324694605,BO-07-15,1
+BO-07-16-01,050101,Potosí,Potosi,Potosí,5,municipality,1,1199.513236234732,BO-07-16,5
+BO-07-16-02,050102,Tinguipaya,Tinguipaya,Potosí,5,municipality,1,1433.6913302211788,BO-07-16,1
+BO-07-16-03,050104,Urmiri,Urmiri,Potosí,5,municipality,1,1249.9149039445822,BO-07-16,1
+BO-07-16-04,050103,Yocalla,Yocalla,Potosí,5,municipality,1,904.1837302298466,BO-07-16,3
+BO-08-01-01,070102,Cotoca,Cotoca,Santa Cruz,7,municipality,1,623.1771708031293,BO-08-01,5
+BO-08-01-02,070105,El Torno,El Torno,Santa Cruz,7,municipality,1,973.2092170524205,BO-08-01,5
+BO-08-01-03,070104,La Guardia,La Guardia,Santa Cruz,7,municipality,1,981.0699697962933,BO-08-01,5
+BO-08-01-04,070103,Porongo,Porongo,Santa Cruz,7,municipality,1,943.0961896771771,BO-08-01,4
+BO-08-01-05,070101,Santa Cruz de la Sierra,Santa Cruz de la Sierra,Santa Cruz,7,municipality,1,1303.975670257771,BO-08-01,5
+BO-08-02-01,071201,San Matías,San Matias,Santa Cruz,7,municipality,1,27204.02391336526,BO-08-02,4
+BO-08-03-01,070502,Pailón,Pailon,Santa Cruz,7,municipality,1,13812.493039384684,BO-08-03,4
+BO-08-03-02,070503,Roboré,Robore,Santa Cruz,7,municipality,1,7218.510121733052,BO-08-03,5
+BO-08-03-03,070501,San José de Chiquitos,San Jose de Chiquitos,Santa Cruz,7,municipality,1,19156.35211331909,BO-08-03,5
+BO-08-04-01,070707,Boyuibe,Boyuibe,Santa Cruz,7,municipality,1,1628.5546845019055,BO-08-04,4
+BO-08-04-02,070703,Cabezas,Cabezas,Santa Cruz,7,municipality,1,5035.278272177722,BO-08-04,4
+BO-08-04-03,070706,Camiri,Camiri,Santa Cruz,7,municipality,1,1009.8201001500481,BO-08-04,5
+BO-08-04-04,070702,Charagua (Autonomía Guaraní Charagua Iyambae),Charagua (Autonomia Guarani Charagua Iyambae),Santa Cruz,7,indigenous_autonomy,2,71170.64936489238,BO-08-04,3
+BO-08-04-05,070704,Cuevo,Cuevo,Santa Cruz,7,municipality,1,888.9068215173249,BO-08-04,4
+BO-08-04-06,070705,Gutiérrez (Autonomía Indígena Kereimba Iyaambae),Gutierrez (Autonomia Indigena Kereimba Iyaambae),Santa Cruz,7,indigenous_autonomy,2,2879.1080601705967,BO-08-04,2
+BO-08-04-07,070701,Lagunillas,Lagunillas,Santa Cruz,7,municipality,1,1112.761330112496,BO-08-04,2
+BO-08-05-01,070903,Mairana,Mairana,Santa Cruz,7,municipality,1,746.3155418723519,BO-08-05,5
+BO-08-05-02,070902,Pampagrande,Pampagrande,Santa Cruz,7,municipality,1,1010.3563467513271,BO-08-05,4
+BO-08-05-03,070904,Quirusillas,Quirusillas,Santa Cruz,7,municipality,1,288.1636975611445,BO-08-05,2
+BO-08-05-04,070901,Samaipata,Samaipata,Santa Cruz,7,municipality,1,1932.3548236138556,BO-08-05,4
+BO-08-06-01,071403,El Carmen Rivero Tórrez,El Carmen Rivero Torrez,Santa Cruz,7,municipality,1,10720.541487362389,BO-08-06,4
+BO-08-06-02,071402,Puerto Quijarro,Puerto Quijarro,Santa Cruz,7,municipality,1,1444.127650512281,BO-08-06,5
+BO-08-06-03,071401,Puerto Suárez,Puerto Suarez,Santa Cruz,7,municipality,1,13449.61752536912,BO-08-06,5
+BO-08-07-01,071501,Ascención de Guarayos,Ascencion de Guarayos,Santa Cruz,7,municipality,1,9070.614694076072,BO-08-07,5
+BO-08-07-02,071503,El Puente,El Puente,Santa Cruz,7,municipality,1,7976.268889876415,BO-08-07,3
+BO-08-07-03,071502,Urubichá,Urubicha,Santa Cruz,7,municipality,1,16396.147232669133,BO-08-07,4
+BO-08-08-01,070401,Buena Vista,Buena Vista,Santa Cruz,7,municipality,1,2739.983451957364,BO-08-08,4
+BO-08-08-02,070402,San Carlos,San Carlos,Santa Cruz,7,municipality,1,1221.1929795774633,BO-08-08,4
+BO-08-08-03,070404,San Juan,San Juan,Santa Cruz,7,municipality,1,1591.8002782630053,BO-08-08,4
+BO-08-08-04,070403,Yapacaní,Yapacani,Santa Cruz,7,municipality,1,9650.538653510037,BO-08-08,5
+BO-08-09-01,071301,Comarapa,Comarapa,Santa Cruz,7,municipality,1,3329.010889566942,BO-08-09,4
+BO-08-09-02,071302,Saipina,Saipina,Santa Cruz,7,municipality,1,451.48213665117817,BO-08-09,4
+BO-08-10-01,071101,Concepción,Concepcion,Santa Cruz,7,municipality,1,29249.6293824725,BO-08-10,4
+BO-08-10-02,071106,Cuatro Cañadas,Cuatro Canadas,Santa Cruz,7,municipality,1,4473.805636010124,BO-08-10,4
+BO-08-10-03,071104,San Antonio de Lomerio,San Antonio de Lomerio,Santa Cruz,7,municipality,1,2395.536309431321,BO-08-10,1
+BO-08-10-04,071102,San Javier,San Javier,Santa Cruz,7,municipality,1,2281.1070730015053,BO-08-10,4
+BO-08-10-05,071103,San Julián,San Julian,Santa Cruz,7,municipality,1,5078.482494875846,BO-08-10,5
+BO-08-10-06,071105,San Ramón,San Ramon,Santa Cruz,7,municipality,1,505.77441439796917,BO-08-10,5
+BO-08-11-01,071004,Fernández Alonso,Fernandez Alonso,Santa Cruz,7,municipality,1,767.2579946321089,BO-08-11,5
+BO-08-11-02,071002,General Saavedra,General Saavedra,Santa Cruz,7,municipality,1,536.7970050529188,BO-08-11,4
+BO-08-11-03,071003,Mineros,Mineros,Santa Cruz,7,municipality,1,428.64237716190604,BO-08-11,5
+BO-08-11-04,071001,Montero,Montero,Santa Cruz,7,municipality,1,247.63093682660963,BO-08-11,5
+BO-08-11-05,071005,San Pedro,San Pedro,Santa Cruz,7,municipality,1,3086.540946940782,BO-08-11,4
+BO-08-12-01,070603,Colpa Bélgica,Colpa Belgica,Santa Cruz,7,municipality,1,292.8070145039177,BO-08-12,5
+BO-08-12-02,070601,Portachuelo,Portachuelo,Santa Cruz,7,municipality,1,1113.580550139121,BO-08-12,5
+BO-08-12-03,070602,Santa Rosa del Sara,Santa Rosa del Sara,Santa Cruz,7,municipality,1,4107.418604197702,BO-08-12,4
+BO-08-13-01,070803,Moromoro,Moromoro,Santa Cruz,7,municipality,1,682.6509537997591,BO-08-13,2
+BO-08-13-02,070804,Postrervalle,Postrervalle,Santa Cruz,7,municipality,1,1121.2060154646636,BO-08-13,1
+BO-08-13-03,070805,Pucará,Pucara,Santa Cruz,7,municipality,1,685.6396417083499,BO-08-13,1
+BO-08-13-04,070802,Trigal,Trigal,Santa Cruz,7,municipality,1,401.7434934985886,BO-08-13,1
+BO-08-13-05,070801,Vallegrande,Vallegrande,Santa Cruz,7,municipality,1,3228.1756423977895,BO-08-13,5
+BO-08-14-01,070301,San Ignacio de Velasco,San Ignacio de Velasco,Santa Cruz,7,municipality,1,49572.428207751625,BO-08-14,5
+BO-08-14-02,070302,San Miguel de Velasco,San Miguel de Velasco,Santa Cruz,7,municipality,1,9649.498977794648,BO-08-14,4
+BO-08-14-03,070303,San Rafael,San Rafael,Santa Cruz,7,municipality,1,9747.661525047499,BO-08-14,4
+BO-08-15-01,070202,Okinawa Uno,Okinawa Uno,Santa Cruz,7,municipality,1,1037.0086055339839,BO-08-15,4
+BO-08-15-02,070201,Warnes,Warnes,Santa Cruz,7,municipality,1,1347.0547904226964,BO-08-15,5
+BO-09-01-01,060202,Bermejo,Bermejo,Tarija,6,municipality,1,391.12536279206853,BO-09-01,5
+BO-09-01-02,060201,Padcaya,Padcaya,Tarija,6,municipality,1,4459.986761642787,BO-09-01,3
+BO-09-02-01,060401,Uriondo,Uriondo,Tarija,6,municipality,1,827.8756495128948,BO-09-02,3
+BO-09-02-02,060402,Yunchará,Yunchara,Tarija,6,municipality,1,1851.545957526199,BO-09-02,1
+BO-09-03-01,060101,Tarija,Tarija,Tarija,6,municipality,1,2069.7305998724078,BO-09-03,5
+BO-09-04-01,060302,Caraparí,Carapari,Tarija,6,municipality,1,2937.0689262959645,BO-09-04,4
+BO-09-04-02,060303,Villa Montes,Villa Montes,Tarija,6,municipality,1,10871.223075859441,BO-09-04,5
+BO-09-04-03,060301,Yacuiba,Yacuiba,Tarija,6,municipality,1,3935.4556740083262,BO-09-04,5
+BO-09-05-01,060502,El Puente,El Puente,Tarija,6,municipality,1,2069.664147418487,BO-09-05,3
+BO-09-05-02,060501,San Lorenzo,San Lorenzo,Tarija,6,municipality,1,1983.8460616979871,BO-09-05,4
+BO-09-06-01,060601,Entre Ríos,Entre Rios,Tarija,6,municipality,1,5961.3142214376285,BO-09-06,3

@@ -4,7 +4,7 @@
 
 ## Overview
 
-Annual population estimates for Bolivia's 339 municipalities of the 2015 map, 2001–2020: gridded population counts summed over each municipality. They are the denominators for per-capita indicators such as night-time lights per capita.
+Annual population estimates for Bolivia's 339 municipalities of the 2015 map, 2001–2020: gridded population counts summed over each municipality. They can serve as the denominators of per-capita indicators on the same map.
 
 - **Dataset id:** `pop`
 - **Categories:** Social
@@ -86,7 +86,6 @@ wide = gpd.read_file("https://raw.githubusercontent.com/quarcs-lab/gdo4bolivia/m
 ## Related notebooks
 
 - [Find, load and understand Bolivia's subnational data with geo4bolivia](../../notebooks/geo4bolivia_quickstart.ipynb)
-- [Spatial inequality of poverty and night-time lights](../../notebooks/esda_inequality.ipynb)
 - [Predicting poverty from satellite embeddings](../../notebooks/embeddings_mpi_ml.ipynb)
 
 ## Sources

@@ -112,6 +112,6 @@ export const translatePackage = (pkg, tr) => {
   const fields = (f) => ({ ...f, ...(tr.fields?.[f.name] || {}) });
   return {
     ...pkg, title: tr.title || pkg.title,
-    resources: pkg.resources.map((r, i) => (i === 0 ? { ...r, schema: { ...r.schema, fields: r.schema.fields.map(fields) } } : r)),
+    resources: pkg.resources.map((r) => (r.schema ? { ...r, schema: { ...r.schema, fields: r.schema.fields.map(fields) } } : r)),
   };
 };

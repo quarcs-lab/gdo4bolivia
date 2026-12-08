@@ -41,12 +41,18 @@ PROMPTS = {
     "local-pollution-dynamics": "16:9. The Bolivian lowlands near Santa Cruz de la Sierra at dusk: city lights "
     "on a vast plain of forest and fields, translucent haze drifting low in rose and amber tones, thinning into "
     "clean turquoise air towards the Andean foothills; a small satellite's faint beam sweeps the haze.",
+    "ntl4bolivia": "16:9. Bolivia's Altiplano at night seen from a very high oblique aerial angle, as from a "
+    "satellite: the lights of El Alto and La Paz glow on the left third of the picture, fine threads of light run "
+    "along roads to small towns scattered across the dark plateau, Lake Titicaca a faint dark shape beyond, the "
+    "lights in a gradient from rose (dim towns) to turquoise and white (the city core), under a deep teal sky "
+    "with a thin satellite trail; the right half of the picture is mostly dark, quiet plateau.",
     "pillar-projects": "3:2. Laguna Colorada in Bolivia at twilight, red-rose waters and white borax islands, "
     "flamingos lifting off, Andean volcanoes in silhouette, a starry turquoise-teal sky with three thin "
     "satellite trails.",
 }
 # Cards that carry an official map: dataset, variable and colour ramp (rose = low, turquoise = high)
-OVERLAY = {"sdg-atlas-bolivia": ("sdg", "index_sdg")}   # the IDS in its latest year
+OVERLAY = {"sdg-atlas-bolivia": ("sdg", "index_sdg"),    # the IDS in its latest year
+           "ntl4bolivia": ("ntl_viirs", "ntl_mean")}      # night-time light, 2024
 RAMP = ["#d1405a", "#ff8597", "#e3ecea", "#5ad6c6"]
 
 

@@ -62,16 +62,18 @@ warnings.filterwarnings("ignore", module="numba")   # a notice of an optional li
 | --- | --- | --- | --- |
 | `sdg1_2_mpi` | `sdg01` | 2012, 2024 | Multidimensional Poverty Index (0–1; **higher = poorer**), from the censuses |
 | `population` | `sdg` | 2012, 2024 | Census population |
-| `ln_t400NTLpc` | `ntl` | 2012–2020 | Long-run trend (HP filter) of the log of night-time lights per capita |
+| `ntl_mean` | `ntl_viirs` | 2013, 2024 | Mean night-time light over the unit's land (nW/cm²/sr) |
+| `ln_ntl_mean` | `ntl_viirs` | 2013, 2024 | Its natural logarithm |
 
-The poverty index comes from the [Atlas de los ODS en Bolivia 2026](https://atlasods.sdsnbolivia.org/) (Andersen & Argandoña, SDSN Bolivia), which computes it from the 2012 and 2024 Population and Housing Censuses for all 343 units. Night-time lights were computed on the older 339-unit map of 2015 (`map339`), so they cover **339 units**: the four units created after 2012 have no values, and the six municipalities that have since lost territory (Colquechaca, Mizque, Porco, Tomave, San Ignacio and Santa Ana) are described by their 2015 territory. Both maps use the same geo IDs, so the datasets join on `geo_id`.
+The poverty index comes from the [Atlas de los ODS en Bolivia 2026](https://atlasods.sdsnbolivia.org/) (Andersen & Argandoña, SDSN Bolivia), which computes it from the 2012 and 2024 Population and Housing Censuses for all 343 units. Night-time lights come from [NTL4Bolivia](https://doi.org/10.5281/zenodo.24919719), the Subnational Nighttime Lights Atlas of Bolivia (Mendez 2026), which summarises the VIIRS-like light of Cheng et al. (2026) over the same 343 units, every year from 1992 to 2024. `ntl_mean` is the mean light over each unit's land, and `ln_ntl_mean` its natural logarithm, missing where no light was recorded at all (a mean of 0).
 
-`geo.load()` returns a panel with one row per unit and year. We join the three variables into one panel; lights enter in 2012, the one year they share with poverty.
+`geo.load()` returns a panel with one row per unit and year. We join the variables into one panel. Lights enter in **2013**, standing for ~2012 (2012 itself covers only April to December, and its first VIIRS months sit low), and in **2024**, the year of the second census: the lights of 2013 are stored in the rows of 2012.
 
 ```{code-cell} ipython3
 mpi = geo.load("sdg01", variables="sdg1_2_mpi", groups=["department"])
 census = geo.load("sdg", variables="population")
-lights = geo.load("ntl", variables="ln_t400NTLpc")          # 2012 to 2020
+lights = geo.load("ntl_viirs", variables=["ntl_mean", "ln_ntl_mean"], years=[2013, 2024])
+lights["year"] = lights["year"].replace({2013: 2012})   # lights of 2013 next to poverty of ~2012
 
 df = (mpi.merge(census, on=["geo_id", "year"])
          .merge(lights, on=["geo_id", "year"], how="left"))
@@ -98,7 +100,7 @@ geo.extremes(df, "sdg1_2_mpi", year=2012)
 geo.extremes(df, "sdg1_2_mpi", year=2024)
 ```
 
-In 2012 the average municipality had an MPI of 0.234 (median 0.227, standard deviation 0.106), with values from 0.018 to 0.563. By 2024 the average had fallen to 0.063 (median 0.053, standard deviation 0.044), with values from 0.003 to 0.296. Population is very skewed: the median unit had about 12,300 inhabitants in 2024 (10,600 in 2012), while Santa Cruz de la Sierra had 1.61 million. The summary table also shows a gap: lights have 339 units in 2012 and none in 2024.
+In 2012 the average municipality had an MPI of 0.234 (median 0.227, standard deviation 0.106), with values from 0.018 to 0.563. By 2024 the average had fallen to 0.063 (median 0.053, standard deviation 0.044), with values from 0.003 to 0.296. Population is very skewed: the median unit had about 12,300 inhabitants in 2024 (10,600 in 2012), while Santa Cruz de la Sierra had 1.61 million. Light is more skewed still: the median unit's mean light was 0.008 nW/cm²/sr in 2013 and 0.031 in 2024, against a maximum of 18.6 and 32.2 (El Alto). The summary table also shows a gap: the mean light is 0 in 14 units in 2013 and in 4 in 2024, which have no logarithm, so the log covers 329 and 339 units.
 
 The poorest unit in both periods is TIOC-Raqaypampa (Cochabamba; 0.563 in 2012 and 0.296 in 2024), an indigenous autonomy created after 2012, followed by Poroma (Chuquisaca). Nuestra Señora de La Paz is the least poor in both periods (0.018 and 0.003); in 2024 Colcapirhua, Trigal (Santa Cruz), Santa Cruz de la Sierra and El Alto follow it.
 
@@ -272,81 +274,90 @@ Population and poverty are concentrated in different places. The ten largest mun
 
 - Can night-time lights help us predict poverty?
 
-Lights are measured every year from 2012 to 2020. `geo.trend()` shows the mean of each department over those years, on the 339 units with lights:
+NTL4Bolivia measures lights every year, but its two satellite eras (reconstructed from DMSP until 2011, VIIRS from 2012) meet at a seam, so this section stays within the VIIRS era. `geo.trend()` shows the mean of each department from 2013 to 2024, on the units with some light:
 
 ```{code-cell} ipython3
-geo.trend(lights, "ln_t400NTLpc", by="department")
+lights_all = geo.load("ntl_viirs", variables="ln_ntl_mean", years=(2013, 2024))
+geo.trend(lights_all, "ln_ntl_mean", by="department")
 ```
 
-We compare lights with poverty in 2012, the year both were measured. The map shows lights per capita in quintiles: a few almost unlit municipalities are extreme outliers, and natural breaks would give them a class of their own. The ten units without lights are left blank. Compare it with the 2012 poverty map of section 4.
+The mean of the log light rose from −4.31 in 2013 to −3.15 in 2024 (+1.16), and 97% of the units with data in both years ended higher. Beni rose most (+1.75, from −6.9 to −5.15) and Pando least (+0.41).
+
+The warning above, repeated as "Breaks in the series" at the end of the reading, flags a known break: in January 2017 the source's VIIRS input changed, and dim units step up most. `geo.breaks("ntl_viirs")` lists the breaks of the series. Part of the rise of the dimmest departments, such as Beni, may therefore be the step rather than growth; within 2017–2024 there is no break. The comparisons below are within a year, which no break affects.
+
+We compare lights with poverty around 2012, using the lights of 2013. The map shows the log of the mean light in quintiles; the units with no light are left blank. Compare it with the 2012 poverty map of section 4.
 
 ```{code-cell} ipython3
-geo.map(df, "ln_t400NTLpc", year=2012, scheme="quantiles", map="map339")
-```
-
-```{code-cell} ipython3
-geo.scatter(df, "ln_t400NTLpc", "sdg1_2_mpi", year=2012, color="department")
-```
-
-A few municipalities are almost unlit. Are they driving the result? `geo.extremes()` finds them; the rank (Spearman) correlation, below the diagonal of the table, and the correlation without them answer the question.
-
-```{code-cell} ipython3
-geo.extremes(df, "ln_t400NTLpc", year=2012, n=3).df
+geo.map(lights_all, "ln_ntl_mean", year=2013, scheme="quantiles")
 ```
 
 ```{code-cell} ipython3
-geo.correlation(df, ["sdg1_2_mpi", "ln_t400NTLpc", "population"], year=2012).gt
+geo.scatter(df, "ln_ntl_mean", "sdg1_2_mpi", year=2012, color="department",
+            title="Night-time lights (2013) and multidimensional poverty (~2012)")
+```
+
+The darkest municipalities lie far to the left of the rest. Are they driving the result? `geo.extremes()` finds them; the rank (Spearman) correlation, below the diagonal of the table, and the correlation without the darkest one answer the question. A rank correlation with the mean light itself (`ntl_mean`) can also keep the units with no light, as the lowest ranks.
+
+```{code-cell} ipython3
+geo.extremes(df, "ln_ntl_mean", year=2012, n=3).df
 ```
 
 ```{code-cell} ipython3
-lit = df[df["ln_t400NTLpc"] > 7]
-print(f"Correlation without the three almost unlit units: "
-      f"{geo.scatter(lit, 'ln_t400NTLpc', 'sdg1_2_mpi', year=2012).corr:.2f}")
+geo.correlation(df, ["sdg1_2_mpi", "ln_ntl_mean", "population"], year=2012).gt
 ```
 
-Do the lights of 2012 also anticipate poverty in 2024, and do the latest lights (2020) relate to it? `wide=` loads one column per year, which we join to the table of changes of section 4. `geo.labels(..., own=...)` gives the new columns a label for the table.
+```{code-cell} ipython3
+lit = df[df["ln_ntl_mean"] > -10]            # leaves out the darkest lit unit
+print(f"Correlation without the darkest unit: "
+      f"{geo.scatter(lit, 'ln_ntl_mean', 'sdg1_2_mpi', year=2012).corr:.2f}")
+rho = geo.correlation(df, ["sdg1_2_mpi", "ntl_mean"], year=2012, method="spearman")
+print(f"Rank correlation with the mean light on all {rho.n} units: "
+      f"{rho.df.loc['sdg1_2_mpi', 'ntl_mean']:.2f}")
+```
+
+Do the lights of 2013 also anticipate poverty in 2024, and how do the lights of 2024 relate to it? `wide=` loads one column per year, which we join to the table of changes of section 4. `geo.labels(..., own=...)` gives the new columns a label for the table.
 
 ```{code-cell} ipython3
-lights_wide = geo.load("ntl", variables="ln_t400NTLpc", wide="ln_t400NTLpc")
-later = chg.merge(lights_wide[["geo_id", "ln_t400NTLpc2012", "ln_t400NTLpc2020"]],
+lights_wide = geo.load("ntl_viirs", variables="ln_ntl_mean", wide="ln_ntl_mean")
+later = chg.merge(lights_wide[["geo_id", "ln_ntl_mean2013", "ln_ntl_mean2024"]],
                   on="geo_id")
-geo.labels(later, own={"ln_t400NTLpc2012": "Log lights per capita (trend), 2012",
-                       "ln_t400NTLpc2020": "Log lights per capita (trend), 2020"})
+geo.labels(later, own={"ln_ntl_mean2013": "Log mean light, 2013",
+                       "ln_ntl_mean2024": "Log mean light, 2024"})
 geo.correlation(later, ["sdg1_2_mpi_2024", "sdg1_2_mpi_change",
-                        "ln_t400NTLpc2012", "ln_t400NTLpc2020"]).gt
+                        "ln_ntl_mean2013", "ln_ntl_mean2024"]).gt
 ```
 
-Brighter municipalities were less poor. Across the 339 units with lights, the correlation between lights per capita and the MPI in 2012 is -0.54, so lights alone account for 29% of the variation in poverty. An increase of one log point in lights per capita goes with an MPI 0.034 lower.
+Brighter municipalities were less poor. Across the 329 units with some light in 2013, the correlation between the log light and the MPI of ~2012 is −0.60, so lights alone account for 35% of the variation in poverty. One more log point of mean light (about 2.7 times more light) goes with an MPI 0.027 lower.
 
-Three municipalities are almost unlit (Mojinete in Potosí, San Lorenzo in Pando and Exaltación in Beni). They do not drive the result: without them the correlation is -0.57, and the rank correlation is -0.61.
+The darkest lit unit, Baures in Beni (a log of −12.9, against −9.7 for the next, Ixiamas), does not drive the result: without it the correlation is −0.61, and the rank correlation is −0.62. Nor does leaving out the 14 units without light: the rank correlation of poverty with the mean light itself, on all 343 units, is also −0.62.
 
-The relation carries over to 2024 almost as strongly: the lights of 2012 correlate -0.49 with poverty in 2024, and the lights of 2020 -0.50. Brighter municipalities saw smaller falls in poverty (correlation 0.50 between the lights of 2012 and the change), largely because they had less poverty to lose. Lights themselves rose in 95% of the units between 2012 and 2020, most in Beni and least in Santa Cruz.
+The relation carries over to 2024, a little weaker: on the 329 units with light in both years, the lights of 2013 correlate −0.47 with poverty in 2024, and the lights of 2024 −0.43. Brighter municipalities saw smaller falls in poverty (correlation 0.60 between the lights of 2013 and the change), largely because they had less poverty to lose.
 
 - How heterogeneous is the relationship between poverty and night-time lights across departments?
 
 `geo.scatter()` draws one panel, so the small multiples are Plotly Express; the slope and the correlation of each department come from `geo.scatter()` on that department's municipalities.
 
 ```{code-cell} ipython3
-px.scatter(d12, x="ln_t400NTLpc", y="sdg1_2_mpi", facet_col="department",
+px.scatter(d12, x="ln_ntl_mean", y="sdg1_2_mpi", facet_col="department",
            facet_col_wrap=3, trendline="ols", hover_name="name", height=700,
-           labels={"ln_t400NTLpc": "Log lights per capita", "sdg1_2_mpi": "MPI",
+           labels={"ln_ntl_mean": "Log mean light, 2013", "sdg1_2_mpi": "MPI",
                    "department": "Department"},
-           title="Night-time lights and poverty by department, 2012")
+           title="Night-time lights (2013) and poverty (~2012) by department")
 ```
 
 ```{code-cell} ipython3
 rows = []
 for department, d in d12.groupby("department"):
-    fit = geo.scatter(d, "ln_t400NTLpc", "sdg1_2_mpi")
+    fit = geo.scatter(d, "ln_ntl_mean", "sdg1_2_mpi")
     rows.append({"department": department, "municipalities": fit.n,
                  "slope": fit.slope, "correlation": fit.corr})
-potosi = d12[(d12["department"] == "Potosí") & (d12["name"] != "Mojinete")]
-fit = geo.scatter(potosi, "ln_t400NTLpc", "sdg1_2_mpi")
-print(f"Potosí without Mojinete: slope {fit.slope:.3f}, correlation {fit.corr:.2f}")
+beni = d12[(d12["department"] == "Beni") & (d12["name"] != "Baures")]
+fit = geo.scatter(beni, "ln_ntl_mean", "sdg1_2_mpi")
+print(f"Beni without Baures: slope {fit.slope:.3f}, correlation {fit.corr:.2f}")
 pd.DataFrame(rows).sort_values("slope").round(3)
 ```
 
-The relationship is negative in all nine departments, but its strength varies. It is steepest and tightest in Cochabamba (slope -0.085, correlation -0.79) and Chuquisaca (-0.068, -0.85), where lights separate the poorer rural municipalities from the rest well. It is weakest in Pando (correlation -0.321) and Santa Cruz (-0.365), and flattest in Beni, Pando and Tarija (slopes between -0.013 and -0.015); in Tarija poverty is uniformly low. Potosí's slope (-0.026) is flattened by Mojinete, its almost unlit outlier: without it the slope is -0.058 and the correlation -0.74.
+The relationship is negative in all nine departments, but its strength varies. It is steepest in Chuquisaca (slope −0.057, correlation −0.79) and Cochabamba (−0.044, −0.84), where lights separate the poorer rural municipalities from the rest well. It is flattest and weakest in Beni (slope −0.006, correlation −0.26), whose slope is flattened by Baures, its almost unlit outlier: without it the slope is −0.013 and the correlation −0.43. In Pando only 9 of the 15 municipalities had any light in 2013, and the six without it drop out of the panel.
 
 +++
 
@@ -356,6 +367,6 @@ The relationship is negative in all nine departments, but its strength varies. I
 - In both periods poverty varies much more within departments than between them (about a fifth of the Theil index lies between departments). Chuquisaca, Pando and Potosí had the poorest municipalities in 2012; Chuquisaca, Potosí and Beni in 2024. Tarija and Santa Cruz are the least poor in both. TIOC-Raqaypampa is the poorest unit and Nuestra Señora de La Paz the least poor in both periods.
 - Poorer municipalities fell most in absolute terms and the ordering persisted (correlation 0.86): absolute gaps narrowed, relative gaps widened (coefficient of variation 0.45 to 0.70).
 - Larger municipalities are less poor (correlation with log population -0.34 in 2012, -0.23 in 2024). The large cities have low poverty and hold close to half the population, so the population-weighted MPI is about half the municipal average.
-- Night-time lights per capita are more closely associated with poverty (correlation -0.54 in 2012, on the 339 units with lights). The association is robust to the few almost unlit municipalities, negative in every department, and still -0.50 between the lights of 2020 and poverty in 2024.
+- Night-time lights are more closely associated with poverty: the log mean light of 2013 correlates −0.60 with the MPI of ~2012 on the 329 units with some light, and the rank correlation with the mean light is −0.62 on all 343. The association is robust to the darkest municipalities, negative in every department, and still −0.43 between the lights and the poverty of 2024.
 - The maps show that poverty and lights are spatially clustered. The companion notebooks [`esda`](https://colab.research.google.com/github/quarcs-lab/gdo4bolivia/blob/main/notebooks/esda.ipynb) and [`esda_dependence`](https://colab.research.google.com/github/quarcs-lab/gdo4bolivia/blob/main/notebooks/esda_dependence.ipynb) measure that clustering with spatial weights, Moran's I and LISA.
 - These are associations between variables measured in the same places; none of them shows that one causes the other. The [package documentation](https://quarcs-lab.github.io/geo4bolivia/) has every function used here, with an example.

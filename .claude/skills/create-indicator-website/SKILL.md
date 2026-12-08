@@ -78,6 +78,18 @@ Follow `CONTRIBUTING_DATA.md`:
    cp "$(uv run python -c 'import <pkg>.build._template as t; print(t.__file__)')" builders/<dataset>.py
    ```
 
+   Large or time-rich datasets have metadata keys of their own (`CONTRIBUTING_DATA.md` explains each; `ntl_viirs`
+   and `ntl_viirs_m` are worked examples):
+   - **monthly data**: integer `year` and `month` columns, both `geo:role: "time"`, and the primary key
+     `["geo_id", "year", "month"]`; periods are written `"2024-12"`
+   - **`geo:compress: true`** on a resource: the CSV is published as `.csv.gz` and the Stata file as `.dta.zip`
+     (for files that would pass GitHub's 50 MB warning)
+   - **`geo:wide`**: the variables of the wide GeoPackage and GeoJSON, the interactive map and GeoLibre, when
+     every variable × year would pass the GeoPackage's 1998 columns
+   - **`geo:breaks`**: seams, steps and partial periods of a series; comparisons across them warn
+   - **coarser resources** (`department`, `country`) holding the source's own values, which
+     `geo.aggregate()` returns instead of computing them
+
    Builders import the package by name (`from <pkg>.build.common import ids_from_units, publish,
    write_docs`) and each other relatively (`from .geo import ...`).
 
@@ -143,7 +155,12 @@ keyless basemap whose labels sit above the units, and writes two images:
 
 - **Skewed variable:** if one class swallows almost every unit (e.g. densities), show the
   user both versions and ask. `--log`, or `"classify": "log"` in `geo:map`, finds the breaks
-  on the log scale; the legend stays in the original units.
+  on the log scale; the legend stays in the original units. Zeros go in the lowest class (the legend starts at 0).
+- **Two periods:** `"panels": [first, last]` in `geo:map` draws the page map as two maps side
+  by side in classes pooled over both (the card keeps `year`); never put a series' break
+  between them (`geo:breaks`). For monthly data the year is a month (`"2024-12"`) and the
+  panels are two months, ideally the same calendar month (`["2013-12", "2024-12"]`);
+  `--period 2024-06` (or `--year`) draws another period than `geo:map`'s.
 - **Check:** open both images (Read) and check the title (the label and year), the legend
   ranges and counts, the No data class, readable labels and the attribution.
 - **Alt text:** the script prints the class counts and the top units; use them to write the

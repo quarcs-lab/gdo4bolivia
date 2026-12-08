@@ -90,7 +90,7 @@
  "GitHub repository": "Repositorio en GitHub",
  "GitHub repository (opens in a new tab)": "Repositorio en GitHub (se abre en una pestaña nueva)",
  "Go further": "Vaya más allá",
- "Harmonized municipal panels: the SDG Atlas 2026’s goal indices and indicators near 2012 and near 2024, night-time lights, population and satellite embeddings, with the Python packages, Colab notebooks and Earth Engine apps to load, map and model them.": "Paneles municipales armonizados: los índices e indicadores de los objetivos del Atlas de los ODS 2026 hacia 2012 y hacia 2024, luces nocturnas, población y embeddings satelitales, con los paquetes de Python, los notebooks de Colab y las aplicaciones de Earth Engine para cargarlos, mapearlos y modelarlos.",
+ "Harmonized municipal panels: the SDG Atlas 2026’s goal indices and indicators near 2012 and near 2024, NTL4Bolivia’s night-time lights year by year and month by month since 1992, population and satellite embeddings, with the Python packages, Colab notebooks and Earth Engine apps to load, map and model them.": "Paneles municipales armonizados: los índices e indicadores de los objetivos del Atlas de los ODS 2026 hacia 2012 y hacia 2024, las luces nocturnas de NTL4Bolivia año por año y mes a mes desde 1992, población y embeddings satelitales, con los paquetes de Python, los notebooks de Colab y las aplicaciones de Earth Engine para cargarlos, mapearlos y modelarlos.",
  "Highest": "Más altos",
  "Holes are salt flats and lakes outside any municipality.": "Los huecos son salares y lagos que no pertenecen a ningún municipio.",
  "Home": "Inicio",
@@ -178,7 +178,7 @@
  "Report errors or inconsistencies in the data": "Reporte errores o inconsistencias en los datos",
  "Required credit:": "Crédito requerido:",
  "Research Collaborators": "Colaboradores de investigación",
- "Research projects that build on the observatory, from the subnational SDG Atlas to regional shocks and local pollution, each with its own website, data and methods.": "Proyectos de investigación que se apoyan en el observatorio, desde el Atlas subnacional de los ODS hasta los choques regionales y la contaminación local, cada uno con su propio sitio web, datos y métodos.",
+ "Research projects that build on the observatory, from the subnational atlases of the SDGs and of night-time lights to regional shocks and local pollution, each with its own website, data and methods.": "Proyectos de investigación que se apoyan en el observatorio, desde los atlas subnacionales de los ODS y de las luces nocturnas hasta los choques regionales y la contaminación local, cada uno con su propio sitio web, datos y métodos.",
  "Research projects,": "Proyectos de investigación,",
  "Research that uses the observatory’s data, summarized in plain language with links to the papers, so every audience can learn from it.": "Investigaciones que usan los datos del observatorio, resumidas en lenguaje sencillo y con enlaces a los artículos, para que cualquier público pueda aprender de ellas.",
  "Research that uses the observatory’s indicators, summarized in plain language with links to the published papers, for researchers, policymakers, and the public.": "Investigaciones que usan los indicadores del observatorio, resumidas en lenguaje sencillo y con enlaces a los artículos publicados, para investigadores, tomadores de decisiones y el público.",
@@ -314,5 +314,12 @@
  "The Stata file (Stata 14 or later) has the names of the places, a label for every variable and notes on how it was built, and opens declared as a panel (xtset unit_id year).": "El archivo de Stata (Stata 14 o posterior) tiene los nombres de los lugares, una etiqueta para cada variable y notas sobre cómo se construyó, y se abre declarado como panel (xtset unit_id year).",
  "AI Notebook": "Cuaderno IA",
  "Open in AI Notebook": "Abrir en Cuaderno IA",
- "A Colab notebook with every code box of this page and questions to ask Colab’s AI (Gemini) about the data.": "Un cuaderno de Colab con todos los bloques de código de esta página y preguntas para hacerle a la IA de Colab (Gemini) sobre los datos."
+ "A Colab notebook with every code box of this page and questions to ask Colab’s AI (Gemini) about the data.": "Un cuaderno de Colab con todos los bloques de código de esta página y preguntas para hacerle a la IA de Colab (Gemini) sobre los datos.",
+ "(panel: one row per unit and month)": "(panel: una fila por unidad y mes)",
+ "only in the files of: {scales}": "solo en los archivos de: {scales}",
+ "One row per municipality and a column per variable and month (e.g. {col}) for the headline variables, with boundaries. The GeoPackage also describes every column (table variables); the GeoJSON has lighter boundaries for web maps.": "Una fila por municipio y una columna por variable y mes (p. ej., {col}) para las variables principales, con límites. El GeoPackage también describe cada columna (tabla variables); el GeoJSON tiene límites más livianos para mapas web.",
+ "Download the panel (one row per municipality and month)": "Descargar el panel (una fila por municipio y mes)",
+ "Both files are compressed: the CSV as .csv.gz, which pandas reads as it is (elsewhere, decompress it with gunzip or 7-Zip), and the Stata file as .dta.zip (in Stata, unzipfile). The Stata file (Stata 14 or later) has the names of the places, a label for every variable and notes on how it was built, and opens declared as a monthly panel (xtset unit_id ym, ym in %tm).": "Ambos archivos están comprimidos: el CSV como .csv.gz, que pandas lee tal cual (en otros programas, descomprímalo con gunzip o 7-Zip), y el archivo de Stata como .dta.zip (en Stata, unzipfile). El archivo de Stata (Stata 14 o posterior) tiene los nombres de los lugares, una etiqueta para cada variable y notas sobre cómo se construyó, y se abre declarado como panel mensual (xtset unit_id ym, ym en %tm).",
+ "Month": "Mes",
+ ", computed on the logs of the positive values because they are very skewed; zeros are in the lowest class": ", calculados sobre los logaritmos de los valores positivos porque son muy asimétricos; los ceros están en la clase más baja"
 }

@@ -11,10 +11,10 @@ in DATASETS (see CONTRIBUTING_DATA.md); the package's generic helpers are in
 import importlib.util
 from pathlib import Path
 
-from . import emb, geo, ntl, pop, sdg
+from . import emb, geo, ntl4bolivia, pop, sdg
 
 build_geo = geo.build
-DATASETS = {"pop": pop.build, "ntl": ntl.build, **sdg.BUILDERS, "emb": emb.build}
+DATASETS = {"pop": pop.build, **ntl4bolivia.BUILDERS, **sdg.BUILDERS, "emb": emb.build}
 
 
 def after_build(target: str) -> None:

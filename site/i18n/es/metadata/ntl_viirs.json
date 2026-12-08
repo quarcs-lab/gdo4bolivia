@@ -1,0 +1,457 @@
+{
+  "title": "Luces nocturnas, tipo VIIRS (NTL4Bolivia)",
+  "fields": {
+    "geo_id": {
+      "title": "ID del municipio",
+      "description": "Geo ID de municipio de GDO-Bolivia (BO-DD-PP-MM) del mapa municipal de 343 unidades (SDSN Bolivia 2025: municipios y autonomías indígenas), numerado como en GADM 4.1 más cuatro unidades creadas desde entonces; map343; su límite está en geo/boundaries/map343. Se anida por prefijo en los ID de departamento (BO-DD) y de provincia (BO-DD-PP); los números de departamento y provincia siguen el orden de GADM y difieren de los códigos del INE."
+    },
+    "year": {
+      "title": "Año",
+      "description": "El año calendario de la imagen de luz."
+    },
+    "ine_mun_id": {
+      "title": "Código municipal del INE (2024)",
+      "description": "Código municipal del INE de 2024 (geo/units `ine_code_2024`); siete unidades difieren de la lista de códigos del Atlas de los ODS 2026 (`ine_code`)."
+    },
+    "era": {
+      "title": "Era satelital",
+      "description": "De cuál de las dos eras satelitales viene el valor. Las eras vienen de satélites distintos: un cambio a través de la costura mezcla crecimiento con el cambio de fuente."
+    },
+    "viirs_phase": {
+      "title": "Fase del insumo",
+      "description": "Qué insumo usó la serie VIIRS-like: 0 la reconstrucción, 1 VIIRS 2012–2016, 2 VIIRS desde 2017, cuando la fuente cambió su insumo (un salto en enero de 2017)."
+    },
+    "partial_year": {
+      "title": "Año parcial",
+      "description": "1 en 1992 y 2012, cuyas imágenes cubren solo de abril a diciembre. No empiece ni termine una tasa de crecimiento ahí."
+    },
+    "n_px": {
+      "title": "Píxeles de tierra",
+      "description": "El número de píxeles de tierra de la unidad en el año: sus píxeles cuyo centro está en la unidad, menos el agua permanente del año y los salares. El peso de la media simple en todo agregado. Cambia cuando los lagos crecen o se reducen (la máscara de agua es la de cada año)."
+    },
+    "n_px_all": {
+      "title": "Todos los píxeles",
+      "description": "El número de píxeles de la unidad, con agua y salares: los píxeles que ponderan los estadísticos de población. Las unidades pequeñas tienen pocos píxeles: sus estadísticos se mueven con un puñado de píxeles."
+    },
+    "pop_wp_2024": {
+      "title": "Personas (WorldPop 2024)",
+      "description": "Las personas que WorldPop ubica en los píxeles de la unidad en 2024, las mismas en todos los años: el peso de los estadísticos de población. Un conteo modelado, fijo en 2024: no es el censo."
+    },
+    "ntl_mean": {
+      "title": "Luz media sobre tierra",
+      "description": "La media simple de la luz sobre los píxeles de tierra de la unidad: cada píxel cuyo centro está en la unidad cuenta una vez, un píxel oscuro como 0; se excluyen el agua permanente del año y los salares. Las dos eras satelitales no coinciden: lea el cambio solo dentro de una era."
+    },
+    "ntl_sum": {
+      "title": "Luz total",
+      "description": "Toda la luz de los píxeles de tierra de la unidad, sumada (la media simple × los píxeles de tierra). Se suma entre unidades para obtener departamentos y el país. Incluye la luz de quemas de gas, minas y carreteras: las luces aproximan la actividad, no son el PIB. Lea el cambio solo dentro de una era."
+    },
+    "ntl_min": {
+      "title": "Píxel de tierra más oscuro (mínimo)",
+      "description": "La luz del píxel de tierra más oscuro de la unidad (un píxel oscuro es 0). La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+    },
+    "ntl_p10": {
+      "title": "Percentil 10 de los píxeles de tierra",
+      "description": "El percentil 10 de la luz de los píxeles de tierra de la unidad: el 10 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0). La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+    },
+    "ntl_p25": {
+      "title": "Percentil 25 de los píxeles de tierra",
+      "description": "El percentil 25 de la luz de los píxeles de tierra de la unidad: el 25 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0). La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+    },
+    "ntl_p50": {
+      "title": "Píxel de tierra mediano",
+      "description": "El percentil 50 de la luz de los píxeles de tierra de la unidad: el 50 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0). La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+    },
+    "ntl_p75": {
+      "title": "Percentil 75 de los píxeles de tierra",
+      "description": "El percentil 75 de la luz de los píxeles de tierra de la unidad: el 75 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0). La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+    },
+    "ntl_p90": {
+      "title": "Percentil 90 de los píxeles de tierra",
+      "description": "El percentil 90 de la luz de los píxeles de tierra de la unidad: el 90 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0). La mayoría de los píxeles de tierra son oscuros, así que vale 0 en la mayoría de las unidades: dice poco."
+    },
+    "ntl_p99": {
+      "title": "Percentil 99 de los píxeles de tierra",
+      "description": "El percentil 99 de la luz de los píxeles de tierra de la unidad: el 99 % de ellos está en ese valor o por debajo (un valor de píxel observado; los píxeles oscuros cuentan como 0). Su cola superior salta en la costura, también en los conjuntos rearmonizados (DATA_GUIDE §8.8). Lea el cambio solo dentro de una era."
+    },
+    "ntl_max": {
+      "title": "Píxel de tierra más brillante (máximo)",
+      "description": "La luz del píxel de tierra más brillante de la unidad: su lugar más brillante, a menudo el centro de un pueblo, una mina o una quema de gas. Su cola superior salta en la costura, también en los conjuntos rearmonizados (DATA_GUIDE §8.8). Lea el cambio solo dentro de una era."
+    },
+    "ntl_pc_census": {
+      "title": "Luz por persona (censo)",
+      "description": "Luz total dividida por la población censal del año (interpolada entre los censos de 1992, 2001, 2012 y 2024). No es un brillo: es luz por persona. Los campos de gas y las minas pueden volverla extrema."
+    },
+    "ntl_sd": {
+      "title": "Dispersión de los píxeles (DE)",
+      "description": "La desviación estándar de la luz de los píxeles de tierra de la unidad: qué tan desigual es la luz en su territorio. Crece con el nivel: compárela con la media, o use el CV. Su cola superior salta en la costura (DATA_GUIDE §8.8)."
+    },
+    "ntl_cv": {
+      "title": "Coeficiente de variación",
+      "description": "El coeficiente de variación: la desviación estándar sobre la media de los píxeles de tierra. Sin unidades; en blanco donde la unidad es toda oscura. Un enlace reescala la luz, no la forma: en un conjunto rearmonizado se calcula sobre la imagen del propio conjunto, e iguala al original donde el enlace es un factor por unidad. Un cambio de satélite sí lo cambia: compárelo dentro de una era, también en los conjuntos rearmonizados."
+    },
+    "ntl_gini": {
+      "title": "Concentración de la luz (Gini)",
+      "description": "El coeficiente de Gini de la luz de los píxeles de tierra de la unidad, con los oscuros: 0 si todos los píxeles tienen la misma luz, cerca de 1 si un solo píxel tiene toda la luz. Cerca de 1 en la mayoría de las unidades rurales, donde unos pocos píxeles iluminados están entre tierra oscura. Un enlace no lo cambia, pero un cambio de satélite sí: compárelo dentro de una era, también en los conjuntos rearmonizados."
+    },
+    "n_px_lit": {
+      "title": "Píxeles de tierra iluminados",
+      "description": "El número de píxeles de tierra de la unidad iluminados (VIIRS-like: más de 0,4 nW; DMSP-like: más de 0 DN). Salta cuando cambia la fuente de datos y en enero de 2017: compare dentro de una era. Solo en los conjuntos originales: un enlace no reescala un conteo."
+    },
+    "share_lit": {
+      "title": "Proporción de tierra iluminados",
+      "description": "La proporción de los píxeles de tierra de la unidad iluminados (VIIRS-like: más de 0,4 nW; DMSP-like: más de 0 DN). Salta cuando cambia la fuente de datos y en enero de 2017: compare dentro de una era. Solo en los conjuntos originales: un enlace no reescala un conteo."
+    },
+    "ntl_sum_lit": {
+      "title": "Luz total de los píxeles iluminados",
+      "description": "La luz total de los píxeles de tierra de la unidad iluminados (VIIRS-like: más de 0,4 nW; DMSP-like: más de 0 DN). Salta cuando cambia la fuente de datos y en enero de 2017: compare dentro de una era. Solo en los conjuntos originales: un enlace no reescala un conteo."
+    },
+    "ntl_mean_lit": {
+      "title": "Luz media de los píxeles iluminados",
+      "description": "La luz media de los píxeles de tierra de la unidad iluminados (VIIRS-like: más de 0,4 nW; DMSP-like: más de 0 DN); en blanco donde no hay ninguno. Baja cuando se iluminan zonas nuevas y tenues: léala con la proporción de tierra iluminada. Salta cuando cambia la fuente de datos y en enero de 2017: compare dentro de una era. Solo en los conjuntos originales: un enlace no reescala un conteo."
+    },
+    "ntl_pw": {
+      "title": "Brillo donde vive la gente (media PP)",
+      "description": "La media de la luz ponderada por población: cada píxel pesa según las personas que WorldPop ubica en él en 2024, así que es el brillo en el hogar del residente promedio. La ponderación es dónde vivía la gente en 2024, en todos los años: no ve la migración. Lea el cambio solo dentro de una era."
+    },
+    "ntl_pw_p10": {
+      "title": "Luz de la persona del percentil 10",
+      "description": "La luz en el hogar del residente del percentil 10 de la unidad: el 10 % de su gente (WorldPop 2024) vive en píxeles con esa luz o menos. La mayoría de la gente de las unidades rurales vive en píxeles oscuros, así que a menudo vale 0."
+    },
+    "ntl_pw_p50": {
+      "title": "Luz de la persona mediana",
+      "description": "La luz en el hogar del residente mediana de la unidad: el 50 % de su gente (WorldPop 2024) vive en píxeles con esa luz o menos. La mayoría de la gente de las unidades rurales vive en píxeles oscuros, así que a menudo vale 0."
+    },
+    "ntl_pw_p90": {
+      "title": "Luz de la persona del percentil 90",
+      "description": "La luz en el hogar del residente del percentil 90 de la unidad: el 90 % de su gente (WorldPop 2024) vive en píxeles con esa luz o menos. La ponderación es dónde vivía la gente en 2024, en todos los años. Lea el cambio solo dentro de una era."
+    },
+    "ntl_pw_tv": {
+      "title": "Media PP con la población de cada año (2015-2024)",
+      "description": "La media ponderada con la población WorldPop de cada año en lugar de la de 2024, solo 2015–2024 (Earth Engine): un control de la ponderación fija. Solo diez años; los rásteres anuales de población no se publican."
+    },
+    "ntl_pw_sd": {
+      "title": "Dispersión de la luz entre la gente (DE PP)",
+      "description": "La desviación estándar de la luz ponderada por población: qué tan desigual es la luz entre la gente de la unidad. Crece con el nivel: compárela con la media ponderada."
+    },
+    "pop_lit": {
+      "title": "Personas en píxeles iluminados",
+      "description": "Las personas (WorldPop 2024) que viven en los píxeles iluminados de la unidad (VIIRS-like: más de 0,4 nW; DMSP-like: más de 0 DN). Solo en los conjuntos originales: un enlace no reescala un conteo."
+    },
+    "pop_share_lit": {
+      "title": "Proporción de personas en píxeles iluminados",
+      "description": "La proporción de la gente de la unidad (WorldPop 2024) que vive en píxeles iluminados (VIIRS-like: más de 0,4 nW; DMSP-like: más de 0 DN). Salta cuando cambia la fuente de datos y en enero de 2017: compare dentro de una era. Solo en los conjuntos originales."
+    },
+    "ntl_theil": {
+      "title": "Theil T de la luz de la tierra",
+      "description": "El índice de Theil T de la luz de la tierra: 0 = igual; se suma entre unidades (dentro + entre). Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+    },
+    "ntl_atk05": {
+      "title": "Atkinson (0,5) de la luz de la tierra",
+      "description": "El índice de Atkinson (aversión 0,5) de la luz de la tierra: la parte de la media a la que un reparto igual podría renunciar. Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+    },
+    "ntl_hoover": {
+      "title": "Hoover de la luz de la tierra",
+      "description": "El índice de Hoover (Robin Hood) de la luz de la tierra: la parte de la luz que habría que mover para igualarla. Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+    },
+    "ntl_top1": {
+      "title": "Parte del 1 % superior de la luz de la tierra",
+      "description": "La parte de la luz de la unidad en su 1 % de píxeles de tierra más brillantes. Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+    },
+    "ntl_gini_lit": {
+      "title": "Gini de la luz de la tierra, solo iluminados",
+      "description": "El coeficiente de Gini de la luz de la tierra, solo los iluminados: la desigualdad donde hay luz. Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+    },
+    "ntl_theil_lit": {
+      "title": "Theil T de la luz de la tierra, iluminados",
+      "description": "El índice de Theil T de la luz de la tierra, solo los iluminados. Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+    },
+    "ntl_mld_lit": {
+      "title": "DLM de la luz de la tierra, solo iluminados",
+      "description": "La desviación logarítmica media de la luz de la tierra, solo los iluminados: sensible a los más oscuros. Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+    },
+    "ntl_pw_gini": {
+      "title": "Gini de la luz entre la gente",
+      "description": "El coeficiente de Gini de la luz entre la gente. 0 = igual; cerca de 1 = todo en un lugar. Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+    },
+    "ntl_pw_cv": {
+      "title": "CV de la luz entre la gente",
+      "description": "El coeficiente de variación de la luz entre la gente: la dispersión sobre la media. Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+    },
+    "ntl_pw_theil": {
+      "title": "Theil T de la luz entre la gente",
+      "description": "El índice de Theil T de la luz entre la gente: 0 = igual; se suma entre unidades (dentro + entre). Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+    },
+    "ntl_pw_atk05": {
+      "title": "Atkinson (0,5) de la luz entre la gente",
+      "description": "El índice de Atkinson (aversión 0,5) de la luz entre la gente: la parte de la media a la que un reparto igual podría renunciar. Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+    },
+    "ntl_pw_hoover": {
+      "title": "Hoover de la luz entre la gente",
+      "description": "El índice de Hoover (Robin Hood) de la luz entre la gente: la parte de la luz que habría que mover para igualarla. Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+    },
+    "ntl_pw_top10": {
+      "title": "Parte del 10 % superior de la luz entre la gente",
+      "description": "La parte de la luz ponderada por personas que tiene el 10 % mejor iluminado de la gente. Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+    },
+    "ntl_pw_top1": {
+      "title": "Parte del 1 % superior de la luz entre la gente",
+      "description": "La parte de la luz ponderada por personas que tiene el 1 % mejor iluminado de la gente. Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+    },
+    "ntl_pw_gini_lit": {
+      "title": "Gini de la luz entre la gente, iluminados",
+      "description": "El coeficiente de Gini de la luz entre la gente, solo los iluminados: la desigualdad donde hay luz. Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+    },
+    "ntl_pw_theil_lit": {
+      "title": "Theil T de la luz entre la gente, iluminados",
+      "description": "El índice de Theil T de la luz entre la gente, solo los iluminados. Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+    },
+    "ntl_pw_mld_lit": {
+      "title": "DLM de la luz entre la gente, solo iluminados",
+      "description": "La desviación logarítmica media de la luz entre la gente, solo los iluminados: sensible a los más oscuros. Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+    },
+    "ntl_lpp_gini": {
+      "title": "Gini de la luz por persona",
+      "description": "El coeficiente de Gini de la luz por persona. 0 = igual; cerca de 1 = todo en un lugar. Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+    },
+    "ntl_lpp_theil": {
+      "title": "Theil T de la luz por persona",
+      "description": "El índice de Theil T de la luz por persona: 0 = igual; se suma entre unidades (dentro + entre). Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+    },
+    "ntl_lpp_atk05": {
+      "title": "Atkinson (0,5) de la luz por persona",
+      "description": "El índice de Atkinson (aversión 0,5) de la luz por persona: la parte de la media a la que un reparto igual podría renunciar. Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+    },
+    "ntl_lpp_hoover": {
+      "title": "Hoover de la luz por persona",
+      "description": "El índice de Hoover (Robin Hood) de la luz por persona: la parte de la luz que habría que mover para igualarla. Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+    },
+    "ntl_lpp_top10": {
+      "title": "Parte del 10 % superior de la luz por persona",
+      "description": "La parte de la luz que tiene el 10 % de la gente con más luz por persona. Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+    },
+    "ntl_lpp_top1": {
+      "title": "Parte del 1 % superior de la luz por persona",
+      "description": "La parte de la luz que tiene el 1 % de la gente con más luz por persona. Los píxeles con una fracción de persona reciben mucha luz por persona; mide sobre todo la electrificación donde muchos viven a oscuras."
+    },
+    "ntl_lpp_gini_lit": {
+      "title": "Gini de la luz por persona, solo iluminados",
+      "description": "El coeficiente de Gini de la luz por persona, solo los iluminados: la desigualdad donde hay luz. Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+    },
+    "ntl_lpp_theil_lit": {
+      "title": "Theil T de la luz por persona, iluminados",
+      "description": "El índice de Theil T de la luz por persona, solo los iluminados. Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+    },
+    "ntl_lpp_mld_lit": {
+      "title": "DLM de la luz por persona, solo iluminados",
+      "description": "La desviación logarítmica media de la luz por persona, solo los iluminados: sensible a los más oscuros. Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+    },
+    "ntl_nldi": {
+      "title": "Índice de Desarrollo de Luz Nocturna (NLDI)",
+      "description": "El Índice de Desarrollo de Luz Nocturna (Elvidge et al. 2012): qué tan desigual se reparte la luz entre la gente de la unidad. Donde mucha gente vive en píxeles oscuros mide sobre todo la electrificación: léalo junto con la proporción de personas en píxeles iluminados, o use la versión entre los iluminados."
+    },
+    "n_clusters_lit": {
+      "title": "Grupos de tierra iluminada",
+      "description": "El número de áreas iluminadas separadas en la unidad: los asentamientos como los ve el sensor. Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+    },
+    "primacy_light": {
+      "title": "Luz en el grupo más brillante",
+      "description": "La parte de la luz iluminada de la unidad en su lugar más brillante: 1 = un solo centro. Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+    },
+    "primacy_pop": {
+      "title": "Gente en el grupo más brillante",
+      "description": "La parte de la gente de la unidad que vive en su lugar iluminado más brillante. Falta donde la unidad no tiene nada iluminado; el conjunto iluminado cambia cuando cambia el sensor (compare dentro de una era)."
+    },
+    "moran_i": {
+      "title": "Agrupamiento espacial de la luz (I de Moran)",
+      "description": "El I de Moran de la luz de la unidad: cerca de 1 = los píxeles brillantes están juntos; cerca de 0 = dispersos. Casi toda la tierra es oscura, así que es alto en casi todas partes; compare unidades y años dentro de una era."
+    },
+    "share_light_nopop": {
+      "title": "Luz donde no vive nadie",
+      "description": "La parte de la luz de la unidad en píxeles donde no vive nadie (caminos, minas, industria). Depende del mapa de asentamientos de WorldPop, fijo en 2024."
+    },
+    "sett_gini": {
+      "title": "Desigualdad entre asentamientos (Gini de su luz)",
+      "description": "Qué tan desiguales son en luz los asentamientos iluminados de la unidad (cada uno una vez): 0 = todos iguales; cerca de 1 = uno domina. Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos."
+    },
+    "sett_theil": {
+      "title": "Desigualdad entre asentamientos (Theil T de su luz)",
+      "description": "El índice de Theil T de la luz de los asentamientos iluminados de la unidad (cada uno una vez): 0 = todos iguales. Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos."
+    },
+    "sett_pw_gini": {
+      "title": "Luz por persona entre asentamientos (Gini)",
+      "description": "Qué tan desiguales son los asentamientos iluminados de la unidad en luz por habitante (ponderados por su gente). Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos."
+    },
+    "sett_pw_theil": {
+      "title": "Luz por persona entre asentamientos (Theil T)",
+      "description": "El índice de Theil T de la luz por habitante entre los asentamientos iluminados de la unidad (ponderados por su gente). Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos."
+    },
+    "sett_zipf": {
+      "title": "Exponente de Zipf de la luz de los asentamientos",
+      "description": "El exponente de Zipf de los asentamientos de la unidad por su luz: 1 = ley de Zipf; menos de 1 = un centro dominante. Un asentamiento es un grupo de píxeles iluminados: el tamaño del píxel y el umbral del sensor deciden cuántos hay, así que compare dentro de una era; falta donde la unidad tiene menos de dos. Necesita cinco o más asentamientos; es ruidoso con pocos."
+    },
+    "ntl_pw_gini_tv": {
+      "title": "Gini de la luz entre la gente, pob. anual",
+      "description": "El coeficiente de Gini de la luz entre la gente. 0 = igual; cerca de 1 = todo en un lugar. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_pw_cv_tv": {
+      "title": "CV de la luz entre la gente, población anual",
+      "description": "El coeficiente de variación de la luz entre la gente: la dispersión sobre la media. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_pw_theil_tv": {
+      "title": "Theil T de la luz entre la gente, pob. anual",
+      "description": "El índice de Theil T de la luz entre la gente: 0 = igual; se suma entre unidades (dentro + entre). Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_pw_atk05_tv": {
+      "title": "Atkinson (0,5) de la luz entre la gente, pob. anual",
+      "description": "El índice de Atkinson (aversión 0,5) de la luz entre la gente: la parte de la media a la que un reparto igual podría renunciar. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_pw_hoover_tv": {
+      "title": "Hoover de la luz entre la gente, pob. anual",
+      "description": "El índice de Hoover (Robin Hood) de la luz entre la gente: la parte de la luz que habría que mover para igualarla. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_pw_top10_tv": {
+      "title": "Parte del 10 % superior de la luz entre la gente, pob. anual",
+      "description": "La parte de la luz ponderada por personas que tiene el 10 % mejor iluminado de la gente. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_pw_top1_tv": {
+      "title": "Parte del 1 % superior de la luz entre la gente, pob. anual",
+      "description": "La parte de la luz ponderada por personas que tiene el 1 % mejor iluminado de la gente. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_pw_gini_lit_tv": {
+      "title": "Gini de la luz entre la gente, iluminados, pob. anual",
+      "description": "El coeficiente de Gini de la luz entre la gente, solo los iluminados: la desigualdad donde hay luz. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_pw_theil_lit_tv": {
+      "title": "Theil T de la luz entre la gente, iluminados, pob. anual",
+      "description": "El índice de Theil T de la luz entre la gente, solo los iluminados. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_pw_mld_lit_tv": {
+      "title": "DLM de la luz entre la gente, iluminados, pob. anual",
+      "description": "La desviación logarítmica media de la luz entre la gente, solo los iluminados: sensible a los más oscuros. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_lpp_gini_tv": {
+      "title": "Gini de la luz por persona, población anual",
+      "description": "El coeficiente de Gini de la luz por persona. 0 = igual; cerca de 1 = todo en un lugar. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_lpp_theil_tv": {
+      "title": "Theil T de la luz por persona, pob. anual",
+      "description": "El índice de Theil T de la luz por persona: 0 = igual; se suma entre unidades (dentro + entre). Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_lpp_atk05_tv": {
+      "title": "Atkinson (0,5) de la luz por persona, pob. anual",
+      "description": "El índice de Atkinson (aversión 0,5) de la luz por persona: la parte de la media a la que un reparto igual podría renunciar. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_lpp_hoover_tv": {
+      "title": "Hoover de la luz por persona, población anual",
+      "description": "El índice de Hoover (Robin Hood) de la luz por persona: la parte de la luz que habría que mover para igualarla. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_lpp_top10_tv": {
+      "title": "Parte del 10 % superior de la luz por persona, pob. anual",
+      "description": "La parte de la luz que tiene el 10 % de la gente con más luz por persona. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_lpp_top1_tv": {
+      "title": "Parte del 1 % superior de la luz por persona, pob. anual",
+      "description": "La parte de la luz que tiene el 1 % de la gente con más luz por persona. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_lpp_gini_lit_tv": {
+      "title": "Gini de la luz por persona, iluminados, pob. anual",
+      "description": "El coeficiente de Gini de la luz por persona, solo los iluminados: la desigualdad donde hay luz. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_lpp_theil_lit_tv": {
+      "title": "Theil T de la luz por persona, iluminados, pob. anual",
+      "description": "El índice de Theil T de la luz por persona, solo los iluminados. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_lpp_mld_lit_tv": {
+      "title": "DLM de la luz por persona, iluminados, pob. anual",
+      "description": "La desviación logarítmica media de la luz por persona, solo los iluminados: sensible a los más oscuros. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "ntl_nldi_tv": {
+      "title": "Índice de Desarrollo de Luz Nocturna (NLDI), pob. anual",
+      "description": "El Índice de Desarrollo de Luz Nocturna (Elvidge et al. 2012): qué tan desigual se reparte la luz entre la gente de la unidad. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "share_light_nopop_tv": {
+      "title": "Luz donde no vive nadie, población anual",
+      "description": "La parte de la luz de la unidad en píxeles donde no vive nadie (caminos, minas, industria). Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "primacy_pop_tv": {
+      "title": "Gente en el grupo más brillante, pob. anual",
+      "description": "La parte de la gente de la unidad que vive en su lugar iluminado más brillante. Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "sett_pw_gini_tv": {
+      "title": "Luz por persona entre asentamientos (Gini), pob. anual",
+      "description": "Qué tan desiguales son los asentamientos iluminados de la unidad en luz por habitante (ponderados por su gente). Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "sett_pw_theil_tv": {
+      "title": "Luz por persona entre asentamientos (Theil T), pob. anual",
+      "description": "El índice de Theil T de la luz por habitante entre los asentamientos iluminados de la unidad (ponderados por su gente). Con la población de cada año (2015-2024). Solo 2015-2024, con las estimaciones anuales de WorldPop (que se mueven con la migración); en 2024 es igual a la versión de pesos fijos."
+    },
+    "pop_share_lit_tv": {
+      "title": "Proporción de personas en píxeles iluminados, pob. anual",
+      "description": "La proporción de la gente de la unidad (WorldPop de cada año, 2015-2024) que vive en píxeles iluminados. Salta cuando cambia la fuente de datos y en enero de 2017: compare dentro de una era. Solo en los conjuntos originales."
+    },
+    "flag_mask_change": {
+      "title": "Cambió la máscara de agua",
+      "description": "1 si el área de tierra de la unidad cambió más de 1 % desde el año anterior (agua que aparece o retrocede): un cambio en un estadístico de área puede ser en parte un cambio del área."
+    },
+    "flag_light_pc10": {
+      "title": "Luz sin residentes",
+      "description": "1 si la luz por persona (censo) supera diez veces la razón nacional ese año: luz sin residentes que la expliquen, como minas o industria."
+    },
+    "ln_ntl_mean": {
+      "title": "Log de la media simple",
+      "description": "ln(ntl_mean), faltante donde es 0: no se suma ninguna constante."
+    },
+    "ln_ntl_pw": {
+      "title": "Log de la media PW",
+      "description": "ln(ntl_pw), faltante donde es 0: no se suma ninguna constante."
+    },
+    "ntl_theil_within": {
+      "title": "Theil T de la luz de la tierra: parte dentro de las unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_theil_between": {
+      "title": "Theil T de la luz de la tierra: parte entre unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_mld_lit_within": {
+      "title": "DLM de la luz de la tierra, iluminados: parte dentro de las unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_mld_lit_between": {
+      "title": "DLM de la luz de la tierra, iluminados: parte entre unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_pw_theil_within": {
+      "title": "Theil T de la luz entre la gente: parte dentro de las unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_pw_theil_between": {
+      "title": "Theil T de la luz entre la gente: parte entre unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_pw_mld_lit_within": {
+      "title": "DLM de la luz entre la gente, iluminados: parte dentro de las unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_pw_mld_lit_between": {
+      "title": "DLM de la luz entre la gente, iluminados: parte entre unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_lpp_theil_within": {
+      "title": "Theil T de la luz por persona: parte dentro de las unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_lpp_theil_between": {
+      "title": "Theil T de la luz por persona: parte entre unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_lpp_mld_lit_within": {
+      "title": "DLM de la luz por persona, iluminados: parte dentro de las unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a la desigualdad dentro de sus unidades. Dentro + entre = el índice de la zona."
+    },
+    "ntl_lpp_mld_lit_between": {
+      "title": "DLM de la luz por persona, iluminados: parte entre unidades",
+      "description": "Para un departamento o Bolivia: la parte del índice que se debe a las diferencias entre sus unidades. Dentro + entre = el índice de la zona."
+    }
+  }
+}

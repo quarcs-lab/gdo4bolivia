@@ -100,7 +100,7 @@ wide = gpd.read_file("https://raw.githubusercontent.com/quarcs-lab/gdo4bolivia/m
 ## Sources
 
 - Andersen, L. E., & Argandoña, F. (2026). Atlas de los ODS en Bolivia 2026: Brechas y tendencias del desarrollo sostenible en las Entidades Territoriales Autónomas, 2012–2024. La Paz: Universidad Privada Boliviana, SDSN Bolivia. https://atlasods.sdsnbolivia.org/
-- SDSN Bolivia (2025). Límites Municipales Bolivia 2025 [Archivo shapefile]. https://sdsnbolivia.org/datos-espaciales/ https://sdsnbolivia.org/datos-espaciales/
+- SDSN Bolivia (2025). Límites Municipales Bolivia 2025 [Archivo shapefile]. https://sdsnbolivia.org/datos-espaciales/
 
 ## Cite
 

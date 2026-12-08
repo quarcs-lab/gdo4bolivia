@@ -10,11 +10,13 @@ Inputs (in ``raw/``):
   ``scripts/match_municipalities343.py`` (339 units keep the IDs of the 2015 map; four new ones)
 - ``boundaries/bolivia339geoqueryOpt.geojson``: the 2015 map's 339 municipalities (GeoBolivia,
   via geoBoundaries gbOpen BOL ADM3, public domain), as DS4Bolivia publishes them, keyed by
-  ``asdf_id``: the polygons behind DS4Bolivia's data (pop, ntl, the embeddings)
+  ``asdf_id``: the polygons behind DS4Bolivia's data (pop, the embeddings)
 - ``lookups/municipalities339_gadm.csv``: the GADM 4.1 codes and names of the 2015 map's 339
   municipalities, matched to DS4Bolivia by ``scripts/match_municipalities.py``
 - ``lookups/department_names.csv`` and ``lookups/province_names.csv``: GADM codes, hand-checked
   names (GADM writes them without spaces, e.g. ``JoséMaríaLinares``) and INE codes
+- ``lookups/ine_codes_2024.csv``: the seven municipalities INE renumbered by the 2024 census
+  (``ine_code_2024``, ``mun_id_2024``; NTL4Bolivia's ``ine_mun_id``); the others keep their code
 
 The geo IDs follow GADM 4.1's numbering, built from the codes alone (no GADM geometry is used),
 which differs from the INE codes (La Paz is ``BO-04`` here and ``02`` in INE); the INE codes are
@@ -70,7 +72,7 @@ def build() -> None:
 
     # the municipalities GADM knows: one row with the GADM codes and names of every level
     old = lookup[lookup["GID_3"].notna()]
-    unversioned = lambda gid: gid.str.replace(r"_\d+$", "", regex=True)  # noqa: E731
+    unversioned = lambda gid: gid.str.replace(r"_\d+$", "", regex=True)
     prov = provinces.set_index(unversioned(provinces["GID_2"]))
     dep = departments.set_index(unversioned(departments["GID_1"]))
     codes = old[["GID_3", "name_gadm"]].rename(columns={"name_gadm": "NAME_3"})
@@ -111,13 +113,14 @@ def build() -> None:
     _check(units["name"].notna().all(), "every unit has a name")
     _check((units.loc[is_mun, "ine_code"].str[:4] == units.loc[is_mun, "parent_id"].map(
         units.set_index("geo_id")["ine_code"])).all(), "every municipality's INE code starts with its province's")
+    units = _codes_2024(units, is_mun)
 
     shapes = gpd.read_file(store.repo_root() / BOUNDARIES_FILE)
     shapes["ine_code"] = shapes["Codigo_INE"].astype(str).str.zfill(6)
     layers = from_polygons(shapes, lookup[["ine_code", "geo_id"]], units, key="ine_code", tolerance_m=TOLERANCE_M,
                            scale=MAP)
     units = units[["geo_id", "scale", "name", "parent_id", "gid", "ine_code", "asdf_id", "mun_id",
-                   "name_ds4bolivia", "name_gadm"]]
+                   "ine_code_2024", "mun_id_2024", "name_ds4bolivia", "name_gadm"]]
 
     # the 2015 map: DS4Bolivia's 339 polygons, with the geo IDs its municipalities keep in map343
     old_map = _units_2015(lookup, units)
@@ -128,6 +131,30 @@ def build() -> None:
                                      tolerance_m=TOLERANCE_M, scale=MAP_2015)[MAP_2015]
     publish_geo(pd.concat([units, old_map], ignore_index=True), layers)
     _crosswalk_2015()
+
+
+def _codes_2024(units: pd.DataFrame, is_mun: pd.Series) -> pd.DataFrame:
+    """Add INE's 2024 codes (``ine_code_2024``, ``mun_id_2024``) to the municipalities.
+
+    INE renumbered seven municipalities of two provinces between the code list of the SDG Atlas 2026 (``ine_code``)
+    and the 2024 census, which NTL4Bolivia uses (raw/lookups/ine_codes_2024.csv); the others keep their code.
+    """
+    renumbered = pd.read_csv(store.repo_root() / "raw/lookups/ine_codes_2024.csv", dtype=str).set_index("geo_id")
+    units = units.copy()
+    mun = units.loc[is_mun].set_index("geo_id")
+    _check(renumbered.index.isin(mun.index).all()
+           and (mun.loc[renumbered.index, "ine_code"] == renumbered["ine_code"]).all(),
+           "ine_codes_2024.csv names map343 municipalities with their current INE codes")
+    code = units.loc[is_mun, "ine_code"].copy()
+    moved = units.loc[is_mun, "geo_id"].isin(renumbered.index)
+    code[moved] = units.loc[is_mun, "geo_id"][moved].map(renumbered["ine_code_2024"])
+    units["ine_code_2024"] = pd.Series(pd.NA, index=units.index, dtype="object")
+    units.loc[is_mun, "ine_code_2024"] = code
+    units["mun_id_2024"] = pd.to_numeric(units["ine_code_2024"]).astype("Int64")
+    _check(code.is_unique, "the 2024 INE codes are unique")
+    _check((code.str[:4] == units.loc[is_mun, "parent_id"].map(units.set_index("geo_id")["ine_code"])).all(),
+           "every municipality's 2024 INE code starts with its province's")
+    return units
 
 
 def _units_2015(lookup: pd.DataFrame, units: pd.DataFrame) -> pd.DataFrame:
@@ -142,8 +169,12 @@ def _units_2015(lookup: pd.DataFrame, units: pd.DataFrame) -> pd.DataFrame:
     out = pd.DataFrame({
         "geo_id": geo_id, "scale": MAP_2015, "name": geo_id.map(now["name"]), "parent_id": geo_id.str[:8],
         "gid": old["GID_3"], "ine_code": old["ine_code"], "asdf_id": old["asdf_id"].astype("Int64"),
-        "mun_id": old["mun_id"].astype("Int64"), "name_ds4bolivia": geo_id.map(lookup.set_index("geo_id")["name_ds4bolivia"]),
+        "mun_id": old["mun_id"].astype("Int64"), "ine_code_2024": geo_id.map(now["ine_code_2024"]),
+        "mun_id_2024": geo_id.map(now["mun_id_2024"]).astype("Int64"),
+        "name_ds4bolivia": geo_id.map(lookup.set_index("geo_id")["name_ds4bolivia"]),
         "name_gadm": old["name_gadm"]})
+    _check(out["ine_code_2024"].notna().all() and out["ine_code_2024"].is_unique,
+           "every 2015 municipality has one 2024 INE code")
     _check(out["parent_id"].isin(units.loc[units["scale"] == "province", "geo_id"]).all(),
            "every 2015 municipality lies in a known province")
     return out
