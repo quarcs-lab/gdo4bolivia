@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useMemo, useCallback, useContext } 
 import { createRoot } from 'react-dom/client';
 import * as CONTENT from './content.js';
 import {
-  SITE_URL, REPO_URL, PACKAGE_DOCS_URL, RAW_URL, COLAB_URL, COLAB_EMPTY, SHORT_NAME, CITE_AUTHORS,
+  SITE_URL, REPO_URL, RAW_URL, COLAB_URL, COLAB_EMPTY, SHORT_NAME, CITE_AUTHORS,
   CONTENT_REGISTRY, REDIRECTS, PEOPLE, CONTACTS, CITATION_APA, CITATION_BIB, THREE_PACKAGES_EXAMPLE,
 } from './content.js';
 import { snippetPath, sharedSnippetPath, pagePath } from './snippets.js';
@@ -1452,24 +1452,6 @@ const IndicatorsSection = () => {
       </SatelliteHeader>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24">
         <span id="tools" className="block scroll-mt-24" aria-hidden="true"></span>
-        <AnimateIn>
-          <div className="mb-12">
-            <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
-              <div className="max-w-3xl">
-                <h3 className="text-2xl font-bold tracking-tight text-white">{t("Start with geo4bolivia, go further with its companions")}</h3>
-                <p className="text-salt-300 leading-relaxed mt-2">{language() === 'es'
-                  ? <>Cada indicador de abajo está pensado para usarse con <a className="text-brand-turquoise hover:underline" href={itemHref(byId('geo4bolivia-package'))}>geo4bolivia</a>: encuentra, carga y mapea los datos y ejecuta por sí mismo los análisis fundamentales, desde la dependencia espacial, la convergencia y la desigualdad hasta la regresión, los modelos espaciales y MGWR. Para métodos especializados entrega sus paneles, etiquetados, a dos paquetes compañeros: expdpy para paneles y geometrics para el espacio. Los tres funcionan en Google Colab.</>
-                  : <>Every indicator below is meant to be used through <a className="text-brand-turquoise hover:underline" href={itemHref(byId('geo4bolivia-package'))}>geo4bolivia</a>: it finds, loads and maps the data and runs the fundamental analyses itself, from spatial dependence, convergence and inequality to regression, spatial models and MGWR. For specialised methods it hands its panels, labelled, to two companion packages: expdpy for panels and geometrics for space. All three run in Google Colab.</>}</p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <a href={itemHref(byId('three-packages'))} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-rose text-white text-sm font-semibold hover:bg-brand-roseHover transition-colors">{t('One question in one notebook')} <ArrowRight size={14} /></a>
-                <a href={PACKAGE_DOCS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-white/15 text-salt-200 text-sm font-semibold hover:border-white/30 hover:text-white transition-colors">{t('Documentation')}<span className="sr-only"> {t('of geo4bolivia (opens in a new tab)')}</span></a>
-                <a href={`${PACKAGE_DOCS_URL}reference/`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-white/15 text-salt-200 text-sm font-semibold hover:border-white/30 hover:text-white transition-colors">{t('Function reference')}<span className="sr-only"> {t('of geo4bolivia (opens in a new tab)')}</span></a>
-              </div>
-            </div>
-            <PackageWorkflow />
-          </div>
-        </AnimateIn>
         <div role="group" aria-label={t('Filter indicators and tools')} className="flex flex-wrap gap-2 mb-10">
           {options.map(([k, label]) => (
             <button key={k} type="button" onClick={() => setFilter(k)} aria-pressed={filter === k || (filter === 'tools' && TOOL_TYPES.includes(k))}
