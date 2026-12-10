@@ -1744,38 +1744,20 @@
    "status": "En preparación"
   },
   "human-capital-paper": {
-   "title": "Restricciones al capital humano y las regiones de Bolivia",
-   "summary": "Dónde se concentran la desnutrición, las barreras lingüísticas, el abandono escolar y la desigualdad educativa en 339 municipios, y cómo dividen a Bolivia en siete u ocho regiones.",
-   "description": "Este estudio mapea cinco restricciones al capital humano en los 339 municipios de Bolivia: la desnutrición crónica infantil, la proporción de la población que no habla castellano, las tasas de abandono de la secundaria de varones y de mujeres, y la desigualdad en los años de educación. Las resume con componentes principales, identifica dónde se agrupan en el espacio los valores altos y bajos (puntos calientes y puntos fríos) y agrupa en regiones los municipios que son a la vez similares y contiguos. Usó el Atlas Municipal de los ODS 2020; los datos del Atlas 2026 del observatorio tienen equivalentes cercanos de los cinco indicadores, medidos hacia 2012 y hacia 2024, en sus conjuntos de datos por objetivo sdg02, sdg04 y sdg10.",
+   "title": "Dónde se estanca el capital humano en Bolivia",
+   "summary": "La desnutrición, las barreras lingüísticas y la desigualdad educativa se agrupan en el espacio y dibujan un mapa de siete u ocho regiones que ignora los límites departamentales.",
+   "description": "Cinco obstáculos a la formación de capital humano (la desnutrición infantil, no hablar castellano, el abandono de la secundaria de varones y de mujeres, y la desigualdad en los años de educación) no se reparten al azar entre los 339 municipios de Bolivia: se agrupan en el espacio. Combinando el análisis de puntos calientes con un algoritmo que traza regiones a partir de los datos, el estudio encuentra un gran conglomerado de altas restricciones en el centro del país, otro de alto abandono escolar en el norte, y ocho (o siete) “regiones analíticas” cuyos límites cruzan los departamentales. La lección para la política pública: estos problemas exigen coordinación entre gobiernos locales, no soluciones departamento por departamento.",
    "tags": [
     "capital humano",
     "educación",
     "concentración espacial",
     "regionalización"
    ],
-   "imageAlt": "Cinco mapas por quintiles de los 343 municipios de Bolivia hacia 2024, del Atlas de los ODS 2026: desnutrición crónica infantil, población que no habla castellano, abandono de la secundaria de varones y de mujeres, y desigualdad en los años de educación",
+   "imageAlt": "Niños caminan hacia una escuela rural de adobe en el Altiplano boliviano al amanecer (una ilustración generada con IA), junto a un mapa de los 343 municipios de Bolivia: puntos calientes (rosa) y puntos fríos (turquesa) del primer componente principal de las cinco restricciones al capital humano, recalculados con el Atlas de los ODS 2026 hacia 2012 al modo de la Figura 2 del artículo",
    "subtype": "Artículo",
    "links": [
     {
      "label": "Leer el artículo"
-    }
-   ],
-   "summarySections": [
-    {
-     "h": "Datos",
-     "p": "Cinco indicadores del Atlas Municipal de los ODS 2020 para 339 municipios: desnutrición crónica infantil, población que no habla castellano, abandono de la secundaria de varones y de mujeres, y desigualdad de los años de educación."
-    },
-    {
-     "h": "Método",
-     "p": "Los componentes principales resumen las cinco restricciones; las medidas de dependencia espacial identifican puntos calientes y puntos fríos; un análisis de regionalización agrupa los municipios que son similares en sus restricciones y cercanos en el espacio."
-    },
-    {
-     "h": "Resultados",
-     "p": "Las restricciones al capital humano están concentradas espacialmente, y Bolivia puede dividirse en siete u ocho regiones geográficas que comparten restricciones similares."
-    },
-    {
-     "h": "Amplíelo",
-     "p": "El artículo usó la edición 2020 del Atlas. La edición 2026 tiene equivalentes cercanos de sus cinco indicadores en dos periodos, ~2012 y ~2024, para 343 municipios: la desnutrición crónica en menores de 5 años (sdg2_2_dcn en sdg02), la población que no habla castellano (sdg10_2_esp en sdg10), las tasas de abandono de la secundaria de mujeres y varones (sdg4_1_asm y sdg4_1_ash en sdg04) y el coeficiente de Gini de los años de educación (sdg10_4_gin en sdg10). Permiten actualizar el análisis y preguntarse si las regiones que encontró persistieron. Las definiciones difieren de las de la edición 2020, por lo que los valores no son directamente comparables con los del artículo."
     }
    ]
   }

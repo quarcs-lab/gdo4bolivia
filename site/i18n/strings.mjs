@@ -22,7 +22,8 @@ export const ITEM_FIELDS = {
   imageAlt: 1, mapAlt: 1, notice: 1, installNote: 1, team: 1, status: 1, subtype: 1,
   dateLabel: 1, time: 1, venue: 1, themes: 1, objectives: 1,
   examples: ['title', 'text'], features: ['title', 'text'], tutorial: ['title', 'text'], links: ['label'], guides: ['title'],
-  summarySections: ['h', 'p'], media: ['label'],
+  // not here: an insight's summary (site/insights/<id>.<lang>.md, checked by site/insights-check.mjs) and
+  // its videos (`media`, one per language, each labelled in its own language)
 };
 // `scope` is prose on indicators and a pip command on packages
 const itemFields = (item) => (item.type === 'package' ? Object.keys(ITEM_FIELDS) : [...Object.keys(ITEM_FIELDS), 'scope']);

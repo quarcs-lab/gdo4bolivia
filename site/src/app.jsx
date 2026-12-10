@@ -1796,11 +1796,11 @@ const Footer = () => {
       <div className="border-t border-white/10 pt-8 space-y-3 text-xs text-salt-400 leading-relaxed">
         {language() === 'es' ? <>
         <p><strong className="text-salt-400">Aviso.</strong> Los indicadores, herramientas, proyectos y hallazgos son responsabilidad de cada investigador y no representan necesariamente las opiniones de sus instituciones de afiliación ni de organizaciones relacionadas. Los mapas de este sitio son solo para uso geoestadístico y tienen carácter referencial e informativo. Representan indicadores espacialmente y no constituyen una definición oficial de los límites territoriales de Bolivia.</p>
-        <p><strong className="text-salt-400">Créditos.</strong> Las ilustraciones de las secciones y las tarjetas se generan a partir de los datos del observatorio (scripts/site_images.py); las tarjetas de los proyectos son ilustraciones de lugares de Bolivia dibujadas con ChatGPT, y cualquier mapa en ellas se dibuja a partir de los límites oficiales (scripts/project_images.py); los mapas de los indicadores (scripts/indicator_map.py) se dibujan sobre el mapa base World Dark Gray Canvas de Esri (Esri, HERE, Garmin, © colaboradores de OpenStreetMap y la comunidad de usuarios SIG). El globo de la portada usa <a href={"https://s2maps.eu"} target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">Sentinel-2 cloudless<span className="sr-only"> {t('(opens in a new tab)')}</span></a> de EOX IT Services GmbH (contiene datos modificados de Copernicus Sentinel 2016), con licencia CC BY 4.0, sobre Blue Marble Next Generation de la NASA (dominio público), y se dibuja con globe.gl; los fondos de las secciones y del pie de página son recortes de Sentinel-2 cloudless de Bolivia de la misma fuente, salvo Laguna Verde, del mosaico de 2024 (contiene datos modificados de Copernicus Sentinel 2024, CC BY-NC-SA 4.0). El emblema sombrea los nueve departamentos según la pobreza multidimensional (Atlas de los ODS 2020) dentro de la órbita de un satélite (scripts/site_images.py). Las capturas de las aplicaciones, las figuras y las fotos pertenecen a sus autores. El código se publica bajo la <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">licencia MIT<span className="sr-only"> {t('(opens in a new tab)')}</span></a> y los datos bajo <a href={`${REPO_URL}/blob/main/LICENSE-DATA`} target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">CC BY 4.0<span className="sr-only"> {t('(opens in a new tab)')}</span></a>, salvo cuando una fuente exige otra cosa; los límites son el mapa municipal de 2025 de SDSN Bolivia (Límites Municipales Bolivia 2025, con licencia CC BY 4.0 de SDSN Bolivia); la página de cada conjunto de datos acredita las fuentes originales y sus licencias.</p>
+        <p><strong className="text-salt-400">Créditos.</strong> Las ilustraciones de las secciones y las tarjetas se generan a partir de los datos del observatorio (scripts/site_images.py); las tarjetas de los proyectos y de los hallazgos son ilustraciones de lugares de Bolivia dibujadas con el modelo de imágenes de OpenAI (ChatGPT, Codex), y cualquier mapa en ellas se dibuja a partir de los límites oficiales (scripts/project_images.py, scripts/insight_images.py); los mapas de los indicadores (scripts/indicator_map.py) se dibujan sobre el mapa base World Dark Gray Canvas de Esri (Esri, HERE, Garmin, © colaboradores de OpenStreetMap y la comunidad de usuarios SIG). El globo de la portada usa <a href={"https://s2maps.eu"} target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">Sentinel-2 cloudless<span className="sr-only"> {t('(opens in a new tab)')}</span></a> de EOX IT Services GmbH (contiene datos modificados de Copernicus Sentinel 2016), con licencia CC BY 4.0, sobre Blue Marble Next Generation de la NASA (dominio público), y se dibuja con globe.gl; los fondos de las secciones y del pie de página son recortes de Sentinel-2 cloudless de Bolivia de la misma fuente, salvo Laguna Verde, del mosaico de 2024 (contiene datos modificados de Copernicus Sentinel 2024, CC BY-NC-SA 4.0). El emblema sombrea los nueve departamentos según la pobreza multidimensional (Atlas de los ODS 2020) dentro de la órbita de un satélite (scripts/site_images.py). Las capturas de las aplicaciones, las figuras y las fotos pertenecen a sus autores. El código se publica bajo la <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">licencia MIT<span className="sr-only"> {t('(opens in a new tab)')}</span></a> y los datos bajo <a href={`${REPO_URL}/blob/main/LICENSE-DATA`} target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">CC BY 4.0<span className="sr-only"> {t('(opens in a new tab)')}</span></a>, salvo cuando una fuente exige otra cosa; los límites son el mapa municipal de 2025 de SDSN Bolivia (Límites Municipales Bolivia 2025, con licencia CC BY 4.0 de SDSN Bolivia); la página de cada conjunto de datos acredita las fuentes originales y sus licencias.</p>
         <p>¿Encontró un error? <a href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">Abra un issue<span className="sr-only"> {t('(opens in a new tab)')}</span></a> o inicie un hilo en <a href={`${REPO_URL}/discussions`} target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">GitHub Discussions<span className="sr-only"> {t('(opens in a new tab)')}</span></a>.</p>
         </> : <>
         <p><strong className="text-salt-400">Disclaimer.</strong> The indicators, tools, projects and insights are the responsibility of the individual researchers and do not necessarily represent the views of their affiliated institutions or related organizations. Maps on this website are for geo-statistical use only and have a referential, informational character. They represent indicators spatially and do not constitute an official definition of Bolivia’s territorial boundaries.</p>
-        <p><strong className="text-salt-400">Credits.</strong> The section illustrations and cards are rendered from the observatory’s data (scripts/site_images.py); the project cards are illustrations of Bolivian places drawn with ChatGPT, and any map on them is drawn from the official boundaries (scripts/project_images.py); the indicator maps (scripts/indicator_map.py) are drawn over Esri’s World Dark Gray Canvas basemap (Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community). The hero globe uses <a href="https://s2maps.eu" target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">Sentinel-2 cloudless<span className="sr-only"> {t('(opens in a new tab)')}</span></a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), licensed under CC BY 4.0, over NASA's Blue Marble Next Generation (public domain), and is rendered with globe.gl; the section and footer backgrounds are Sentinel-2 cloudless crops of Bolivia from the same source, except Laguna Verde, from the 2024 mosaic (contains modified Copernicus Sentinel data 2024, CC BY-NC-SA 4.0). The emblem shades the nine departments by multidimensional poverty (SDG Atlas 2020) inside a satellite’s orbit (scripts/site_images.py). App screenshots, figures, and photos belong to their respective authors. Code is released under the <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">MIT License<span className="sr-only"> {t('(opens in a new tab)')}</span></a> and data under <a href={`${REPO_URL}/blob/main/LICENSE-DATA`} target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">CC BY 4.0<span className="sr-only"> {t('(opens in a new tab)')}</span></a>, except where a source requires otherwise; the boundaries are SDSN Bolivia’s municipal map of 2025 (Límites Municipales Bolivia 2025, licensed by SDSN Bolivia under CC BY 4.0); each dataset page credits the original sources and their licenses.</p>
+        <p><strong className="text-salt-400">Credits.</strong> The section illustrations and cards are rendered from the observatory’s data (scripts/site_images.py); the project and insight cards are illustrations of Bolivian places drawn with OpenAI’s image model (ChatGPT, Codex), and any map on them is drawn from the official boundaries (scripts/project_images.py, scripts/insight_images.py); the indicator maps (scripts/indicator_map.py) are drawn over Esri’s World Dark Gray Canvas basemap (Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community). The hero globe uses <a href="https://s2maps.eu" target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">Sentinel-2 cloudless<span className="sr-only"> {t('(opens in a new tab)')}</span></a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), licensed under CC BY 4.0, over NASA's Blue Marble Next Generation (public domain), and is rendered with globe.gl; the section and footer backgrounds are Sentinel-2 cloudless crops of Bolivia from the same source, except Laguna Verde, from the 2024 mosaic (contains modified Copernicus Sentinel data 2024, CC BY-NC-SA 4.0). The emblem shades the nine departments by multidimensional poverty (SDG Atlas 2020) inside a satellite’s orbit (scripts/site_images.py). App screenshots, figures, and photos belong to their respective authors. Code is released under the <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">MIT License<span className="sr-only"> {t('(opens in a new tab)')}</span></a> and data under <a href={`${REPO_URL}/blob/main/LICENSE-DATA`} target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">CC BY 4.0<span className="sr-only"> {t('(opens in a new tab)')}</span></a>, except where a source requires otherwise; the boundaries are SDSN Bolivia’s municipal map of 2025 (Límites Municipales Bolivia 2025, licensed by SDSN Bolivia under CC BY 4.0); each dataset page credits the original sources and their licenses.</p>
         <p>Found an error? <a href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">Open an issue<span className="sr-only"> {t('(opens in a new tab)')}</span></a> or start a thread in <a href={`${REPO_URL}/discussions`} target="_blank" rel="noopener noreferrer" className="underline hover:text-salt-300">GitHub Discussions<span className="sr-only"> {t('(opens in a new tab)')}</span></a>.</p>
         </>}
       </div>
@@ -2444,9 +2444,29 @@ const ProjectDetail = ({ item }) => {
   );
 };
 
+// An insight's summary is Markdown (site/insights/<id>.<lang>.md) that the build renders to
+// assets/insights/<id>.<lang>.html; the page fetches the one in the visitor's language (English otherwise).
+const insightHTML = {};
+const loadInsight = (id, lang) => {
+  const key = `${id}.${lang}`;
+  return insightHTML[key] || (insightHTML[key] = fetch(`assets/insights/${key}.html`).then((r) => {
+    if (!r.ok) throw new Error(`${r.status}`);
+    return r.text();
+  }));
+};
+
 const InsightDetail = ({ item }) => {
+  const lang = language();
+  // one video per language: the visitor's, else the English one
   const videos = (item.media || []).filter((m) => m.kind === 'youtube');
+  const video = videos.find((m) => m.lang === lang) || videos.find((m) => m.lang === 'en');
   const audios = (item.media || []).filter((m) => m.kind === 'audio');
+  const [html, setHtml] = useState(null);
+  useEffect(() => {
+    let live = true;
+    loadInsight(item.id, lang).catch(() => loadInsight(item.id, 'en')).then((h) => { if (live) setHtml(h); }).catch(() => {});
+    return () => { live = false; };
+  }, [item.id, lang]);
   return (
     <DetailShell item={item} aside={<>
       {item.links.length > 0 && (
@@ -2458,39 +2478,25 @@ const InsightDetail = ({ item }) => {
       <AsideCard title={t('Topics')}><div className="flex flex-wrap gap-1.5">{item.tags.map((t) => <Tag key={t} type={item.type}>{t}</Tag>)}</div></AsideCard>
       <RelatedList ids={item.related} />
     </>}>
-      {item.citation && (
-        <div className="rounded-xl border border-rose-400/20 bg-rose-500/[0.06] p-5">
-          <div className="flex justify-between items-center mb-2 gap-4">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-rose-200">{t('Original publication')}</h2>
-            <CopyButton text={`${item.citation} ${item.doi}`} />
-          </div>
-          <p className="text-sm text-salt-200 leading-relaxed">{item.citation} <a className="text-brand-turquoise underline decoration-brand-turquoise/50 underline-offset-2 hover:decoration-brand-turquoise break-all" href={item.doi} target="_blank" rel="noopener noreferrer">{item.doi}<span className="sr-only"> {t('(opens in a new tab)')}</span></a></p>
-        </div>
-      )}
-      <Block title={t('Overview')} id="i-about"><p className="text-salt-300 leading-relaxed">{item.description}</p></Block>
-      {videos.length > 0 && (
-        <Block title={videos.length > 1 ? t('Watch') : t('Watch the video')} id="i-video">
-          <div className={`grid gap-6 ${videos.length > 1 ? 'md:grid-cols-2' : ''}`}>
-            {videos.map((v) => <LiteYouTube key={v.id} id={v.id} label={v.label} lang={v.lang} />)}
-          </div>
+      {video && (
+        <Block title={t('Watch the video')} id="i-video">
+          <LiteYouTube id={video.id} label={video.label} lang={video.lang} />
         </Block>
       )}
       {audios.length > 0 && (
         <Block title={t('Listen')} id="i-audio"><div className="space-y-4">{audios.map((a) => <AudioPlayer key={a.src} src={a.src} label={a.label} />)}</div></Block>
       )}
-      {item.summarySections && (
-        <Block title={t('Key points')} id="i-summary">
-          <div className="space-y-3">
-            {item.summarySections.map((s, i) => (
-              <details key={s.h} className="group rounded-xl bg-white/[0.03] border border-white/10 open:border-rose-400/30" open={i === 0}>
-                <summary className="flex items-center gap-3 px-5 py-4 font-semibold text-white">
-                  <ChevronRight size={16} className="chev text-rose-300 transition-transform" /> {s.h}
-                </summary>
-                <p className="px-5 pb-5 pl-12 text-salt-300 leading-relaxed">{s.p}</p>
-              </details>
-            ))}
+      {html
+        ? <article className="prose-insight" dangerouslySetInnerHTML={{ __html: html }} />
+        : <p className="text-salt-300 leading-relaxed">{item.description}</p>}
+      {item.citation && (
+        <section aria-labelledby="i-cite" className="rounded-xl border border-rose-400/20 bg-rose-500/[0.06] p-5">
+          <div className="flex justify-between items-center mb-2 gap-4">
+            <h2 id="i-cite" className="text-xs font-bold uppercase tracking-widest text-rose-200">{t('Cite this paper')}</h2>
+            <CopyButton text={`${item.citation} ${item.doi}`} />
           </div>
-        </Block>
+          <p className="text-sm text-salt-200 leading-relaxed">{item.citation} <a className="text-brand-turquoise underline decoration-brand-turquoise/50 underline-offset-2 hover:decoration-brand-turquoise break-all" href={item.doi} target="_blank" rel="noopener noreferrer">{item.doi}<span className="sr-only"> {t('(opens in a new tab)')}</span></a></p>
+        </section>
       )}
     </DetailShell>
   );

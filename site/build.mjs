@@ -53,6 +53,12 @@ const itemPath = (item) => `${item.section}/${item.id}/`;
   const { runCheck } = await import(pathToFileURL(join(SITE, 'indicators-check.mjs')));
   if (!(await runCheck(ROOT))) process.exit(1);
 }
+// Every insight must have its summary in each language, its citation and DOI (site/insights-check.mjs)
+const { readInsight } = await import(pathToFileURL(join(SITE, 'insights.mjs')));
+{
+  const { runInsightsCheck } = await import(pathToFileURL(join(SITE, 'insights-check.mjs')));
+  if (!(await runInsightsCheck())) process.exit(1);
+}
 
 // --------------------------------------------------------------------------- code-box notebooks
 // Every code box gets a Colab notebook with exactly its code (site/notebooks.mjs, which needs no
@@ -250,6 +256,15 @@ const searchIndex = (lang) => C.CONTENT_REGISTRY.map((en) => {
   };
 });
 write('assets/search.json', JSON.stringify(searchIndex(null)));
+
+// --------------------------------------------------------------------------- insight summaries
+// site/insights/<id>.<lang>.md -> assets/insights/<id>.<lang>.html, fetched by the insight's page
+for (const item of C.CONTENT_REGISTRY.filter((i) => i.type === 'insight')) {
+  for (const l of ['en', ...LANGS]) {
+    const s = readInsight(item.id, l);
+    if (s) write(`assets/insights/${item.id}.${l}.html`, s.html);
+  }
+}
 for (const l of LANGS) write(`assets/search.${l}.json`, JSON.stringify(searchIndex(l)));
 
 // --------------------------------------------------------------------------- JavaScript and CSS
@@ -365,7 +380,9 @@ const itemFallback = (item) => {
     `<p>${a('./', C.SITE_NAME)} / ${a(`./#${item.section}`, SECTION_LABEL[item.section])}</p>`,
     `<h1 style="font-size:2.25rem;font-weight:800;margin:1rem 0">${esc(item.title)}</h1>`,
     `<p>${esc(plain(item.summary))}</p>`,
-    ...paragraphs(item.description).map((para) => `<p>${esc(para)}</p>`),
+    ...(item.type === 'insight' && readInsight(item.id, 'en')
+      ? [readInsight(item.id, 'en').html]
+      : paragraphs(item.description).map((para) => `<p>${esc(para)}</p>`)),
     item.citation ? `<p>${esc(item.citation)} ${a(item.doi, item.doi)}</p>` : '',
     ul((item.links || []).map((l) => a(l.url, l.label))),
     ...pkgs.flatMap((p) => [
@@ -409,7 +426,9 @@ write('index.html', page({
 }));
 for (const item of C.CONTENT_REGISTRY) {
   write(`${itemPath(item)}index.html`, page({
-    title: `${item.title} | ${C.SHORT_NAME}`, ogTitle: item.title, description: plain(item.summary),
+    title: `${item.title} | ${C.SHORT_NAME}`, ogTitle: item.title,
+    // an insight's description is the Executive Summary of its summary (site/insights-check.mjs)
+    description: item.type === 'insight' ? oneLine(item.description) : plain(item.summary),
     url: SITE_URL + itemPath(item), ogType: item.type === 'insight' ? 'article' : 'website',
     image: ogImage[item.id] || 'images/og-image.jpg', imageAlt: item.imageAlt,
     jsonld: jsonLD([...orgGraph, itemLD(item), breadcrumb(item)]), fallback: itemFallback(item),

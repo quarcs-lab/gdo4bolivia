@@ -113,7 +113,6 @@
  "Join": "Únase a",
  "Join GitHub Discussions": "Únase a GitHub Discussions",
  "Join key": "Clave de unión",
- "Key points": "Puntos clave",
  "Label": "Etiqueta",
  "Lake Titicaca": "Lago Titicaca",
  "Language": "Idioma",
@@ -153,7 +152,6 @@
  "Open menu": "Abrir el menú",
  "Open the full-size map (new tab)": "Abrir el mapa en tamaño completo (pestaña nueva)",
  "Organizers": "Organizadores",
- "Original publication": "Publicación original",
  "Original source": "Fuente original",
  "Overview": "Resumen",
  "Page": "Página",
@@ -240,7 +238,6 @@
  "Variables of {title}": "Variables de {title}",
  "View details": "Ver detalles",
  "Visit": "Visitar",
- "Watch": "Vea",
  "Watch the video": "Vea el video",
  "We bring together researchers, practitioners, and students working at the intersection of development, geospatial analytics, and AI.": "Reunimos a investigadores, profesionales y estudiantes que trabajan en la intersección del desarrollo, la analítica geoespacial y la IA.",
  "We couldn’t find that item. It may have moved.": "No encontramos ese elemento. Puede que se haya trasladado.",
@@ -322,5 +319,6 @@
  "Both files are compressed: the CSV as .csv.gz, which pandas reads as it is (elsewhere, decompress it with gunzip or 7-Zip), and the Stata file as .dta.zip (in Stata, unzipfile). The Stata file (Stata 14 or later) has the names of the places, a label for every variable and notes on how it was built, and opens declared as a monthly panel (xtset unit_id ym, ym in %tm).": "Ambos archivos están comprimidos: el CSV como .csv.gz, que pandas lee tal cual (en otros programas, descomprímalo con gunzip o 7-Zip), y el archivo de Stata como .dta.zip (en Stata, unzipfile). El archivo de Stata (Stata 14 o posterior) tiene los nombres de los lugares, una etiqueta para cada variable y notas sobre cómo se construyó, y se abre declarado como panel mensual (xtset unit_id ym, ym en %tm).",
  "Month": "Mes",
  ", computed on the logs of the positive values because they are very skewed; zeros are in the lowest class": ", calculados sobre los logaritmos de los valores positivos porque son muy asimétricos; los ceros están en la clase más baja",
- "Learn with geo4bolivia": "Aprenda con geo4bolivia"
+ "Learn with geo4bolivia": "Aprenda con geo4bolivia",
+ "Cite this paper": "Cite este artículo"
 }
