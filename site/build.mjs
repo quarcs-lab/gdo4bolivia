@@ -330,7 +330,9 @@ const coverage = (pkgs, fallback) => {
 };
 const itemLD = (item) => {
   const url = SITE_URL + itemPath(item);
-  const base = { '@id': `${url}#item`, url, name: item.title, description: oneLine(item.description || item.summary), keywords: item.tags, creator: { '@id': ORG } };
+  const base = { '@id': `${url}#item`, url, name: item.title, description: oneLine(item.description || item.summary), keywords: item.tags,
+    // an item made by others names them (`creator: { type, name, url }`); otherwise the observatory made it
+    creator: item.creator ? { '@type': item.creator.type || 'Organization', name: item.creator.name, url: item.creator.url } : { '@id': ORG } };
   if (item.type === 'indicator') {
     const pkgs = itemDatasets(item).map((d) => PKG[d]);
     return {
@@ -345,7 +347,7 @@ const itemLD = (item) => {
     return { '@type': 'SoftwareSourceCode', ...base, programmingLanguage: 'Python', codeRepository: repo?.url };
   }
   if (item.type === 'notebook') return { '@type': 'LearningResource', ...base, learningResourceType: 'Jupyter notebook' };
-  if (item.type === 'app') return { '@type': 'WebApplication', ...base, applicationCategory: 'Map', operatingSystem: 'Web browser' };
+  if (item.type === 'app') return { '@type': 'WebApplication', ...base, applicationCategory: 'Map', operatingSystem: 'Web browser', ...(item.creator && item.links?.[0] ? { sameAs: item.links[0].url } : {}) };
   if (item.type === 'project') return { '@type': 'ResearchProject', ...base, ...(item.links?.[0] ? { sameAs: item.links[0].url } : {}) };
   if (item.type === 'insight') return { '@type': 'ScholarlyArticle', ...base, headline: item.title, sameAs: item.doi, datePublished: item.date };
   if (item.type === 'event') return { '@type': 'Event', ...base, startDate: item.date };

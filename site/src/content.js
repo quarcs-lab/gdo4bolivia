@@ -3387,6 +3387,29 @@ theil.fig` },
     links: [{ label: 'Launch app', url: "https://geo4boliviasatellitesleiva2026.netlify.app/?product=era5&variable=base__temperature_mean&date=2025-11&lang=en&group=national&mapscale=linear", kind: 'launch' }],
     related: ["municipalities343-ntl-viirs", "local-pollution-dynamics"],
   },
+  // Card image: a screenshot of Hogaria's live map (hogaria.com/geo), scrolled to the map in headless Chrome
+  {
+    id: 'hogaria-geo-bolivia', type: 'app', section: 'tools',
+    title: 'Hogaria: open geodata of Bolivia, down to neighbourhoods',
+    scope: 'By Hogaria',
+    creator: { type: 'Organization', name: 'Hogaria', url: 'https://hogaria.com' },
+    summary: 'Browse Bolivia from its departments down to 3,821 neighbourhoods and 23,817 census localities, and download every layer as open data under the ODbL.',
+    description: 'Hogaria, a Bolivian property platform, has drawn the whole country so that every listing falls in its municipality and its neighbourhood, and has opened the result. Its map lets you pick a department, enter a municipality and switch layers: 9 departments, 112 provinces, 339 municipalities, 2 metropolitan areas, 103 municipal districts, 3,821 neighbourhoods, zones and neighbourhood units drawn with their outline, 779 more marked with a point, and the 23,817 localities of the 2024 census. Hogaria reports that 64% of Bolivians live inside one of its drawn neighbourhoods. The layers (version 2026-10, WGS 84) download without registration as a GeoPackage, a GeoJSON file per layer or CSV tables with a point inside each place, under the Open Database License (ODbL 1.0): free for any use, crediting Hogaria and OpenStreetMap, with any derived database shared under the same license. They build on OpenStreetMap, the INE’s 2024 census, geoBoundaries and GeoBolivia, Wikidata and layers published by the governments of Santa Cruz de la Sierra, La Paz and Chuquisaca, among other sources listed in its documentation. Its 339 municipalities are those of the 2015 map, the observatory’s map339, and their INE codes (codigo_ine) match the ine_code of every map339 unit, so geo4bolivia’s data join them directly; the districts, neighbourhoods and localities go below the municipal scale the observatory covers. Hogaria also publishes asking prices per square metre by city and neighbourhood. Developed by Hogaria.',
+    citation: 'Hogaria (2026). Geografía de Bolivia: departamentos, municipios y barrios. Versión 2026-10. https://hogaria.com/geo. ODbL 1.0. Con datos de © OpenStreetMap contributors.',
+    tags: ['boundaries', 'neighbourhoods', 'census localities', 'open data'],
+    image: 'images/tools/hogaria-geo-bolivia.webp',
+    imageAlt: 'Hogaria’s map of Bolivia: its municipalities shaded by whether their neighbourhoods are drawn or marked with a point, beside the panel of layers',
+    date: '2026-12-10', pinned: false,
+    links: [
+      { label: 'Launch app', url: 'https://hogaria.com/geo', kind: 'launch' },
+      { label: 'GeoPackage (ODbL)', url: 'https://hogaria.com/geo/datos/bolivia.gpkg', kind: 'download' },
+      { label: 'GeoJSON (zip)', url: 'https://hogaria.com/geo/datos/geojson.zip', kind: 'download' },
+      { label: 'CSV (zip)', url: 'https://hogaria.com/geo/datos/csv.zip', kind: 'download' },
+      { label: 'Documentation and sources', url: 'https://hogaria.com/geo/datos/LEEME.md', kind: 'docs' },
+      { label: 'Price per m²', url: 'https://hogaria.com/precios', kind: 'external' },
+    ],
+    related: ['municipalities339-pop', 'bolivia-population-panel'],
+  },
 
   // NTL4Bolivia's Earth Engine apps (gee-apps/ of quarcs-lab/ntl4bolivia): one per dataset and a daily viewer.
   // Card images: screenshots of the live apps (scripts/app_images.py)

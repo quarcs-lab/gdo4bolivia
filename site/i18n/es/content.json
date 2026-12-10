@@ -1530,6 +1530,39 @@
     }
    ]
   },
+  "hogaria-geo-bolivia": {
+   "title": "Hogaria: geodatos abiertos de Bolivia, hasta los barrios",
+   "scope": "Por Hogaria",
+   "summary": "Recorra Bolivia desde sus departamentos hasta 3 821 barrios y 23 817 localidades censales, y descargue cada capa como datos abiertos bajo la ODbL.",
+   "description": "Hogaria, una plataforma inmobiliaria boliviana, dibujó el país entero para que cada anuncio caiga en su municipio y en su barrio, y abrió el resultado. Su mapa permite elegir un departamento, entrar a un municipio y cambiar de capas: 9 departamentos, 112 provincias, 339 municipios, 2 áreas metropolitanas, 103 distritos municipales, 3 821 barrios, zonas y unidades vecinales dibujados con su contorno, 779 más marcados con un punto y las 23 817 localidades del Censo 2024. Según Hogaria, el 64 % de los bolivianos vive dentro de uno de sus barrios dibujados. Las capas (versión 2026-10, WGS 84) se descargan sin registro como GeoPackage, como un archivo GeoJSON por capa o como tablas CSV con un punto dentro de cada lugar, bajo la Open Database License (ODbL 1.0): libres para cualquier uso, con crédito a Hogaria y a OpenStreetMap, y compartiendo bajo la misma licencia toda base de datos derivada. Se basan en OpenStreetMap, el Censo 2024 del INE, geoBoundaries y GeoBolivia, Wikidata y las capas publicadas por los gobiernos de Santa Cruz de la Sierra, La Paz y Chuquisaca, entre otras fuentes que su documentación enumera. Sus 339 municipios son los del mapa de 2015, el map339 del observatorio, y sus códigos INE (codigo_ine) coinciden con el ine_code de cada unidad de map339, de modo que los datos de geo4bolivia se unen a ellos directamente; los distritos, barrios y localidades van por debajo de la escala municipal que cubre el observatorio. Hogaria publica además precios de oferta por metro cuadrado por ciudad y barrio. Desarrollado por Hogaria.",
+   "tags": [
+    "límites",
+    "barrios",
+    "localidades censales",
+    "datos abiertos"
+   ],
+   "imageAlt": "El mapa de Bolivia de Hogaria: sus municipios sombreados según tengan barrios dibujados o marcados con un punto, junto al panel de capas",
+   "links": [
+    {
+     "label": "Abrir la aplicación"
+    },
+    {
+     "label": "GeoPackage (ODbL)"
+    },
+    {
+     "label": "GeoJSON (zip)"
+    },
+    {
+     "label": "CSV (zip)"
+    },
+    {
+     "label": "Documentación y fuentes"
+    },
+    {
+     "label": "Precio por m²"
+    }
+   ]
+  },
   "ntl4bolivia-viirs-like-original": {
    "title": "NTL4Bolivia: luces tipo VIIRS, 1992–2024",
    "summary": "Haga clic en cualquier lugar de Bolivia para graficar la luz nocturna media a 1, 5 y 10 km de él, cada año de 1992 a 2024, sobre las imágenes tipo VIIRS del conjunto ntl_viirs.",

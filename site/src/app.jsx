@@ -2395,6 +2395,7 @@ const ToolDetail = ({ item }) => {
         <span className="sr-only"> {t('(opens in a new tab)')}</span>
       </a>
       <Block title={item.type === 'app' ? t('About this app') : t('About this notebook')} id="t-about"><p className="text-salt-300 leading-relaxed">{item.description}</p></Block>
+      {item.citation && <Block title={t('Cite this source')} id="t-cite"><p className="text-salt-300 leading-relaxed">{item.citation}</p></Block>}
       {item.type === 'notebook' && (
         <Block title={t('Run it')} id="t-run">
           <ol className="list-decimal pl-5 space-y-2 text-salt-300 leading-relaxed">
