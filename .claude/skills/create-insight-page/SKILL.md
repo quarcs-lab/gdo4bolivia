@@ -15,17 +15,17 @@ and palette come from `project.yaml`, `site/src/content.js` and `CLAUDE.md`; not
 | Summary, English and Spanish | `site/insights/<id>.en.md`, `site/insights/<id>.es.md` | the page body, rendered by `site/insights.mjs` |
 | Title, subtitle | the summary's front matter = the item's `title` and `summary` (EN in `content.js`, ES in `site/i18n/es/content.json`) | the card and the page header |
 | Executive Summary | the first section = the item's `description` (both languages) | search, structured data, no-JS page |
-| Videos | `media: [{ kind: 'youtube', id, lang: 'en', label }, { ..., lang: 'es', label }]` | only the one in the visitor's language (English otherwise) |
+| Videos (optional) | `media: [{ kind: 'youtube', id, lang: 'en', label }, { ..., lang: 'es', label }]`, or `[]` for none | only the one in the visitor's language (English otherwise) |
 | Citation, DOI | `citation`, `doi`, and `links: [{ label: 'Read the paper', url: <doi>, kind: 'paper' }]` | "Cite this paper" at the end; the button in the sidebar |
 | Card image | `images/insights/<id>.webp` (1600 × 900) from `scripts/insight_images.py` | the card, the header, link previews |
 
-`node site/insights-check.mjs` enforces it (the site build runs it and stops on an error; missing videos are a warning).
+`node site/insights-check.mjs` enforces it (the site build runs it and stops on an error). Videos are optional, but an insight with videos needs one in each language.
 
 ## Steps
 
 1. **Read the whole paper**, every page, figures included. Check the citation and the DOI against it
    (authors, year, title, journal, volume, issue, pages). Add only published work with a DOI.
-2. **Ask the user** for anything missing: the two YouTube links (English, Spanish), and whether a
+2. **Ask the user** for anything missing: whether there are videos and, if so, the two YouTube links (English, Spanish), and whether a
    follow-up with the observatory's data belongs in the next steps. Do not assume.
 3. **Draft the summary** (spec below) in English, then in natural Spanish (not a literal translation;
    numbers keep the decimal point, as on the site's maps). Links inside the site are relative to its root

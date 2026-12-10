@@ -4,7 +4,7 @@
 //   - the card's title and summary equal to the summary's title and subtitle, and its description equal to
 //     the Executive Summary, in English (content.js) and in each translation (i18n/<lang>/content.json);
 //   - the full citation, the DOI and a link to it, and its image;
-//   - a YouTube video in each language (`media`, `kind: 'youtube'`, `lang`): a warning while one is missing.
+//   - videos are optional; an insight that has any (`media`, `kind: 'youtube'`, `lang`) has one in each language.
 // site/build.mjs runs it first and stops on an error.  `node site/insights-check.mjs` runs it alone.
 //
 // Generic: nothing here names the project.
@@ -40,7 +40,8 @@ export async function runInsightsCheck() {
       if (card.title !== s.title) err(`${lang}: title differs from the summary's title "${s.title}"`);
       if (card.summary !== s.subtitle) err(`${lang}: summary differs from the summary's subtitle`);
       if (card.description !== s.summary) err(`${lang}: description differs from the Executive Summary`);
-      if (!(item.media || []).some((m) => m.kind === 'youtube' && m.lang === lang && m.id)) warnings.push(`${item.id}: no YouTube video in ${lang} yet`);
+      const videos = (item.media || []).filter((m) => m.kind === 'youtube');
+      if (videos.length && !videos.some((m) => m.lang === lang && m.id)) err(`${lang}: no YouTube video in this language (the others have one)`);
       if (s.words > 2500) warnings.push(`${item.id}: the ${lang} summary has ${s.words} words; keep it short (under 20% of the paper)`);
     }
   }

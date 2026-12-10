@@ -3579,7 +3579,6 @@ theil.fig` },
     image: 'images/insights/human-capital-paper.webp',
     imageAlt: 'Children walk to an adobe rural school on the Bolivian Altiplano at dawn (an AI-drawn illustration), beside a map of Bolivia’s 343 municipalities: hot spots (rose) and cold spots (turquoise) of the first principal component of the five human capital constraints, recomputed with the SDG Atlas 2026 for ~2012 in the manner of the paper’s Figure 2',
     date: '2021-05-06', pinned: true,
-    // one YouTube video per language; the page shows the one in the visitor's language
     media: [],
     links: [
       { label: 'Read the paper', url: 'https://doi.org/10.18800/economia.202101.007', kind: 'paper' },
